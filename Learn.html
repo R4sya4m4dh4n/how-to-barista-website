@@ -856,47 +856,91 @@ function updateProgress(page, total) {
 async function loadBooks() {
   const select = document.getElementById("bookSelect");
   const meta = document.getElementById("bookMeta");
-  select.innerHTML = '<option value="">Memuat koleksi buku...</option>';
+  const params = new URLSearchParams(window.location.search);
+  let requestedCourseKey = (params.get("course") || "").trim();
+  select.innerHTML = '<option value="">Memuat ruang kelas...</option>';
 
   try {
-    const { data, error } = await db
+    let course = null;
+
+    // Resolve the requested classroom using its stable course_key.
+    if (requestedCourseKey) {
+      const { data, error } = await db
+        .from("courses")
+        .select("id,course_key,title,description")
+        .eq("course_key", requestedCourseKey)
+        .maybeSingle();
+      if (error) throw error;
+      course = data;
+      if (!course) {
+        throw new Error("Ruang kelas tidak ditemukan. Periksa tautan kelas dari Admin.");
+      }
+    }
+
+    let booksQuery = db
       .from("books")
       .select("id,title,category,description,course_id,pdf_path,created_at")
       .not("pdf_path", "is", null)
       .order("created_at", { ascending: true });
 
+    if (course) booksQuery = booksQuery.eq("course_id", course.id);
+
+    const { data, error } = await booksQuery;
     if (error) throw error;
 
     availableBooks = (data || []).filter(book => book.pdf_path);
     if (!availableBooks.length) {
-      select.innerHTML = '<option value="">Belum ada buku dengan PDF</option>';
-      meta.textContent = "Buku yang ditambahkan melalui Admin akan muncul di sini setelah memiliki file PDF.";
-      showPdfMessage("Belum ada buku dengan file PDF yang tersedia.");
+      select.innerHTML = '<option value="">Materi belum tersedia</option>';
+      meta.textContent = course
+        ? "Materi untuk kelas ini belum tersedia atau akunmu belum memiliki akses aktif."
+        : "Belum ada materi yang dapat diakses oleh akun ini.";
+      showPdfMessage(course
+        ? "Ruang kelas " + (course.title || requestedCourseKey) + " belum memiliki materi yang dapat dibuka, atau lisensimu belum aktif."
+        : "Belum ada materi yang dapat diakses. Periksa lisensi kelas melalui Admin.", true);
       return;
+    }
+
+    // If the student enters Learn.html without a course parameter,
+    // resolve the first accessible book's course and normalize the URL.
+    if (!course && availableBooks[0].course_id) {
+      const { data: firstCourse, error: courseError } = await db
+        .from("courses")
+        .select("id,course_key,title,description")
+        .eq("id", availableBooks[0].course_id)
+        .maybeSingle();
+      if (courseError) throw courseError;
+      course = firstCourse;
+      if (course?.course_key) {
+        params.set("course", course.course_key);
+        const nextUrl = window.location.pathname + "?" + params.toString() + window.location.hash;
+        window.history.replaceState({}, "", nextUrl);
+      }
     }
 
     select.innerHTML = availableBooks.map(book =>
       '<option value="' + escapeHTML(book.id) + '">' +
-      escapeHTML(book.title || "Buku tanpa judul") + '</option>'
+      escapeHTML(book.title || "Materi tanpa judul") + '</option>'
     ).join("");
 
-    const requestedId = new URLSearchParams(window.location.search).get("book");
-    const selected = requestedId
-      ? availableBooks.find(book => String(book.id) === requestedId)
+    const requestedBookId = params.get("book");
+    const selected = requestedBookId
+      ? availableBooks.find(book => String(book.id) === requestedBookId)
       : availableBooks[0];
 
-    if (selected) {
-      select.value = String(selected.id);
-      await openBook(selected.id);
-    } else {
+    if (!selected) {
       select.value = String(availableBooks[0].id);
       await openBook(availableBooks[0].id);
+      return;
     }
+
+    select.value = String(selected.id);
+    await openBook(selected.id);
   } catch (error) {
-    select.innerHTML = '<option value="">Gagal memuat buku</option>';
-    meta.textContent = "Tidak dapat mengambil koleksi buku: " + error.message;
-    showPdfMessage("Periksa koneksi, konfigurasi Supabase, dan izin akses tabel books.", true);
-    console.error("Books Error:", error);
+    availableBooks = [];
+    select.innerHTML = '<option value="">Ruang kelas tidak tersedia</option>';
+    meta.textContent = error.message || "Tidak dapat memuat ruang kelas.";
+    showPdfMessage(error.message || "Periksa koneksi dan izin akses kelas.", true);
+    console.error("Classroom Error:", error);
   }
 }
 

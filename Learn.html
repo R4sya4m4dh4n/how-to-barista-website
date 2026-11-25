@@ -1,0 +1,1179 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ruang Belajar | HOW TO BARISTA??</title>
+
+<style>
+:root {
+  --bg: #171512;
+  --panel: #242019;
+  --gold: #c6a46a;
+  --ivory: #f2eadb;
+  --muted: #aaa08e;
+  --line: #40382c;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ivory);
+  font-family: Arial, sans-serif;
+}
+
+header {
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+}
+
+.brand {
+  color: var(--gold);
+  font-size: 18px;
+  font-weight: bold;
+  letter-spacing: 1px;
+}
+
+.header-label {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.container {
+  max-width: 1500px;
+  margin: auto;
+  padding: 24px;
+}
+
+.course-info {
+  margin-bottom: 20px;
+}
+
+.course-info h1 {
+  margin: 8px 0;
+  font-size: 26px;
+}
+
+.course-info p {
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.progress-area {
+  margin: 20px 0;
+}
+
+.progress-label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.progress-track {
+  background: #393329;
+  height: 6px;
+  border-radius: 10px;
+  overflow: hidden;
+}
+
+.progress-fill {
+  width: 0%;
+  height: 100%;
+  background: var(--gold);
+}
+
+.workspace {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  gap: 18px;
+  align-items: stretch;
+}
+
+.panel {
+  background: var(--panel);
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  overflow: hidden;
+  min-width: 0;
+}
+
+.panel-header {
+  padding: 16px;
+  border-bottom: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.panel-header h2 {
+  font-size: 15px;
+  margin: 0;
+}
+
+.panel-header span {
+  font-size: 11px;
+  color: var(--gold);
+}
+
+.pdf-area {
+  padding: 14px;
+}
+
+.pdf-placeholder {
+  min-height: 480px;
+  border: 1px dashed #66583f;
+  border-radius: 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+  padding: 25px;
+  color: var(--muted);
+}
+
+.pdf-placeholder strong {
+  color: var(--gold);
+  margin-bottom: 10px;
+}
+
+.pdf-frame {
+  display: none;
+  width: 100%;
+  height: 520px;
+  border: 0;
+  border-radius: 8px;
+  background: white;
+}
+
+.ai-content {
+  padding: 18px;
+}
+
+.teacher {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  margin-bottom: 20px;
+}
+
+.teacher-avatar {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background: #493a25;
+  border: 1px solid var(--gold);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 25px;
+}
+
+.teacher-info strong {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.teacher-info small {
+  color: var(--muted);
+}
+
+.mode-buttons {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+button {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 10px 13px;
+  background: #30291f;
+  color: var(--ivory);
+}
+
+button.active {
+  background: var(--gold);
+  color: #21190f;
+  border-color: var(--gold);
+  font-weight: bold;
+}
+
+.explanation {
+  background: #30291f;
+  border-radius: 10px;
+  padding: 16px;
+  line-height: 1.7;
+  font-size: 14px;
+  color: #e6ddcf;
+  min-height: 180px;
+}
+
+.chat-input {
+  display: flex;
+  gap: 8px;
+  margin-top: 16px;
+}
+
+.chat-input input {
+  min-width: 0;
+  flex: 1;
+  background: #171512;
+  border: 1px solid var(--line);
+  color: white;
+  padding: 12px;
+  border-radius: 8px;
+}
+
+.chat-input button {
+  background: var(--gold);
+  color: #21190f;
+  font-weight: bold;
+}
+
+.note {
+  color: var(--muted);
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 14px;
+}
+
+@media(max-width: 800px) {
+  .container { padding: 14px; }
+  .workspace { grid-template-columns: 1fr; }
+  .course-info h1 { font-size: 22px; }
+  .pdf-placeholder { min-height: 350px; }
+  .pdf-frame { height: 420px; }
+  header { padding: 15px; }
+}
+/* IDENTITAS VISUAL HOW TO BARISTA?? */
+
+:root {
+  --bg: #111a16;
+  --panel: #1b2a23;
+  --gold: #cbb58a;
+  --ivory: #eee8d9;
+  --muted: #b5b5a8;
+  --line: #35463c;
+}
+
+body {
+  background: var(--bg);
+  color: var(--ivory);
+}
+
+.brand,
+.panel-header span,
+.progress-label,
+.teacher-info strong {
+  color: var(--gold);
+}
+
+.course-info h1,
+.panel-header h2,
+.explanation strong {
+  font-family: Georgia, serif;
+  color: var(--ivory);
+}
+
+.panel {
+  background: var(--panel);
+  border-color: var(--line);
+}
+
+.pdf-placeholder {
+  border-color: var(--line);
+}
+
+.pdf-placeholder strong {
+  color: var(--gold);
+}
+
+.teacher-avatar {
+  background: #24392e;
+  border-color: var(--gold);
+}
+
+button {
+  background: #24352c;
+  color: var(--ivory);
+  border-color: var(--line);
+}
+
+button.active,
+.chat-input button {
+  background: var(--gold);
+  color: #172019;
+  border-color: var(--gold);
+}
+
+.explanation {
+  background: #192720;
+  color: var(--ivory);
+}
+
+.chat-input input {
+  background: #111a16;
+  color: var(--ivory);
+  border-color: var(--line);
+}
+
+.progress-track {
+  background: #35463c;
+}
+
+.progress-fill {
+  background: var(--gold);
+}
+.brand-group {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 3px;
+}
+
+.brand {
+  color: #cbb58a;
+  font-family: Georgia, serif;
+  font-size: 27px;
+  font-weight: bold;
+  letter-spacing: 1px;
+  line-height: 1.2;
+}
+
+.academy-name {
+  color: #cbb58a;
+  font-size: 9px;
+  letter-spacing: 3px;
+  font-weight: 400;
+}
+
+.brand-author {
+  color: #eee8d9;
+  font-family: Georgia, serif;
+  font-size: 11px;
+  font-style: italic;
+  letter-spacing: 1px;
+}
+  
+/* PERBAIKAN HEADER MOBILE */
+
+header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+}
+
+.brand-group {
+  width: 100%;
+}
+
+.brand {
+  font-size: clamp(19px, 6vw, 27px);
+  white-space: nowrap;
+  letter-spacing: 0;
+}
+
+.academy-name {
+  font-size: 9px;
+  letter-spacing: 2px;
+}
+
+.brand-author {
+  font-size: 11px;
+}
+
+.header-label {
+  margin-left: auto;
+  margin-top: 8px;
+}
+
+
+/* PDF READER - HOW TO BARISTA */
+
+.pdf-viewer {
+    display: none;
+    width: 100%;
+    height: 460px;
+    overflow: auto;
+    background: #14231c;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    padding: 12px;
+    box-sizing: border-box;
+}
+
+.pdf-controls {
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    padding: 10px;
+    background: #14231c;
+    border-bottom: 1px solid rgba(255,255,255,0.12);
+}
+
+#pdfPages {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    width: 100%;
+    overflow: auto;
+    touch-action: pan-y;
+}
+
+#pdfPages canvas {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    height: auto;
+    background: white;
+    box-shadow: 0 4px 18px rgba(0,0,0,0.3);
+}
+
+
+
+.pdf-placeholder {
+    min-height: 300px;
+}
+
+
+/* =========================================================
+   HTB V5 VISUAL SYSTEM — Learn page alignment
+   Palette and motion language matched to HTB_Visual_Preview_Motion_V5
+   Existing reader, Supabase flow, and learning controls are retained.
+========================================================= */
+:root{
+  --bg:#100B08;
+  --panel:#19120D;
+  --gold:#C99A5B;
+  --ivory:#F3E9D8;
+  --muted:#B8A894;
+  --line:#ffffff20;
+  --espresso:#100B08;
+  --surface-2:#17100c;
+  --motion-ease:cubic-bezier(.2,.75,.25,1);
+}
+html{scroll-behavior:smooth}
+body{
+  min-height:100vh;
+  background:radial-gradient(ellipse at 82% 0%,#74451f22,transparent 34%),var(--bg);
+  color:var(--ivory);
+  font-family:'DM Sans',Arial,sans-serif;
+  background-attachment:fixed;
+}
+header{
+  position:relative;isolation:isolate;overflow:hidden;
+  padding:20px clamp(16px,4vw,54px);
+  background:linear-gradient(110deg,#100b08f5,#19120df0 68%,#24170f);
+  border-bottom:1px solid #c99a5b44;
+  box-shadow:0 12px 35px #0005;
+}
+header:after{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at 85% 30%,#c99a5b1c,transparent 42%);
+  animation:htbHeaderGlow 9s ease-in-out infinite alternate;
+}
+@keyframes htbHeaderGlow{from{opacity:.35;transform:scale(.96)}to{opacity:.9;transform:scale(1.04)}}
+.brand{color:var(--gold)!important;font-family:'Playfair Display',Georgia,serif!important;font-size:clamp(20px,3vw,29px)!important;letter-spacing:.7px!important}
+.academy-name{color:#e7c797!important;font-family:'DM Mono',monospace;letter-spacing:2.5px!important}
+.brand-author{color:var(--muted)!important}
+.header-label,.course-info .header-label{
+  color:var(--gold);font:9px 'DM Mono',monospace;letter-spacing:2px;
+}
+.header-label{padding:9px 12px;border:1px solid #c99a5b55;background:#c99a5b0c;border-radius:3px}
+.container{width:min(1500px,100%);padding:clamp(16px,3vw,34px)}
+.course-info{
+  position:relative;overflow:hidden;margin:4px 0 22px;padding:clamp(22px,3vw,36px);
+  border:1px solid var(--line);border-radius:4px;
+  background:linear-gradient(105deg,#19120df2,#19120dbb),radial-gradient(circle at 85% 20%,#c99a5b24,transparent 38%);
+  box-shadow:0 18px 42px #0004;
+}
+.course-info:after{content:"";position:absolute;right:-55px;top:-95px;width:230px;height:230px;border:1px solid #c99a5b44;border-radius:50%;box-shadow:0 0 0 22px #c99a5b08,0 0 0 48px #c99a5b06;animation:htbOrbit 28s linear infinite;pointer-events:none}
+@keyframes htbOrbit{to{transform:rotate(360deg)}}
+.course-info h1,.panel-header h2,.explanation strong{
+  font-family:'Playfair Display',Georgia,serif;color:var(--ivory);
+}
+.course-info h1{
+  position:relative;z-index:1;font-size:clamp(30px,4.5vw,54px);line-height:1.05;letter-spacing:-.035em;margin:13px 0;
+  background:linear-gradient(108deg,var(--ivory) 0%,var(--ivory) 38%,#e7c58e 47%,#fff8e9 51%,var(--gold) 57%,var(--ivory) 72%);
+  background-size:230% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;
+  animation:htbTitleShine 7s linear infinite;
+}
+@keyframes htbTitleShine{0%{background-position:110% 50%}100%{background-position:-140% 50%}}
+.course-info p{position:relative;z-index:1;color:var(--muted);line-height:1.8;max-width:720px}
+.progress-area{padding:17px 20px;margin:18px 0 24px;border:1px solid var(--line);border-radius:4px;background:#19120d}
+.progress-label{font:9px 'DM Mono',monospace;letter-spacing:1.7px;color:var(--muted)!important}
+#progressText{color:var(--gold);font-size:12px;font-weight:700}
+.progress-track{height:7px;background:#ffffff18!important;border-radius:30px}
+.progress-fill{background:linear-gradient(90deg,#8f6035,var(--gold),#f0d4a5)!important;border-radius:30px;box-shadow:0 0 15px #c99a5b55;transition:width .65s var(--motion-ease)}
+.workspace{gap:18px;align-items:start}
+.panel{
+  position:relative;background:linear-gradient(145deg,#1b140f,#19120d 68%);
+  border:1px solid var(--line)!important;border-radius:5px!important;
+  box-shadow:0 14px 36px #0005;transition:transform .4s var(--motion-ease),border-color .4s,box-shadow .4s;
+}
+.panel:hover{transform:translateY(-4px);border-color:#c99a5b77!important;box-shadow:0 20px 46px #0006,0 0 24px #c99a5b12}
+.panel-header{padding:18px 20px;border-bottom:1px solid var(--line)!important;background:linear-gradient(90deg,#c99a5b0d,transparent)}
+.panel-header h2{font-size:20px!important;font-weight:500}
+.panel-header span{font:9px 'DM Mono',monospace;color:var(--gold)!important;letter-spacing:1.5px}
+.pdf-area{padding:16px}
+#bookSelect{
+  appearance:none;background:#100b08!important;color:var(--ivory)!important;
+  border:1px solid #ffffff26!important;border-radius:3px!important;
+  min-height:46px;transition:border-color .25s,box-shadow .25s;
+}
+#bookSelect:focus,.chat-input input:focus{outline:none;border-color:var(--gold)!important;box-shadow:0 0 0 3px #c99a5b1c}
+#bookMeta{color:var(--muted)!important}
+.pdf-placeholder{
+  min-height:480px;border:1px dashed #c99a5b66!important;border-radius:4px!important;
+  background:radial-gradient(ellipse at 50% 35%,#c99a5b12,transparent 58%),#100b08;
+  color:var(--muted)!important;position:relative;overflow:hidden;
+}
+.pdf-placeholder strong{color:var(--gold)!important;font:11px 'DM Mono',monospace;letter-spacing:2px}
+.pdf-viewer{background:#100b08!important;border:1px solid #ffffff22!important;border-radius:4px!important}
+.pdf-controls{background:#19120d!important;border-bottom:1px solid var(--line)!important}
+button{
+  position:relative;isolation:isolate;overflow:hidden;
+  background:#21170f;color:var(--ivory);border:1px solid #ffffff2a;border-radius:3px;
+  transition:transform .3s var(--motion-ease),box-shadow .3s,border-color .3s,background .3s;
+}
+button:hover{transform:translateY(-2px);border-color:#c99a5b99;box-shadow:0 9px 22px #0006,0 0 0 1px #c99a5b22}
+button:active{transform:translateY(1px) scale(.98)}
+button.active,.chat-input button{background:var(--gold)!important;color:#1a1009!important;border-color:var(--gold)!important}
+button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
+.teacher{padding:14px;border:1px solid var(--line);background:#100b08;border-radius:4px}
+.teacher-avatar{background:linear-gradient(145deg,#e8d5b8,#8c6138)!important;color:#24170e;border:2px solid var(--gold)!important;box-shadow:0 8px 20px #0006}
+.teacher-info strong{color:var(--ivory)!important;font-family:'Playfair Display',Georgia,serif;font-size:17px}
+.teacher-info small{color:var(--muted)!important}
+.mode-buttons{gap:9px}
+.explanation{background:radial-gradient(ellipse at 85% 0%,#c99a5b13,transparent 55%),#100b08!important;color:#e4d7c5!important;border:1px solid var(--line);border-radius:4px!important;line-height:1.8}
+.explanation strong{color:var(--gold)!important;font-size:19px;font-weight:500}
+.chat-input input{background:#100b08!important;color:var(--ivory)!important;border:1px solid #ffffff28!important;border-radius:3px!important}
+.note{color:var(--muted)!important}
+/* Shimmer loading state */
+.pdf-placeholder.is-loading{align-items:stretch;text-align:left;justify-content:flex-start;padding:22px;gap:13px}
+.shimmer-line,.shimmer-block{position:relative;overflow:hidden;background:#ffffff0c;border-radius:3px}
+.shimmer-line{height:11px;width:58%}.shimmer-line.short{width:34%}.shimmer-block{height:300px;width:min(82%,520px);align-self:center;margin-top:8px;border:1px solid #ffffff12}
+.shimmer-line:after,.shimmer-block:after,.skeleton-shimmer:after{
+  content:"";position:absolute;inset:0;transform:translateX(-110%);
+  background:linear-gradient(105deg,transparent 20%,#ffffff20 48%,transparent 72%);
+  animation:htbShimmer 1.65s ease-in-out infinite;
+}
+@keyframes htbShimmer{to{transform:translateX(110%)}}
+/* V5 reveal + ambient accents */
+.htb-reveal{opacity:0;transform:translateY(22px);transition:opacity .75s ease,transform .75s cubic-bezier(.16,1,.3,1)}
+.htb-reveal.is-visible{opacity:1;transform:translateY(0)}
+.progress-area{animation:htbRise .7s cubic-bezier(.16,1,.3,1) both}
+@keyframes htbRise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:800px){
+  header{padding:16px!important;align-items:flex-start}
+  .container{padding:14px!important}
+  .workspace{grid-template-columns:1fr!important;gap:14px}
+  .course-info{padding:22px 18px}
+  .course-info h1{font-size:clamp(28px,8vw,42px)}
+  .pdf-placeholder{min-height:350px}
+  .pdf-frame{height:420px}
+  .panel:hover{transform:none}
+  .panel-header{padding:15px}
+  .pdf-area{padding:11px}
+  .ai-content{padding:14px}
+  .explanation{min-height:150px}
+}
+@media(max-width:430px){
+  .brand{font-size:20px!important}
+  .academy-name{font-size:8px;letter-spacing:1.7px!important}
+  .header-label{font-size:8px;padding:7px 9px}
+  .course-info p{font-size:12px}
+  .progress-area{padding:14px}
+  .mode-buttons button{flex:1;padding:10px 7px;font-size:12px}
+  .chat-input{flex-wrap:wrap}
+  .chat-input input{flex-basis:100%;min-height:44px}
+  .chat-input button{width:100%}
+  .shimmer-block{height:230px;width:100%}
+}
+@media(prefers-reduced-motion:reduce){
+  *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+  .htb-reveal{opacity:1;transform:none}
+}
+
+
+/* STUDENT AUTH — follows the existing V5 espresso/champagne palette */
+.header-actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.auth-logout{font-size:11px;padding:9px 12px;border-color:#c99a5b66;color:var(--gold)}
+.login-gate{width:min(520px,calc(100% - 28px));margin:clamp(34px,8vh,90px) auto;padding-bottom:40px}
+.login-card{padding:clamp(22px,5vw,36px);background:linear-gradient(145deg,#1b140f,#19120d 68%);border:1px solid #ffffff20;border-radius:5px;box-shadow:0 18px 44px #0007}
+.login-eyebrow{font:10px 'DM Mono',monospace;letter-spacing:2px;color:var(--gold)}
+.login-card h1{font:clamp(25px,6vw,34px) 'Playfair Display',Georgia,serif;color:var(--ivory);margin:12px 0}
+.login-card p{color:var(--muted);line-height:1.7;font-size:13px}
+.login-card label{display:block;margin:18px 0 7px;color:var(--gold);font:10px 'DM Mono',monospace;letter-spacing:1px}
+.login-card input{width:100%;min-height:46px;padding:12px;background:#100b08;color:var(--ivory);border:1px solid #ffffff28;border-radius:3px;font-size:14px}
+.login-card input:focus{outline:none;border-color:var(--gold);box-shadow:0 0 0 3px #c99a5b1c}
+.login-card form button{width:100%;margin-top:22px;min-height:46px;background:var(--gold);color:#1a1009;border-color:var(--gold);font-weight:700}
+.login-message{min-height:20px;margin-bottom:0}
+.login-message.error{color:#e8a19a}
+.login-message.success{color:#b9d5b3}
+[hidden]{display:none!important}
+@media(max-width:430px){.header-actions{width:100%;justify-content:flex-end}.login-gate{margin-top:28px}}
+
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="brand-group">
+    <div class="brand">HOW TO BARISTA??</div>
+    <div class="academy-name">DIGITAL COFFEE ACADEMY</div>
+    <div class="brand-author">by Rasya Ramadhan</div>
+  </div>
+  <div class="header-actions">
+    <div class="header-label">LEARNING SPACE</div>
+    <button id="logoutButton" class="auth-logout" type="button" hidden>Keluar</button>
+  </div>
+</header>
+
+<section id="loginGate" class="login-gate">
+  <div class="login-card">
+    <div class="login-eyebrow">STUDENT ACCESS</div>
+    <h1>Masuk ke Ruang Belajar</h1>
+    <p>Gunakan email dan password akun siswa HOW TO BARISTA?? yang sudah terdaftar.</p>
+    <form id="studentLoginForm">
+      <label for="studentEmail">Email</label>
+      <input id="studentEmail" type="email" autocomplete="username" placeholder="nama@email.com" required>
+      <label for="studentPassword">Password</label>
+      <input id="studentPassword" type="password" autocomplete="current-password" placeholder="Masukkan password" required>
+      <button id="loginButton" type="submit">Masuk</button>
+    </form>
+    <p id="loginMessage" class="login-message" role="status" aria-live="polite"></p>
+  </div>
+</section>
+
+<main class="container" id="learningContent" hidden>
+
+  <section class="course-info">
+    <div class="header-label">KELAS E-BOOK / JILID 1</div>
+    <h1>The World of Coffee</h1>
+    <p>Pelajari dunia kopi bersama buku dan AI Tutor pribadimu.</p>
+  </section>
+
+  <section class="progress-area">
+    <div class="progress-label">
+      <span>PROGRES BELAJAR</span>
+      <span id="progressText">0%</span>
+    </div>
+    <div class="progress-track">
+      <div class="progress-fill" id="progressFill"></div>
+    </div>
+  </section>
+
+  <section class="workspace">
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>📖 Buku Digital</h2>
+        <span>PDF READER</span>
+      </div>
+
+      <div class="pdf-area">
+        <div class="book-selector" style="margin-bottom:12px">
+          <label for="bookSelect" style="display:block;color:var(--gold);font-size:12px;margin-bottom:7px">PILIH BUKU / MATERI</label>
+          <select id="bookSelect" style="width:100%;padding:12px;border:1px solid var(--line);border-radius:8px;background:#111a16;color:var(--ivory)">
+            <option value="">Memuat koleksi buku...</option>
+          </select>
+          <p id="bookMeta" class="note" style="margin-top:8px">Pilih buku yang tersedia di perpustakaan.</p>
+        </div>
+        <div class="pdf-placeholder" id="pdfPlaceholder">
+          <strong>BUKU DIGITAL</strong>
+          <p>PDF buku akan ditampilkan di area ini.</p>
+          <small>Halaman buku dan AI Tutor akan berdampingan.</small>
+        </div>
+
+        <div class="pdf-viewer" id="pdfViewer">
+
+    <div class="pdf-controls">
+        <button onclick="previousPage()">‹</button>
+        <span id="pageInfo">Halaman 1</span>
+        <button onclick="nextPage()">›</button>
+        <button onclick="zoomOut()">−</button>
+        <button onclick="zoomIn()">+</button>
+    </div>
+
+    <div id="pdfPages"></div>
+
+</div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-header">
+        <h2>✦ AI Tutor</h2>
+        <span>YOUR COFFEE MENTOR</span>
+      </div>
+
+      <div class="ai-content">
+
+        <div class="teacher">
+          <div class="teacher-avatar">☕</div>
+          <div class="teacher-info">
+            <strong>AI Coffee Tutor</strong>
+            <small>Asisten pembelajaran HOW TO BARISTA??</small>
+          </div>
+        </div>
+
+        <div class="mode-buttons">
+          <button class="active" id="teachBtn"
+            onclick="setMode('teach')">Mode Mengajar</button>
+          <button id="mentorBtn"
+            onclick="setMode('mentor')">Mode Mentor</button>
+        </div>
+
+        <div class="explanation" id="explanation">
+          <strong>Selamat datang di ruang belajar!</strong>
+          <p>
+            Saya adalah AI Tutor yang akan membantumu memahami
+            materi HOW TO BARISTA??. Kita akan belajar secara
+            bertahap, mulai dari dasar hingga pemahaman yang lebih dalam.
+          </p>
+          <p>
+            Silakan buka materi buku untuk memulai pembelajaran.
+          </p>
+        </div>
+
+        <div class="chat-input">
+          <input id="questionInput"
+            type="text"
+            placeholder="Tanyakan sesuatu tentang kopi...">
+          <button onclick="sendQuestion()">Kirim</button>
+        </div>
+
+        <div class="note">
+          AI Tutor ini merupakan tampilan awal. Sistem AI yang
+          benar-benar memahami isi buku akan kita hubungkan
+          pada tahap integrasi berikutnya.
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/page-flip@2.0.7/dist/js/page-flip.browser.js"></script>
+<script>
+const SUPABASE_URL = "https://twflyjfpdtrthlboimhd.supabase.co";
+const SUPABASE_KEY = "sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881";
+const STORAGE_BUCKET = "how-to-barista-books";
+
+const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+let currentMode = "teach";
+let availableBooks = [];
+let activePdf = null;
+let currentBookPage = 1;
+let bookZoom = 1;
+let pageRenderToken = 0;
+
+function setMode(mode) {
+  currentMode = mode;
+  document.getElementById("teachBtn").classList.toggle("active", mode === "teach");
+  document.getElementById("mentorBtn").classList.toggle("active", mode === "mentor");
+
+  const explanation = document.getElementById("explanation");
+  if (mode === "teach") {
+    explanation.innerHTML =
+      "<strong>Mode Mengajar</strong><p>AI Tutor akan membimbing pembelajaran secara bertahap berdasarkan materi buku yang sedang kamu pelajari.</p>";
+  } else {
+    explanation.innerHTML =
+      "<strong>Mode Mentor</strong><p>Kamu dapat bertanya tentang materi kopi dan meminta penjelasan tambahan dari AI Tutor.</p>";
+  }
+}
+
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, char => ({
+    "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#039;"
+  }[char]));
+}
+
+function sendQuestion() {
+  const input = document.getElementById("questionInput");
+  const question = input.value.trim();
+  if (!question) {
+    alert("Silakan tulis pertanyaan terlebih dahulu.");
+    return;
+  }
+
+  const explanation = document.getElementById("explanation");
+  explanation.innerHTML =
+    "<strong>Pertanyaanmu:</strong><p>" + escapeHTML(question) +
+    "</p><p>AI Tutor belum terhubung ke layanan AI. Integrasi backend AI diperlukan agar pertanyaan dapat dijawab otomatis.</p>";
+  input.value = "";
+}
+
+function showPdfMessage(message, isError = false) {
+  const placeholder = document.getElementById("pdfPlaceholder");
+  const viewer = document.getElementById("pdfViewer");
+  viewer.style.display = "none";
+  placeholder.style.display = "flex";
+  const loading = !isError && /menghubungkan|memuat/i.test(String(message));
+  placeholder.classList.toggle("is-loading", loading);
+  placeholder.setAttribute("aria-busy", loading ? "true" : "false");
+  if (loading) {
+    placeholder.innerHTML =
+      '<strong>MENYIAPKAN BUKU DIGITAL</strong>' +
+      '<div class="shimmer-line"></div><div class="shimmer-line short"></div>' +
+      '<div class="shimmer-block"></div><p>Mohon tunggu, buku sedang dibuka...</p>';
+  } else {
+    placeholder.innerHTML =
+      "<strong>" + (isError ? "BUKU BELUM DAPAT DIBUKA" : "BUKU DIGITAL") + "</strong>" +
+      "<p>" + escapeHTML(message) + "</p>";
+  }
+}
+
+function updateProgress(page, total) {
+  const percent = total > 0 ? Math.round((page / total) * 100) : 0;
+  document.getElementById("progressText").textContent = percent + "%";
+  document.getElementById("progressFill").style.width = percent + "%";
+}
+
+async function loadBooks() {
+  const select = document.getElementById("bookSelect");
+  const meta = document.getElementById("bookMeta");
+  select.innerHTML = '<option value="">Memuat koleksi buku...</option>';
+
+  try {
+    const { data, error } = await db
+      .from("books")
+      .select("id,title,category,description,course_id,pdf_path,created_at")
+      .not("pdf_path", "is", null)
+      .order("created_at", { ascending: true });
+
+    if (error) throw error;
+
+    availableBooks = (data || []).filter(book => book.pdf_path);
+    if (!availableBooks.length) {
+      select.innerHTML = '<option value="">Belum ada buku dengan PDF</option>';
+      meta.textContent = "Buku yang ditambahkan melalui Admin akan muncul di sini setelah memiliki file PDF.";
+      showPdfMessage("Belum ada buku dengan file PDF yang tersedia.");
+      return;
+    }
+
+    select.innerHTML = availableBooks.map(book =>
+      '<option value="' + escapeHTML(book.id) + '">' +
+      escapeHTML(book.title || "Buku tanpa judul") + '</option>'
+    ).join("");
+
+    const requestedId = new URLSearchParams(window.location.search).get("book");
+    const selected = requestedId
+      ? availableBooks.find(book => String(book.id) === requestedId)
+      : availableBooks[0];
+
+    if (selected) {
+      select.value = String(selected.id);
+      await openBook(selected.id);
+    } else {
+      select.value = String(availableBooks[0].id);
+      await openBook(availableBooks[0].id);
+    }
+  } catch (error) {
+    select.innerHTML = '<option value="">Gagal memuat buku</option>';
+    meta.textContent = "Tidak dapat mengambil koleksi buku: " + error.message;
+    showPdfMessage("Periksa koneksi, konfigurasi Supabase, dan izin akses tabel books.", true);
+    console.error("Books Error:", error);
+  }
+}
+
+async function openBook(bookId) {
+  const book = availableBooks.find(item => String(item.id) === String(bookId));
+  const meta = document.getElementById("bookMeta");
+
+  if (!book) {
+    showPdfMessage("Buku yang dipilih tidak ditemukan.", true);
+    return;
+  }
+
+  document.querySelector(".course-info .header-label").textContent =
+    book.category ? String(book.category).toUpperCase() : "KELAS E-BOOK";
+  document.querySelector(".course-info h1").textContent = book.title || "Buku Digital";
+  document.querySelector(".course-info p").textContent =
+    book.description || "Pelajari materi bersama AI Tutor pribadimu.";
+  meta.textContent = book.description || "Buku dipilih dari koleksi Admin HOW TO BARISTA??.";
+
+  showPdfMessage("Menghubungkan ke buku digital...");
+
+  try {
+    if (!window.pdfjsLib) {
+      throw new Error("PDF.js belum berhasil dimuat. Periksa koneksi internet.");
+    }
+
+    const { data: file, error: fileError } = await db.storage
+      .from(STORAGE_BUCKET)
+      .createSignedUrl(book.pdf_path, 3600);
+
+    if (fileError) throw fileError;
+    if (!file || !file.signedUrl) throw new Error("Link PDF tidak tersedia.");
+
+    pdfjsLib.GlobalWorkerOptions.workerSrc =
+      "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+
+    const loadedPdf = await pdfjsLib.getDocument(file.signedUrl).promise;
+    activePdf = loadedPdf;
+    currentBookPage = 1;
+    bookZoom = 1;
+
+    document.getElementById("pdfPlaceholder").style.display = "none";
+    document.getElementById("pdfPlaceholder").classList.remove("is-loading");
+    document.getElementById("pdfPlaceholder").setAttribute("aria-busy", "false");
+    document.getElementById("pdfViewer").style.display = "block";
+    await renderBookPage();
+  } catch (error) {
+    activePdf = null;
+    showPdfMessage(error.message || "Terjadi kesalahan saat membuka PDF.", true);
+    console.error("PDF Error:", error);
+  }
+}
+
+async function renderBookPage() {
+  if (!activePdf) return;
+
+  const token = ++pageRenderToken;
+  const viewer = document.getElementById("pdfViewer");
+  const pages = document.getElementById("pdfPages");
+  const page = await activePdf.getPage(currentBookPage);
+  if (token !== pageRenderToken) return;
+
+  pages.innerHTML = "";
+  const baseViewport = page.getViewport({ scale: 1 });
+  const availableWidth = Math.max(220, viewer.clientWidth - 28);
+  const fitScale = availableWidth / baseViewport.width;
+  const pixelRatio = Math.min(window.devicePixelRatio || 1, 2);
+  const viewport = page.getViewport({ scale: fitScale * bookZoom * pixelRatio });
+
+  const canvas = document.createElement("canvas");
+  const context = canvas.getContext("2d");
+  canvas.width = Math.floor(viewport.width);
+  canvas.height = Math.floor(viewport.height);
+  canvas.style.width = (viewport.width / pixelRatio) + "px";
+  canvas.style.height = (viewport.height / pixelRatio) + "px";
+  pages.appendChild(canvas);
+
+  await page.render({ canvasContext: context, viewport }).promise;
+  if (token !== pageRenderToken) return;
+
+  document.getElementById("pageInfo").textContent =
+    "Halaman " + currentBookPage + " / " + activePdf.numPages;
+  updateProgress(currentBookPage, activePdf.numPages);
+}
+
+window.previousPage = async function() {
+  if (activePdf && currentBookPage > 1) {
+    currentBookPage--;
+    await renderBookPage();
+  }
+};
+
+window.nextPage = async function() {
+  if (activePdf && currentBookPage < activePdf.numPages) {
+    currentBookPage++;
+    await renderBookPage();
+  }
+};
+
+window.zoomIn = async function() {
+  if (!activePdf) return;
+  bookZoom = Math.min(bookZoom + 0.2, 2.5);
+  await renderBookPage();
+};
+
+window.zoomOut = async function() {
+  if (!activePdf) return;
+  bookZoom = Math.max(bookZoom - 0.2, 0.6);
+  await renderBookPage();
+};
+
+document.getElementById("bookSelect").addEventListener("change", async function() {
+  if (this.value) await openBook(this.value);
+});
+
+document.getElementById("questionInput").addEventListener("keydown", function(event) {
+  if (event.key === "Enter") sendQuestion();
+});
+
+// Geser satu jari untuk berpindah halaman; cubit dua jari untuk zoom.
+(function setupPdfTouchControls() {
+  const viewer = document.getElementById("pdfViewer");
+  let startX = 0;
+  let startY = 0;
+  let pinchDistance = 0;
+  let pinchZoom = 1;
+  let pinching = false;
+
+  function getDistance(touches) {
+    const dx = touches[0].clientX - touches[1].clientX;
+    const dy = touches[0].clientY - touches[1].clientY;
+    return Math.sqrt(dx * dx + dy * dy);
+  }
+
+  viewer.addEventListener("touchstart", function(event) {
+    if (event.touches.length === 2) {
+      pinching = true;
+      pinchDistance = getDistance(event.touches);
+      pinchZoom = bookZoom;
+    } else if (event.touches.length === 1) {
+      startX = event.touches[0].clientX;
+      startY = event.touches[0].clientY;
+    }
+  }, { passive: true });
+
+  viewer.addEventListener("touchmove", function(event) {
+    if (event.touches.length === 2 && pinching) {
+      event.preventDefault();
+      const ratio = getDistance(event.touches) / Math.max(pinchDistance, 1);
+      bookZoom = Math.max(0.6, Math.min(2.5, pinchZoom * ratio));
+    }
+  }, { passive: false });
+
+  viewer.addEventListener("touchend", async function(event) {
+    if (pinching) {
+      if (event.touches.length < 2) {
+        pinching = false;
+        await renderBookPage();
+      }
+      return;
+    }
+
+    if (event.changedTouches.length === 1) {
+      const dx = event.changedTouches[0].clientX - startX;
+      const dy = event.changedTouches[0].clientY - startY;
+      if (Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.2) {
+        if (dx < 0) await window.nextPage();
+        else await window.previousPage();
+      }
+    }
+  }, { passive: true });
+})();
+
+window.addEventListener("resize", function() {
+  if (activePdf) renderBookPage().catch(console.error);
+});
+
+// Gentle V5-style entrance reveals; no effect on reader or access logic.
+(function setupHTBReveal(){
+  const targets = document.querySelectorAll('.course-info,.workspace>.panel,.progress-area');
+  targets.forEach((node, index) => {
+    node.classList.add('htb-reveal');
+    node.style.transitionDelay = (index * 65) + 'ms';
+  });
+  if (!('IntersectionObserver' in window)) {
+    targets.forEach(node => node.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold:0.08});
+  targets.forEach(node => observer.observe(node));
+})();
+
+
+// ===== STUDENT AUTHENTICATION =====
+const loginGate = document.getElementById("loginGate");
+const learningContent = document.getElementById("learningContent");
+const loginForm = document.getElementById("studentLoginForm");
+const loginMessage = document.getElementById("loginMessage");
+const loginButton = document.getElementById("loginButton");
+const logoutButton = document.getElementById("logoutButton");
+
+function setStudentView(user) {
+  const signedIn = Boolean(user);
+  loginGate.hidden = signedIn;
+  learningContent.hidden = !signedIn;
+  logoutButton.hidden = !signedIn;
+  if (!signedIn) {
+    availableBooks = [];
+    activePdf = null;
+    document.getElementById("bookSelect").innerHTML =
+      '<option value="">Login untuk melihat buku</option>';
+    document.getElementById("bookMeta").textContent =
+      "Masuk menggunakan akun siswa untuk melihat materi yang kamu miliki.";
+    showPdfMessage("Silakan login untuk membuka buku digital.");
+  }
+}
+
+loginForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+  loginMessage.textContent = "";
+  loginMessage.className = "login-message";
+  loginButton.disabled = true;
+  loginButton.textContent = "Memeriksa akun...";
+
+  const email = document.getElementById("studentEmail").value.trim();
+  const password = document.getElementById("studentPassword").value;
+
+  try {
+    const { data, error } = await db.auth.signInWithPassword({ email, password });
+    if (error) throw error;
+    setStudentView(data.user);
+    loginForm.reset();
+    loginMessage.textContent = "Login berhasil. Memuat kelas...";
+    loginMessage.className = "login-message success";
+    await loadBooks();
+  } catch (error) {
+    loginMessage.textContent = error.message || "Login gagal. Periksa email dan password.";
+    loginMessage.className = "login-message error";
+  } finally {
+    loginButton.disabled = false;
+    loginButton.textContent = "Masuk";
+  }
+});
+
+logoutButton.addEventListener("click", async function() {
+  logoutButton.disabled = true;
+  const { error } = await db.auth.signOut();
+  logoutButton.disabled = false;
+  if (error) {
+    alert("Gagal keluar: " + error.message);
+    return;
+  }
+  setStudentView(null);
+});
+
+async function initializeStudentSession() {
+  setStudentView(null);
+  const { data, error } = await db.auth.getSession();
+  if (error) {
+    loginMessage.textContent = "Tidak dapat memeriksa sesi: " + error.message;
+    loginMessage.className = "login-message error";
+    return;
+  }
+  const user = data.session?.user || null;
+  setStudentView(user);
+  if (user) await loadBooks();
+}
+
+initializeStudentSession();
+</script>
+
+</body>
+</html>

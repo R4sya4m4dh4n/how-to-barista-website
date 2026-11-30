@@ -329,6 +329,63 @@ section:not(.hero) img:hover{transform:none;filter:none}
  .hero-motion-bg{display:none!important}
 }
 
+
+/* MOTION RESTORE — final override after legacy motion rules */
+@keyframes htbHeadlineSweep {
+  0%, 18% { background-position: 120% 50%; }
+  82%, 100% { background-position: -120% 50%; }
+}
+@keyframes htbAmbientDrift {
+  0% { transform: translate3d(-1.5%,0,0) scale(.98); opacity:.22; }
+  50% { transform: translate3d(1.5%,-.6%,0) scale(1.035); opacity:.48; }
+  100% { transform: translate3d(-1.5%,0,0) scale(.98); opacity:.22; }
+}
+@keyframes htbSoftGlow {
+  0%,100% { opacity:.18; }
+  50% { opacity:.42; }
+}
+/* Shimmer only on key editorial headings, not every small heading */
+.copy h1,
+.intro h2,
+.title-row h2,
+.cert-grid h2,
+.closing h2 {
+  background-image:linear-gradient(108deg,currentColor 0%,currentColor 38%,#e7c58e 47%,#fff8e9 51%,#c99a5b 56%,currentColor 66%,currentColor 100%) !important;
+  background-size:230% 100% !important;
+  background-position:120% 50%;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent;
+  animation:htbHeadlineSweep 8s ease-in-out infinite !important;
+}
+/* Restore a very restrained ambient movement behind sections */
+section:not(.hero):before {
+  animation:htbAmbientDrift 18s ease-in-out infinite alternate !important;
+  opacity:.32 !important;
+  will-change:transform,opacity;
+}
+.hero:after {
+  animation:htbSoftGlow 10s ease-in-out infinite !important;
+}
+.visual:before {
+  animation:visualSweep 11s ease-in-out infinite !important;
+  opacity:.3 !important;
+}
+.hero-motion-bg { display:block; }
+@media(max-width:700px) {
+  .hero-motion-bg { display:block !important; opacity:.22 !important; }
+  .hero:after { animation-duration:14s !important; }
+  section:not(.hero):before { animation-duration:22s !important; opacity:.24 !important; }
+  .copy h1,.intro h2,.title-row h2,.cert-grid h2,.closing h2 { animation-duration:10s !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  /* Accessibility preference remains respected. */
+  .copy h1,.intro h2,.title-row h2,.cert-grid h2,.closing h2,
+  section:not(.hero):before,.hero:after,.visual:before,.hero-motion-bg {
+    animation:none !important;
+  }
+}
+
 </style></head><body>
 
 <div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
@@ -577,6 +634,66 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
 }
 @media (prefers-reduced-motion:reduce){
   #ebookCollectionGrid,#classes .cards,.bento,#ai-personal .plans,#learning .syllabus{scroll-behavior:auto}
+}
+</style>
+
+
+
+<style id="htb-motion-final-patch">
+/* Final motion patch: restore visible, restrained motion without changing layout or brand colors. */
+@keyframes htbTitleSweepFinal {
+  0%, 12% { background-position: 125% 50%; }
+  82%, 100% { background-position: -125% 50%; }
+}
+@keyframes htbAmbientFinal {
+  0%,100% { transform: translate3d(-1%,0,0) scale(.98); opacity:.20; }
+  50% { transform: translate3d(1%, -0.5%, 0) scale(1.035); opacity:.42; }
+}
+@keyframes htbHeroLightFinal {
+  0%,100% { opacity:.16; transform:scale(.98) translateX(-.5%); }
+  50% { opacity:.36; transform:scale(1.04) translateX(.5%); }
+}
+@keyframes htbVisualSweepFinal {
+  0%,58% { transform:translateX(-130%); opacity:0; }
+  68% { opacity:.32; }
+  88%,100% { transform:translateX(130%); opacity:0; }
+}
+/* Only major editorial headings shimmer; small card titles remain still for readability. */
+.copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2 {
+  background-image:linear-gradient(108deg, #f3e9d8 0%, #f3e9d8 36%, #e7c58e 46%, #fff8e9 51%, #c99a5b 56%, #f3e9d8 68%, #f3e9d8 100%) !important;
+  background-size:230% 100% !important;
+  background-position:125% 50%;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  animation:htbTitleSweepFinal 8.5s ease-in-out infinite !important;
+}
+/* Keep the original page background and layout; add only a quiet light movement. */
+.hero:after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse at 72% 42%, #c99a5b55, transparent 48%);
+  animation:htbHeroLightFinal 12s ease-in-out infinite !important;
+}
+section:not(.hero):before {
+  animation:htbAmbientFinal 19s ease-in-out infinite !important;
+  will-change:transform,opacity;
+}
+.visual:before {
+  animation:htbVisualSweepFinal 10s ease-in-out infinite !important;
+}
+.hero-motion-bg { display:block !important; }
+@media(max-width:700px) {
+  .hero-motion-bg { display:block !important; opacity:.22 !important; }
+  .copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2 { animation-duration:10s !important; }
+  section:not(.hero):before { animation-duration:23s !important; opacity:.22; }
+  .visual:before { animation-duration:12s !important; }
+}
+/* Respect an explicit reduced-motion preference from the visitor's device. */
+@media(prefers-reduced-motion:reduce) {
+  .copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2,
+  section:not(.hero):before, .hero:after, .visual:before, .hero-motion-bg {
+    animation:none !important;
+  }
+  .hero-motion-bg { display:none !important; }
 }
 </style>
 

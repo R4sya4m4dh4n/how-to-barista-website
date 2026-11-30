@@ -263,6 +263,71 @@ section:not(.hero) .ornament{animation:microFloat 5.5s ease-in-out infinite}
 .collection-loading,.collection-error{grid-column:1/-1;padding:28px;border:1px solid #c99a5b55;color:#c8b79f;font-size:12px;line-height:1.8}
 @media(max-width:900px){.ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ebook-cover-frame{height:270px}}
 @media(max-width:520px){.ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ebook-collection-card{padding:10px}.ebook-cover-frame{height:205px}.ebook-collection-card h3{font-size:19px}.ebook-collection-card p{font-size:11px}.ebook-card-actions{gap:6px}.ebook-card-actions a,.ebook-card-actions button{font-size:8px;padding:9px 8px}}
+
+/* FINAL QUALITY PASS — retain approved desktop composition; refine motion and mobile behavior */
+/* Stop the previous global all-heading shimmer: reserve sheen for the hero headline only. */
+h1,h2,h3,.section-title,.section-heading,.display-title{
+  background-image:none!important;background-size:auto!important;background-position:initial!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  animation:none!important;color:inherit;
+}
+.copy h1{
+  background-image:linear-gradient(105deg,#f3e9d8 0%,#f3e9d8 40%,#e7c58e 48%,#fff8e9 51%,#c99a5b 57%,#f3e9d8 70%,#f3e9d8 100%)!important;
+  background-size:220% 100%!important;background-position:100% 50%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:headlineShine 8s ease-in-out infinite!important;
+}
+/* Remove ambient effects that create constant visual noise. */
+section:not(.hero):before{animation:none!important;opacity:.35!important;transform:none!important}
+section:not(.hero) .eyebrow,section:not(.hero) .tag,section:not(.hero) .ornament{animation:none!important}
+.visual:before{animation:none!important;opacity:.45}
+.rings{animation:ringBreathe 9s ease-in-out infinite alternate!important}
+.coffee-mark{animation:coffeeFloat 8s ease-in-out infinite!important}
+.card:hover,.ebook-collection-card:hover,.plan:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0005}
+section:not(.hero) img:hover{transform:none;filter:none}
+.cta:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #c99a5b33}
+.primary:after,.cta:after{display:none}
+.robot{animation:robotFloat 6s ease-in-out infinite!important}
+/* Scroll reveals stay subtle and never hide content if motion code is delayed. */
+.motion-reveal{transform:translateY(14px);transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+/* Accessible, compact mobile navigation. Desktop nav remains unchanged. */
+.mobile-nav-toggle{display:none;background:transparent;color:var(--cream);border:1px solid var(--line);padding:8px 10px;font-size:16px;line-height:1}
+@media(max-width:700px){
+ nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+ nav .links{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding:7px 0 2px;border-top:1px solid var(--line)}
+ nav.mobile-open .links{display:flex}
+ nav .links a{padding:11px 7px;border-bottom:1px solid #ffffff12;font-size:11px}
+ .mobile-nav-toggle{display:block;grid-column:2;grid-row:1;border-radius:3px}
+ nav>div:last-child{grid-column:3;grid-row:1;gap:5px!important}
+ nav>div:last-child .cta{padding:8px 9px;font-size:7px;white-space:nowrap}nav>div:last-child .cta:first-child{display:none}
+ .hero{min-height:auto;padding:104px 18px 22px}
+ .copy h1{font-size:clamp(42px,11vw,62px);line-height:.98;letter-spacing:-.06em}
+ .visual{height:clamp(190px,55vw,245px);margin-top:12px}
+ .wrap{width:calc(100% - 36px);padding:54px 0}
+ .ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ebook-collection-card{padding:10px}
+ .ebook-cover-frame{height:clamp(155px,48vw,205px)}
+ .ebook-collection-card h3{font-size:clamp(16px,4.8vw,20px)}
+ .ebook-card-actions{display:grid;grid-template-columns:1fr}
+ .ebook-card-actions a,.ebook-card-actions button{width:100%;text-align:center;min-height:38px}
+ .certificate{transform:none!important}
+ .hero-motion-bg{display:none}
+}
+@media(max-width:360px){
+ nav{width:calc(100% - 14px);padding:8px}
+ nav>div:last-child .cta{font-size:6px;padding:7px}
+ .brand{font-size:10px}
+ .ebook-collection-grid{grid-template-columns:1fr}
+ .ebook-cover-frame{height:250px}
+ .copy h1{font-size:42px}
+}
+@media(min-width:701px){.mobile-nav-toggle{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .motion-reveal{opacity:1!important;transform:none!important}
+ .hero-motion-bg{display:none!important}
+}
+
 </style></head><body>
 
 <div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
@@ -282,9 +347,9 @@ section:not(.hero) .ornament{animation:microFloat 5.5s ease-in-out infinite}
 </div>
 
 <section id="welcome"><div class="welcome-inner"><div class="bean">◒</div><p>WELCOME TO HOW TO BARISTA??</p><small class="mono">ONLINE ACADEMY CLASS</small><h1>Selamat datang<br>calon barista!!</h1><button onclick="enter()"><span>↓</span> START HERE</button><p style="font-size:8px;opacity:.7">SCROLL OR CLICK TO ENTER</p></div></section>
-<nav><a class="brand" href="#top">HOW TO BARISTA??<small>ONLINE COFFEE ACADEMY</small></a><div class="links"><a href="#academy">Academy</a><a href="#classes">Classes</a><a href="#learning">Learning path</a><a href="#certificates">Certificates</a><a href="#ai-personal">AI Tutor</a></div><div style="display:flex;gap:8px;align-items:center"><button class="cta" onclick="openAuth()">SIGN IN / CREATE ACCOUNT</button><button class="cta" onclick="openStudentSpace()">STUDENT SPACE</button></div></nav>
+<nav><a class="brand" href="#top">HOW TO BARISTA??<small>ONLINE COFFEE ACADEMY</small></a><div class="links" id="mainNavLinks"><a href="#academy">Academy</a><a href="#ebook-library">E-Book Classes</a><a href="#classes">Premium Classes</a><a href="#learning">Learning path</a><a href="#certificates">Certificates</a><a href="#ai-personal">AI Tutor</a><a href="#login" onclick="openAuth();return false;">Sign in / Create account</a></div><button class="mobile-nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavLinks" onclick="toggleMobileNav()">☰</button><div style="display:flex;gap:8px;align-items:center"><button class="cta" onclick="openAuth()">SIGN IN / CREATE ACCOUNT</button><button class="cta" onclick="openStudentSpace()">STUDENT SPACE</button></div></nav>
 <section class="hero" id="top"><video class="hero-motion-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4"></video><div class="hero-motion-shade"></div><div class="topline"><span>EST. FOR THE CURIOUS</span><span>COFFEE KNOWLEDGE / 01—04</span></div><div class="slide"><div class="copy"><div class="eyebrow" id="eyebrow">THE ART & SCIENCE OF COFFEE</div><h1 id="headline">Brew your craft.<br>Build your future.</h1><p class="desc" id="description">Akademi kopi digital untuk kamu yang ingin memahami kopi lebih dalam—dari karakter beans, sensory, teknik seduh, sampai peluang bisnis.</p><a class="primary" id="heroLink" href="#academy">EXPLORE THE ACADEMY ↗</a></div><div class="visual" id="visual"><div class="rings"></div><div class="coffee-mark">◒</div><span class="note a">ORIGIN / PROCESS / FLAVOUR</span><span class="note b">A CRAFT WORTH LEARNING</span></div></div><div class="bottom"><span id="slideNo">01 / 03</span><div class="hero-dots" id="heroDots"></div><div class="controls"><button onclick="prev()">←</button><button onclick="next()">→</button></div><span>SCROLL TO EXPLORE ↓</span></div></section>
-<section class="wrap" id="academy"><div class="sectionmeta"><span>01 / THE ACADEMY</span><span>KNOWLEDGE, BREWED WITH INTENTION</span></div><div class="intro"><h2>Not just making coffee.<br><em>Understanding</em> it.</h2><div><p>HOW TO BARISTA?? adalah ruang belajar digital untuk mengenal kopi secara lebih utuh. Dari biji hingga cangkir, dari rasa hingga peluang bisnis—belajar dengan arah, bukan sekadar mengikuti resep.</p><a class="primary" href="#classes">EXPLORE THE ACADEMY ↗</a></div></div></section>
+<section class="wrap" id="academy"><div class="sectionmeta"><span>01 / THE ACADEMY</span><span>KNOWLEDGE, BREWED WITH INTENTION</span></div><div class="intro"><h2>Not just making coffee.<br><em>Understanding</em> it.</h2><div><p>HOW TO BARISTA?? adalah ruang belajar digital untuk mengenal kopi secara lebih utuh. Dari biji hingga cangkir, dari rasa hingga peluang bisnis—belajar dengan arah, bukan sekadar mengikuti resep.</p><a class="primary" href="#ebook-library">EXPLORE E-BOOK CLASSES ↗</a></div></div></section>
 <section class="wrap" id="classes"><div class="sectionmeta"><span>02 / SIGNATURE CLASSES</span><span>FOUR STARTING POINTS</span></div><div class="title-row"><h2>Choose your<br><em>next chapter.</em></h2><p>Empat kelas awal untuk membangun pemahaman dan keterampilan kopi secara bertahap.</p></div><div class="cards"><article class="card"><span class="num">01 / SENSORY</span><div class="symbol">◉</div><h3>Kalibrasi Rasa</h3><p>Latih sensory, kenali karakter rasa, dan bangun konsistensi saat mencicipi kopi.</p><p class="image-explain">Visual: suasana eksplorasi kopi dan sensory. Menggambarkan latihan mengenali aroma, rasa, dan karakter beans.</p></article><article class="card"><span class="num">02 / ROASTING</span><div class="symbol">◌</div><h3>Roaster Instructions</h3><p>Pahami proses roasting dan bagaimana profil sangrai membentuk karakter beans.</p><p class="image-explain">Visual: peralatan dan suasana pengolahan kopi. Menggambarkan proses sangrai serta pengaruhnya terhadap karakter biji.</p></article><article class="card"><span class="num">03 / BREWING</span><div class="symbol">⌁</div><h3>Art of Coffee</h3><p>Kenali teknik, prinsip, dan keputusan penting dalam perjalanan menyeduh kopi.</p><p class="image-explain">Visual: aktivitas penyeduhan. Menggambarkan teknik, variabel ekstraksi, dan konsistensi brewing.</p></article><article class="card"><span class="num">04 / BUSINESS</span><div class="symbol">↗</div><h3>Global Coffee Business Tactics</h3><p>Lihat peluang bisnis kopi dan pelajari strategi untuk membangun usaha.</p><p class="image-explain">Visual: lingkungan coffee shop. Menggambarkan operasional, pengalaman pelanggan, dan peluang bisnis kopi.</p></article></div></section>
 
 <section class="wrap" id="ebook-library">
@@ -297,7 +362,7 @@ section:not(.hero) .ornament{animation:microFloat 5.5s ease-in-out infinite}
 </section>
 
 <section class="wrap" id="learning"><div class="sectionmeta"><span>03 / LEARNING PATH</span><span>STRUCTURED, NOT RUSHED</span></div><div class="title-row"><h2>Learn with<br><em>intention.</em></h2><p>Materi disusun agar setiap tahap membangun pemahaman dari fondasi menuju penerapan.</p></div><div class="syllabus"><div class="module open"><button onclick="toggleModule(this)"><span class="mono">01</span><strong>Memahami karakter coffee beans</strong><small>12–18 menit</small><span>⌄</span></button><div class="detail">Fondasi asal, varietas, proses, dan karakter biji kopi.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">02</span><strong>Mengenali rasa dan sensory</strong><small>15–22 menit</small><span>⌄</span></button><div class="detail">Membangun kosakata rasa dan latihan cupping.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">03</span><strong>Teknik dan konsistensi brewing</strong><small>18–25 menit</small><span>⌄</span></button><div class="detail">Memahami variabel seduh dan evaluasi hasil.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">04</span><strong>Dari skill menjadi peluang</strong><small>15–20 menit</small><span>⌄</span></button><div class="detail">Menerapkan pengetahuan kopi ke konteks profesional.</div></div></div></section>
-<section class="cert-section" id="certificates"><div class="wrap"><div class="sectionmeta"><span>04 / YOUR MILESTONE</span><span>LEARN IT. EARN IT.</span></div><div class="cert-grid"><div><div class="eyebrow">A MARK OF YOUR PROGRESS</div><h2>Make your learning<br><em>something tangible.</em></h2><p>Selesaikan kelas, tuntaskan materi, dan raih sertifikat sebagai penanda perjalanan belajarmu di HOW TO BARISTA??.</p><a class="primary" href="#classes">EXPLORE CLASSES ↗</a></div><div class="certificate"><span>HOW TO BARISTA??</span><b>Certificate</b><small>OF ACHIEVEMENT</small><div style="font-size:25px;color:#a47a45">✦</div><strong>YOUR NAME</strong><em>LEARN · PRACTICE · GROW</em></div></div></div></section>
+<section class="cert-section" id="certificates"><div class="wrap"><div class="sectionmeta"><span>04 / YOUR MILESTONE</span><span>LEARN IT. EARN IT.</span></div><div class="cert-grid"><div><div class="eyebrow">A MARK OF YOUR PROGRESS</div><h2>Make your learning<br><em>something tangible.</em></h2><p>Selesaikan kelas, tuntaskan materi, dan raih sertifikat sebagai penanda perjalanan belajarmu di HOW TO BARISTA??.</p><a class="primary" href="#ebook-library">EXPLORE E-BOOK CLASSES ↗</a></div><div class="certificate"><span>HOW TO BARISTA??</span><b>Certificate</b><small>OF ACHIEVEMENT</small><div style="font-size:25px;color:#a47a45">✦</div><strong>YOUR NAME</strong><em>LEARN · PRACTICE · GROW</em></div></div></div></section>
 <section class="wrap"><div class="sectionmeta"><span>05 / THE HTB APPROACH</span><span>BUILT FOR CURIOUS MINDS</span></div><div class="bento"><article class="card large"><span class="num">01 / LEARN</span><div class="symbol">▤</div><h3>Knowledge with context.</h3><p>Materi yang membantu kamu memahami alasan di balik setiap proses, bukan hanya menghafal langkah.</p></article><article class="card"><span class="num">02 / PRACTICE</span><div class="symbol">◉</div><h3>Practice your palate.</h3><p>Bangun kepekaan rasa dan konsistensi.</p></article><article class="card"><span class="num">03 / PROGRESS</span><div class="symbol">✳</div><h3>Track your progress.</h3><p>Perjalanan belajar yang lebih terarah.</p></article></div></section>
 <div class="marquee"><div class="marquee-track">✳ Sensory Journal　✳ V60 Brew Log　✳ Coffee Brand Identity　✳ Roast Profile Notes　✳ Brew Bar Concept　✳ Coffee Business Canvas　✳ Sensory Journal　✳ V60 Brew Log　✳ Coffee Brand Identity　✳ Roast Profile Notes　✳ Brew Bar Concept　✳ Coffee Business Canvas　</div></div>
 <section class="wrap" id="ai-personal"><div class="sectionmeta"><span>06 / AI TUTOR WEBSITE — STANDALONE SERVICE</span><span>YOUR COFFEE COMPANION</span></div><button class="primary" onclick='document.getElementById("aiPopup").classList.add("show")'>MEET YOUR AI TUTOR ↗</button><div class="title-row"><h2>Ask better.<br><em>Learn deeper.</em></h2><p>AI percakapan khusus dunia kopi, seperti ChatGPT untuk coffee knowledge. Layanannya berdiri sendiri dan memiliki hak langganan Basic, Pro, dan Mentor—terpisah dari pembelian kelas PDF maupun Premium Class.</p></div><div class="plans"><article class="plan"><span class="mono">BASIC / PERSONAL</span><h3>Start with clarity.</h3><div class="price">Rp15.000 <small style="font-size:11px;color:var(--muted)">/ bulan</small></div><p>✓ Konsultasi bebas seputar materi HTB<br>✓ Jawaban dan solusi yang membantu<br>✓ Pendamping belajar personal</p><button class="primary" onclick="alert('Pendaftaran AI Tutor Basic akan dihubungkan setelah integrasi.')">START FREE TRIAL ↗</button></article><article class="plan" style="border-color:#c99a5b88"><span class="mono">PRO / FULL EXPERIENCE</span><h3>Go beyond the basics.</h3><div class="price">Rp25.000 <small style="font-size:11px;color:var(--muted)">/ bulan</small></div><p>✓ Seluruh fitur Basic<br>✓ Fitur AI Tutor Pro yang direncanakan<br>✓ Pengalaman dan personalisasi lanjutan</p><button class="primary" onclick="alert('Pendaftaran AI Tutor Pro akan dihubungkan setelah integrasi.')">START FREE TRIAL ↗</button></article></div></section>
@@ -344,13 +409,13 @@ function render(){
  document.getElementById('headline').innerHTML=s.title;
  document.getElementById('description').textContent=s.desc;
  document.getElementById('heroLink').textContent=s.label;
- document.getElementById('heroLink').href=index===2?'#certificates':index===1?'#classes':index===4?'#learning':index===5?'#classes':'#academy';
+ document.getElementById('heroLink').href=index===2?'#certificates':index===1?'#ebook-library':index===4?'#learning':index===5?'#ebook-library':'#ebook-library';
  document.getElementById('slideNo').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
  let v=document.getElementById('visual');
  v.style.backgroundImage="linear-gradient(90deg,#100b08bb,#100b0844),url('https://images.unsplash.com/"+s.photo+"?w=1400')";
  if(s.kind==='bean')v.innerHTML='<div class="rings"></div><div class="coffee-mark">◒</div><span class="note a">ORIGIN / PROCESS / FLAVOUR</span><span class="note b">A CRAFT WORTH LEARNING</span>';
  else if(s.kind==='classes')v.innerHTML='<div class="image-caption"><span>THE SIGNATURE CLASSES</span><b>Four paths.<br>One craft.</b></div>';
- else if(s.kind==='certificate')v.innerHTML='<div class="certificate-scene"><div class="certificate"><span>HOW TO BARISTA??</span><b>Certificate</b><small>OF ACHIEVEMENT</small><div class="cert-seal">✦</div><strong>YOUR NAME</strong><em>LEARN · PRACTICE · GROW</em><i>AUTHORIZED SIGNATURE</i></div></div>';
+ else if(s.kind==='certificate')v.innerHTML='<div class="certificate-scene"><div class="certificate"><span>HOW TO BARISTA??</span><small>DEMO · NOT AN ISSUED CERTIFICATE</small><b>Certificate Preview</b><div class="cert-seal">✦</div><strong>PARTICIPANT NAME</strong><em>PROGRAM / CLASS NAME</em><i>PREVIEW ONLY</i></div></div>';
  else if(s.kind==='sensory')v.innerHTML='<div class="image-caption"><span>SENSORY / TASTE CALIBRATION</span><b>Understand<br>every note.</b></div>';
  else if(s.kind==='brewing')v.innerHTML='<div class="image-caption"><span>THE BREWING CRAFT</span><b>Make every<br>pour count.</b></div>';
  else v.innerHTML='<div class="image-caption"><span>COFFEE AS A BUSINESS</span><b>Build your<br>coffee future.</b></div>';
@@ -358,6 +423,8 @@ function render(){
  document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===index));
 }
 function next(){index=(index+1)%slides.length;render()}function prev(){index=(index+slides.length-1)%slides.length;render()}function enter(){document.getElementById('welcome').classList.add('hide')}function toggleModule(btn){btn.parentElement.classList.toggle('open')}
+function toggleMobileNav(){const nav=document.querySelector('nav');const btn=document.querySelector('.mobile-nav-toggle');const opened=nav.classList.toggle('mobile-open');btn.setAttribute('aria-expanded',String(opened));btn.setAttribute('aria-label',opened?'Tutup menu navigasi':'Buka menu navigasi');btn.textContent=opened?'×':'☰';}
+document.querySelectorAll('#mainNavLinks a').forEach(link=>link.addEventListener('click',()=>{const nav=document.querySelector('nav');const btn=document.querySelector('.mobile-nav-toggle');nav.classList.remove('mobile-open');if(btn){btn.setAttribute('aria-expanded','false');btn.textContent='☰';}}));
 window.addEventListener('wheel',e=>{if(e.deltaY>10)enter()},{once:true,passive:true});window.addEventListener('touchmove',enter,{once:true,passive:true});
 let heroTouchX=0;const heroArea=document.querySelector('.hero');
 heroArea.addEventListener('touchstart',e=>{heroTouchX=e.changedTouches[0].screenX},{passive:true});
@@ -442,7 +509,7 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
     const byCourse=new Map((books||[]).map(book=>[Number(book.course_id),book]));
     const cards=await Promise.all([1,2,3,4].map(async number=>{
       const book=byCourse.get(number);
-      if(!book) return `<article class="ebook-collection-card"><div class="ebook-cover-frame"><div class="ebook-cover-missing">VOLUME 0${number}<br>SAMPUL BELUM TERSEDIA</div></div><span class="volume">VOLUME 0${number}</span><h3>${fallbackTitles[number]}</h3><p>Data buku belum ditemukan di Manajemen Buku.</p></article>`;
+      if(!book) return `<article class="ebook-collection-card"><div class="ebook-cover-frame"><div class="ebook-cover-missing">VOLUME 0${number}<br>SAMPUL BELUM TERSEDIA</div></div><span class="volume">VOLUME 0${number} · E-BOOK + CLASS</span><h3>${fallbackTitles[number]}</h3><p>Informasi sampul belum termuat. Ruang kelas tetap dapat dibuka sesuai hak akses akun.</p><div class="ebook-card-actions"><a class="primary" href="Learn.html?course=${courseKeys[number]}" onclick="openLearn('${courseKeys[number]}');return false;">MULAI BELAJAR ↗</a></div></article>`;
       let coverUrl='',pdfUrl='';
       if(book.cover_path){const result=await db.storage.from('how-to-barista-books').createSignedUrl(book.cover_path,3600);if(!result.error)coverUrl=result.data?.signedUrl||'';}
       if(book.pdf_path){const result=await db.storage.from('how-to-barista-books').createSignedUrl(book.pdf_path,3600);if(!result.error)pdfUrl=result.data?.signedUrl||'';}

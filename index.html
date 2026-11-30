@@ -472,7 +472,7 @@ section:not(.hero):before {
   <div id="ebookCollectionGrid" class="ebook-collection-grid" aria-live="polite">
     <div class="collection-loading">Memuat sampul dan informasi e-book dari perpustakaan...</div>
   </div>
-  <p class="mono">Sampul, judul, deskripsi, dan file buku diambil dari Manajemen Buku Admin Control Center. Akses ruang kelas tetap mengikuti hak akses akun siswa.</p>
+  
 </section>
 
 <section class="wrap" id="learning"><div class="sectionmeta"><span>03 / LEARNING PATH</span><span>STRUCTURED, NOT RUSHED</span></div><div class="title-row"><h2>Learn with<br><em>intention.</em></h2><p>Materi disusun agar setiap tahap membangun pemahaman dari fondasi menuju penerapan.</p></div><div class="syllabus"><div class="module open"><button onclick="toggleModule(this)"><span class="mono">01</span><strong>Memahami karakter coffee beans</strong><small>12–18 menit</small><span>⌄</span></button><div class="detail">Fondasi asal, varietas, proses, dan karakter biji kopi.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">02</span><strong>Mengenali rasa dan sensory</strong><small>15–22 menit</small><span>⌄</span></button><div class="detail">Membangun kosakata rasa dan latihan cupping.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">03</span><strong>Teknik dan konsistensi brewing</strong><small>18–25 menit</small><span>⌄</span></button><div class="detail">Memahami variabel seduh dan evaluasi hasil.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">04</span><strong>Dari skill menjadi peluang</strong><small>15–20 menit</small><span>⌄</span></button><div class="detail">Menerapkan pengetahuan kopi ke konteks profesional.</div></div></div></section>
@@ -632,7 +632,7 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const view=pdfUrl?`<a class="secondary" href="${safe(pdfUrl)}" target="_blank" rel="noopener">LIHAT BUKU ↗</a>`:`<span class="secondary" aria-disabled="true">PDF BELUM TERSEDIA</span>`;
       const learn=`<a href="#kelas-${courseKeys[number]}" onclick="openLearn('${courseKeys[number]}');return false;">MULAI BELAJAR ↗</a>`;
       const buy=book.lynk_url?`<a class="secondary" href="${safe(book.lynk_url)}" target="_blank" rel="noopener">BELI DI LYNK ↗</a>`:'';
-      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">VOLUME 0${number} · E-BOOK + CLASS</span><h3>${title}</h3><p>${safe(book.description||'Materi belajar HOW TO BARISTA??')}</p><p class="cover-caption">Sampul resmi dari koleksi Admin Control Center.</p><div class="ebook-card-actions">${view}${learn}${buy}</div></article>`;
+      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">VOLUME 0${number} · E-BOOK + CLASS</span><h3>${title}</h3><p>${safe(book.description||'Materi belajar HOW TO BARISTA??')}</p><div class="ebook-card-actions">${view}${learn}${buy}</div></article>`;
     }));
     root.innerHTML=cards.join('');
   }catch(error){
@@ -823,6 +823,63 @@ section:not(.hero):before {
   #ebookCollectionGrid>.ebook-collection-card>h3{font-size:15px !important;}
   #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important;-webkit-line-clamp:3 !important;}
   #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{font-size:6.5px !important;min-height:27px !important;}
+}
+</style>
+
+
+<style id="htb-cover-dominant-mobile-v4">
+/* V4: cover-first mobile cards; remove admin-origin captions and keep copy/actions compact. */
+@media (max-width:700px){
+  #ebookCollectionGrid{gap:12px !important; padding-inline:2px !important;}
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 96vw !important; width:96vw !important; max-width:620px !important;
+    min-height:370px !important; height:370px !important;
+    display:grid !important; grid-template-columns:minmax(0,62%) minmax(0,1fr) !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto !important;
+    gap:7px 10px !important; padding:10px !important; overflow:hidden !important;
+    align-items:stretch !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1 !important; grid-row:1 / 5 !important;
+    width:100% !important; height:100% !important; min-height:0 !important;
+    margin:0 !important; display:flex !important; align-items:center !important; justify-content:center !important;
+    overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+    display:block !important; width:100% !important; height:100% !important;
+    max-width:100% !important; max-height:100% !important; object-fit:contain !important;
+    object-position:center !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.volume{
+    grid-column:2 !important; grid-row:1 !important; margin:0 !important;
+    font-size:7px !important; line-height:1.3 !important; letter-spacing:1px !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{
+    grid-column:2 !important; grid-row:2 !important; margin:0 !important;
+    font-size:clamp(15px,4vw,19px) !important; line-height:1.12 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){
+    grid-column:2 !important; grid-row:3 !important; margin:0 !important;
+    font-size:10px !important; line-height:1.4 !important;
+    display:-webkit-box !important; -webkit-box-orient:vertical !important;
+    -webkit-line-clamp:3 !important; overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{display:none !important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+    grid-column:2 !important; grid-row:4 !important; margin:0 !important; padding:0 !important;
+    display:flex !important; flex-direction:column !important; gap:5px !important;
+    align-self:end !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+    width:100% !important; min-width:0 !important; min-height:29px !important;
+    padding:6px 4px !important; display:flex !important; align-items:center !important;
+    justify-content:center !important; text-align:center !important;
+    font-size:7px !important; line-height:1.15 !important; letter-spacing:.25px !important;
+  }
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{height:340px !important; min-height:340px !important; grid-template-columns:minmax(0,60%) minmax(0,1fr) !important; gap:6px 8px !important;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important; -webkit-line-clamp:3 !important;}
 }
 </style>
 

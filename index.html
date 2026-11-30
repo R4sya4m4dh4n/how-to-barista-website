@@ -753,5 +753,78 @@ section:not(.hero):before {
 }
 </style>
 
+
+<style id="htb-cover-dominant-mobile-v3">
+/* Mobile Collection V3: let the official cover lead; compact supporting copy/actions. */
+@media (max-width:700px){
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 96vw !important;
+    min-height:350px !important;
+    height:350px !important;
+    padding:10px !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,54%) minmax(0,1fr) !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto !important;
+    column-gap:10px !important;
+    row-gap:6px !important;
+    align-content:stretch !important;
+    scroll-snap-align:center;
+    overflow:hidden;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1 !important; grid-row:1 / 5 !important;
+    width:100% !important; height:100% !important; min-height:0 !important;
+    margin:0 !important; align-self:stretch !important;
+    display:grid; place-items:center;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+    width:100% !important; height:100% !important;
+    object-fit:contain !important; object-position:center !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.volume{
+    grid-column:2 !important; grid-row:1 !important;
+    align-self:end; font-size:7px !important; letter-spacing:1px !important;
+    line-height:1.35 !important; margin:0 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{
+    grid-column:2 !important; grid-row:2 !important;
+    font-size:clamp(15px,4.1vw,19px) !important;
+    line-height:1.12 !important; margin:0 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){
+    grid-column:2 !important; grid-row:3 !important;
+    align-self:start; font-size:10px !important; line-height:1.42 !important;
+    margin:0 !important; display:-webkit-box !important;
+    -webkit-line-clamp:4 !important; -webkit-box-orient:vertical !important; overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{
+    display:none !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+    grid-column:2 !important; grid-row:4 !important;
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+    gap:5px !important; margin:0 !important; padding:0 !important;
+    align-self:end !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+    grid-column:1 !important; width:100% !important; min-width:0 !important;
+    min-height:29px !important; padding:6px 4px !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    text-align:center !important; white-space:normal !important;
+    font-size:7px !important; line-height:1.15 !important; letter-spacing:.25px !important;
+  }
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex-basis:96vw !important; height:330px !important; min-height:330px !important;
+    grid-template-columns:minmax(0,53%) minmax(0,1fr) !important;
+    column-gap:8px !important; padding:8px !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{font-size:15px !important;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important;-webkit-line-clamp:3 !important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{font-size:6.5px !important;min-height:27px !important;}
+}
+</style>
+
 </body></html>
 

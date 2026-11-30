@@ -528,4 +528,55 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
 })();
 </script>
 
+
+<style id="htb-mobile-horizontal-collections">
+/* Mobile-first horizontal card rails: preserve desktop grids, reduce vertical length on phones. */
+@media (max-width:700px){
+  #ebookCollectionGrid,
+  #classes .cards,
+  .bento,
+  #ai-personal .plans,
+  #ai-personal + .wrap .cards,
+  #learning .syllabus{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:12px !important;
+    padding:2px 4vw 18px !important;
+    margin-left:-5.5vw !important;
+    margin-right:-5.5vw !important;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:4vw;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  #ebookCollectionGrid::-webkit-scrollbar,
+  #classes .cards::-webkit-scrollbar,
+  .bento::-webkit-scrollbar,
+  #ai-personal .plans::-webkit-scrollbar,
+  #learning .syllabus::-webkit-scrollbar{display:none}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 min(78vw,310px);scroll-snap-align:start}
+  #classes .cards>.card{flex:0 0 min(78vw,310px);min-height:250px;scroll-snap-align:start}
+  .bento>.card{flex:0 0 min(78vw,310px);min-height:220px;grid-row:auto!important;grid-column:auto!important;scroll-snap-align:start}
+  #ai-personal .plans>.plan{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+  #learning .syllabus>.module{flex:0 0 min(82vw,330px);align-self:flex-start;border:1px solid var(--line);padding:0 12px;scroll-snap-align:start}
+  #learning .syllabus .module button{gap:10px;padding:17px 0}
+  #learning .syllabus .module strong{font-size:17px}
+  #learning .syllabus .module small{display:none}
+  #learning .syllabus .module .detail{padding:0 0 16px;font-size:12px}
+  /* Keep swipe cards visually compact and avoid nested grid sizing rules. */
+  .bento .large{grid-row:auto!important;grid-column:auto!important;min-height:220px}
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card,
+  #classes .cards>.card,
+  .bento>.card{flex-basis:84vw}
+}
+@media (prefers-reduced-motion:reduce){
+  #ebookCollectionGrid,#classes .cards,.bento,#ai-personal .plans,#learning .syllabus{scroll-behavior:auto}
+}
+</style>
+
 </body></html>

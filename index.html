@@ -628,7 +628,7 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
     const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
     const [booksRes,productsRes,itemsRes,classesRes]=await Promise.all([
       db.from('books').select('id,title,description,category,course_id,cover_path,pdf_path,lynk_url').in('id',[1,5,6,7]),
-      db.from('academy_products').select('id,name,slug,product_group,product_type,price_idr,lynk_url,description,status,sort_order').eq('status','active').order('sort_order',{ascending:true}),
+      db.from('academy_products').select('id,name,slug,product_group,product_type,price_idr,lynk_url,description,status,sort_order,cover_path').eq('status','active').order('sort_order',{ascending:true}),
       db.from('academy_product_items').select('product_id,item_type,item_ref'),
       db.from('academy_classes').select('id,title,slug,description,cover_path,status,course_id').eq('status','active')
     ]);
@@ -659,12 +659,14 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const isCombo=p.product_type==='combo'||p.product_group==='combo';
       const n=numbers[0]||1;
       const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
-      // For individual products use their own ebook cover. For combos, compose a small visual strip
-      // from the existing included ebook covers until an explicit combo artwork path is exposed by Admin.
+      // Always prefer the product's own Admin-selected cover (including Combo 3/4).
+      // Fall back to included ebook covers only when no product cover is saved.
+      const productCover=await signed(p.cover_path);
       const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(isCombo&&validImages.length>1){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy">`).join('')}</div>`;}
+      if(productCover){cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy">`;}
+      else if(isCombo&&validImages.length>1){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy">`).join('')}</div>`;}
       else if(validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
       else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>SAMPUL SEDANG DIMUAT</div>`;
       const title=safe(p.name);

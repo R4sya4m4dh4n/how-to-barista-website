@@ -667,18 +667,20 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       let cover='';
       if(productCover){cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy">`;}
       else if(isCombo&&validImages.length>1){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy">`).join('')}</div>`;}
-      else if(validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
-      else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>SAMPUL SEDANG DIMUAT</div>`;
+      else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
+      else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
       const title=safe(p.name);
       const subtitle=isCombo?`${numbers.length} E-BOOK · ${classItems.length} KELAS`: `VOLUME 0${n} · E-BOOK + CLASS`;
-      const desc=safe(p.description|| (isCombo?`Paket lengkap ${numbers.length} jilid HOW TO BARISTA?? beserta kelas online.`:(firstBook?.description||fallback[n])));
+      const rawDesc=String(p.description|| (isCombo?`Paket lengkap ${numbers.length} jilid HOW TO BARISTA?? beserta kelas online.`:(firstBook?.description||fallback[n])));
+      const desc=safe(rawDesc);
+      const moreButton=rawDesc.trim().length>125?`<button class="htb-show-more" type="button" data-description="${desc}" data-title="${title}">SHOW MORE +</button>`:'';
       let pdf=''; if(!isCombo&&firstBook?.pdf_path) pdf=await signed(firstBook.pdf_path);
       const view=pdf?`<a class="secondary" href="${safe(pdf)}" target="_blank" rel="noopener">LIHAT BUKU ↗</a>`:'';
       const learn=isCombo
         ? `<a class="primary" href="Student-Space.html">LIHAT KELAS ↗</a>`
         : `<a class="primary" href="${learnLink(n)}" onclick="openLearn('${courseSlug[n]}');return false;">MULAI BELAJAR ↗</a>`;
       const buy=p.lynk_url?`<a class="secondary" href="${safe(p.lynk_url)}" target="_blank" rel="noopener">BELI DI LYNK ↗</a>`:'';
-      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">${subtitle}</span><h3>${title}</h3><p>${desc}</p><div class="ebook-card-actions">${view}${learn}${buy}<span class="htb-price">${money(p.price_idr)}</span></div></article>`;
+      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">${subtitle}</span><h3>${title}</h3><p class="htb-desc-preview">${desc}</p>${moreButton}<div class="ebook-card-actions">${view}${learn}${buy}<span class="htb-price">${money(p.price_idr)}</span></div></article>`;
     }));
     root.innerHTML=cards.length?cards.join(''):'<div class="collection-error">Produk aktif belum ditemukan.</div>';
   }catch(error){
@@ -962,6 +964,51 @@ section:not(.hero):before {
   setTimeout(()=>observer.disconnect(),10000);
 })();
 </script>
+
+
+<style id="htb-description-popup-v1">
+.htb-desc-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+.htb-show-more{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:auto!important;min-height:30px!important;margin:0 0 12px;padding:7px 11px!important;border:1px solid #c99a5b!important;background:transparent!important;color:#d8b47e!important;font:600 9px 'DM Mono',monospace!important;letter-spacing:1px;cursor:pointer;}
+.htb-show-more:hover{background:#c99a5b!important;color:#100b08!important;}
+#htbDescriptionModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:#080604df;backdrop-filter:blur(9px);}
+#htbDescriptionModal.is-open{display:flex;}
+#htbDescriptionModal .htb-modal-card{position:relative;width:min(620px,100%);max-height:min(78vh,720px);overflow:auto;padding:26px 24px 22px;border:1px solid #c99a5b99;background:linear-gradient(145deg,#21170f,#100b08 72%);box-shadow:0 24px 80px #000b;color:#f3e9d8;}
+#htbDescriptionModal .htb-modal-kicker{font:9px 'DM Mono',monospace;letter-spacing:2px;color:#c99a5b;margin:0 40px 12px 0;}
+#htbDescriptionModal h3{font:clamp(21px,4vw,30px) 'Playfair Display',serif;line-height:1.15;margin:0 34px 16px 0;color:#f3e9d8;}
+#htbDescriptionModal .htb-modal-body{font-size:14px;line-height:1.85;color:#d2c3ae;white-space:pre-line;}
+#htbDescriptionModal .htb-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid #c99a5b66;background:transparent;color:#f3e9d8;font-size:20px;cursor:pointer;}
+@media(max-width:700px){#htbDescriptionModal{padding:14px}#htbDescriptionModal .htb-modal-card{padding:23px 18px 20px;max-height:82vh}#htbDescriptionModal .htb-modal-body{font-size:13px;line-height:1.75}}
+</style>
+<div id="htbDescriptionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="htbModalTitle">
+ <div class="htb-modal-card"><button class="htb-modal-close" type="button" aria-label="Tutup">×</button><p class="htb-modal-kicker">HOW TO BARISTA?? · PRODUCT DETAILS</p><h3 id="htbModalTitle"></h3><div class="htb-modal-body" id="htbModalBody"></div></div>
+</div>
+<script id="htb-description-popup-script">
+(function(){
+ const root=document.getElementById('ebookCollectionGrid');
+ const modal=document.getElementById('htbDescriptionModal');
+ if(!root||!modal)return;
+ const title=modal.querySelector('#htbModalTitle'), body=modal.querySelector('#htbModalBody');
+ function close(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ root.addEventListener('click',function(e){
+   const btn=e.target.closest('.htb-show-more');if(!btn)return;
+   title.textContent=btn.dataset.title||'Detail Produk';body.textContent=btn.dataset.description||'';
+   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+   modal.querySelector('.htb-modal-close').focus();
+ });
+ modal.querySelector('.htb-modal-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+})();
+</script>
+
+<style id="htb-description-popup-mobile-layout-v1">
+@media(max-width:700px){
+ #ebookCollectionGrid>.ebook-collection-card{grid-template-rows:auto auto minmax(0,1fr) auto auto!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{grid-column:2!important;grid-row:3!important;-webkit-line-clamp:3!important;margin:0!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;margin:0!important;min-height:25px!important;padding:5px 7px!important;font-size:7px!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{grid-column:2!important;grid-row:5!important;}
+}
+</style>
 
 </body></html>
 

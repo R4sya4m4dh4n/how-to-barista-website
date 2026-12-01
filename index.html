@@ -449,6 +449,27 @@ section:not(.hero):before {
 #ebookCollectionGrid .htb-price{display:block;grid-column:1/-1;color:#d8b47e;font:600 12px 'DM Mono',monospace;letter-spacing:1px;padding-top:3px}
 @media(max-width:700px){#ebookCollectionGrid .htb-combo-cover{min-height:200px;padding:7px}#ebookCollectionGrid .htb-price{font-size:10px}}
 </style>
+
+<style id="htb-navbar-minimal-v2">
+@media (min-width:701px) and (max-width:1100px){
+  nav{width:calc(100% - 28px);padding:9px 12px;gap:12px;}
+  nav .brand{font-size:11px;white-space:nowrap;}
+  nav .brand small{font-size:7px;letter-spacing:1px;}
+  nav .links{gap:11px;align-items:center;flex:1;justify-content:center;}
+  nav .links a{font-size:9px;white-space:nowrap;}
+  nav>div:last-child{gap:6px!important;}
+  nav>div:last-child .cta{padding:9px 10px;font-size:8px;letter-spacing:.45px;white-space:nowrap;}
+  nav>div:last-child .cta:first-child{display:none;}
+}
+@media (min-width:1101px){nav .links{gap:18px;}nav .links a{font-size:10px;}}
+@media(max-width:700px){
+  nav{width:calc(100% - 22px);padding:9px 11px;gap:8px;}
+  nav .brand{font-size:11px;}
+  nav .brand small{font-size:7px;}
+  nav>div:last-child .cta{font-size:7px;padding:8px 9px;}
+}
+</style>
+
 </head><body>
 
 <div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
@@ -642,11 +663,21 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
     const classById=new Map(classes.map(c=>[String(c.id),c]));
     async function signed(path){
       if(!path) return '';
-      const clean=String(path).replace(/^\/+/, '');
-      const attempts=[clean,clean.replace(/^how-to-barista-books\//,'')];
+      const raw=String(path).trim();
+      if(/^https?:\/\//i.test(raw)) return raw;
+      const clean=raw.replace(/^\/+/, '').replace(/^storage\/v1\/object\/(?:public|sign)\//,'');
+      const attempts=[clean,clean.replace(/^how-to-barista-books\//,''),clean.replace(/^public\//,'')];
       for(const candidate of [...new Set(attempts)]){
-        try{const r=await db.storage.from(BUCKET).createSignedUrl(candidate,3600);if(!r.error&&r.data?.signedUrl)return r.data.signedUrl;}catch(e){}
+        try{
+          const r=await db.storage.from(BUCKET).createSignedUrl(candidate,3600);
+          if(!r.error&&r.data?.signedUrl) return r.data.signedUrl;
+        }catch(e){}
+        try{
+          const pub=db.storage.from(BUCKET).getPublicUrl(candidate);
+          if(pub?.data?.publicUrl) return pub.data.publicUrl;
+        }catch(e){}
       }
+      console.warn('HTB cover path could not be resolved:',raw);
       return '';
     }
     async function coverForBook(book){return book?await signed(book.cover_path):'';}
@@ -665,8 +696,8 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(productCover){cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy">`;}
-      else if(isCombo&&validImages.length>1){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy">`).join('')}</div>`;}
+      if(productCover){cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="this.style.display=\'none\'">`;}
+      else if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
       else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
       else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
       const title=safe(p.name);

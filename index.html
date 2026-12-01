@@ -442,6 +442,13 @@ section:not(.hero):before {
   #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){-webkit-line-clamp:3;}
 }
 </style>
+
+<style id="htb-collection-v6">
+#ebookCollectionGrid .htb-combo-cover{width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;background:linear-gradient(145deg,#24170f,#100b08);padding:12px}
+#ebookCollectionGrid .htb-combo-cover img{width:34%;height:82%;object-fit:cover;border:1px solid #c99a5b;box-shadow:0 8px 18px #0009;transform:translateX(calc(var(--i)*-5px)) rotate(calc((var(--i) - 1.5)*2deg));}
+#ebookCollectionGrid .htb-price{display:block;grid-column:1/-1;color:#d8b47e;font:600 12px 'DM Mono',monospace;letter-spacing:1px;padding-top:3px}
+@media(max-width:700px){#ebookCollectionGrid .htb-combo-cover{min-height:200px;padding:7px}#ebookCollectionGrid .htb-price{font-size:10px}}
+</style>
 </head><body>
 
 <div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
@@ -605,39 +612,76 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
 })();
 </script>
 <script>
-// Public-facing Collection reads the same book records maintained in Admin Control Center.
-(async function loadAdminManagedEbookCollection(){
+// HTB Collection V6: render existing ebook + combo products from Admin records.
+(async function loadHTBCollectionV6(){
   const root=document.getElementById('ebookCollectionGrid');
   if(!root) return;
   const SUPABASE_URL='https://twflyjfpdtrthlboimhd.supabase.co';
   const SUPABASE_KEY='sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881';
-  const courseKeys={1:'jilid-1',2:'jilid-2',3:'jilid-3',4:'jilid-4'};
-  const fallbackTitles={1:'The World of Coffee',2:'Coffee Beans',3:'The Art of Brewing',4:'Kopi Menjadi Bisnis'};
-  const safe=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+  const BUCKET='how-to-barista-books';
+  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=v=>'Rp'+Number(v||0).toLocaleString('id-ID');
+  const fallback={1:'The World of Coffee',2:'Coffee Beans',3:'The Art of Brewing',4:'Kopi Menjadi Bisnis'};
+  const courseSlug={1:'jilid-1',2:'jilid-2',3:'jilid-3',4:'jilid-4'};
+  const learnLink=n=>`Learn.html?course=${courseSlug[n]}`;
   try{
     const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
-    const {data:books,error}=await db.from('books')
-      .select('id,title,description,category,course_id,cover_path,pdf_path,lynk_url')
-      .eq('category','ebook').in('course_id',[1,2,3,4]).order('course_id',{ascending:true});
-    if(error) throw error;
-    const byCourse=new Map((books||[]).map(book=>[Number(book.course_id),book]));
-    const cards=await Promise.all([1,2,3,4].map(async number=>{
-      const book=byCourse.get(number);
-      if(!book) return `<article class="ebook-collection-card"><div class="ebook-cover-frame"><div class="ebook-cover-missing">VOLUME 0${number}<br>SAMPUL BELUM TERSEDIA</div></div><span class="volume">VOLUME 0${number} · E-BOOK + CLASS</span><h3>${fallbackTitles[number]}</h3><p>Informasi sampul belum termuat. Ruang kelas tetap dapat dibuka sesuai hak akses akun.</p><div class="ebook-card-actions"><a class="primary" href="Learn.html?course=${courseKeys[number]}" onclick="openLearn('${courseKeys[number]}');return false;">MULAI BELAJAR ↗</a></div></article>`;
-      let coverUrl='',pdfUrl='';
-      if(book.cover_path){const result=await db.storage.from('how-to-barista-books').createSignedUrl(book.cover_path,3600);if(!result.error)coverUrl=result.data?.signedUrl||'';}
-      if(book.pdf_path){const result=await db.storage.from('how-to-barista-books').createSignedUrl(book.pdf_path,3600);if(!result.error)pdfUrl=result.data?.signedUrl||'';}
-      const title=safe(book.title||fallbackTitles[number]);
-      const cover=coverUrl?`<img src="${safe(coverUrl)}" alt="Sampul e-book ${title}" loading="lazy">`:`<div class="ebook-cover-missing">SAMPUL BELUM DAPAT DIMUAT</div>`;
-      const view=pdfUrl?`<a class="secondary" href="${safe(pdfUrl)}" target="_blank" rel="noopener">LIHAT BUKU ↗</a>`:`<span class="secondary" aria-disabled="true">PDF BELUM TERSEDIA</span>`;
-      const learn=`<a href="#kelas-${courseKeys[number]}" onclick="openLearn('${courseKeys[number]}');return false;">MULAI BELAJAR ↗</a>`;
-      const buy=book.lynk_url?`<a class="secondary" href="${safe(book.lynk_url)}" target="_blank" rel="noopener">BELI DI LYNK ↗</a>`:'';
-      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">VOLUME 0${number} · E-BOOK + CLASS</span><h3>${title}</h3><p>${safe(book.description||'Materi belajar HOW TO BARISTA??')}</p><div class="ebook-card-actions">${view}${learn}${buy}</div></article>`;
+    const [booksRes,productsRes,itemsRes,classesRes]=await Promise.all([
+      db.from('books').select('id,title,description,category,course_id,cover_path,pdf_path,lynk_url').in('id',[1,5,6,7]),
+      db.from('academy_products').select('id,name,slug,product_group,product_type,price_idr,lynk_url,description,status,sort_order').eq('status','active').order('sort_order',{ascending:true}),
+      db.from('academy_product_items').select('product_id,item_type,item_ref'),
+      db.from('academy_classes').select('id,title,slug,description,cover_path,status,course_id').eq('status','active')
+    ]);
+    if(booksRes.error) throw booksRes.error;
+    if(productsRes.error) throw productsRes.error;
+    if(itemsRes.error) throw itemsRes.error;
+    if(classesRes.error) throw classesRes.error;
+    const books=booksRes.data||[], products=productsRes.data||[], items=itemsRes.data||[], classes=classesRes.data||[];
+    const bookByCourse=new Map(books.map(b=>[Number(b.course_id),b]));
+    const bookById=new Map(books.map(b=>[String(b.id),b]));
+    const classById=new Map(classes.map(c=>[String(c.id),c]));
+    async function signed(path){
+      if(!path) return '';
+      const clean=String(path).replace(/^\/+/, '');
+      const attempts=[clean,clean.replace(/^how-to-barista-books\//,'')];
+      for(const candidate of [...new Set(attempts)]){
+        try{const r=await db.storage.from(BUCKET).createSignedUrl(candidate,3600);if(!r.error&&r.data?.signedUrl)return r.data.signedUrl;}catch(e){}
+      }
+      return '';
+    }
+    async function coverForBook(book){return book?await signed(book.cover_path):'';}
+    const ordered=products.filter(p=>/how-to-barista-1-plus-class|how-to-barista-jilid-[234]-plus-class|combo-[34]-jilid-htb-plus-class/.test(p.slug));
+    const cards=await Promise.all(ordered.map(async p=>{
+      const rel=items.filter(x=>x.product_id===p.id);
+      const classItems=rel.filter(x=>x.item_type==='class');
+      const ebookItems=rel.filter(x=>x.item_type==='ebook');
+      const numbers=ebookItems.map(x=>Number(x.item_ref)).map(id=>({1:1,5:2,6:3,7:4}[id])).filter(Boolean).sort();
+      const isCombo=p.product_type==='combo'||p.product_group==='combo';
+      const n=numbers[0]||1;
+      const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
+      // For individual products use their own ebook cover. For combos, compose a small visual strip
+      // from the existing included ebook covers until an explicit combo artwork path is exposed by Admin.
+      const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
+      const validImages=imageUrls.filter(Boolean);
+      let cover='';
+      if(isCombo&&validImages.length>1){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy">`).join('')}</div>`;}
+      else if(validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
+      else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>SAMPUL SEDANG DIMUAT</div>`;
+      const title=safe(p.name);
+      const subtitle=isCombo?`${numbers.length} E-BOOK · ${classItems.length} KELAS`: `VOLUME 0${n} · E-BOOK + CLASS`;
+      const desc=safe(p.description|| (isCombo?`Paket lengkap ${numbers.length} jilid HOW TO BARISTA?? beserta kelas online.`:(firstBook?.description||fallback[n])));
+      let pdf=''; if(!isCombo&&firstBook?.pdf_path) pdf=await signed(firstBook.pdf_path);
+      const view=pdf?`<a class="secondary" href="${safe(pdf)}" target="_blank" rel="noopener">LIHAT BUKU ↗</a>`:'';
+      const learn=isCombo
+        ? `<a class="primary" href="Student-Space.html">LIHAT KELAS ↗</a>`
+        : `<a class="primary" href="${learnLink(n)}" onclick="openLearn('${courseSlug[n]}');return false;">MULAI BELAJAR ↗</a>`;
+      const buy=p.lynk_url?`<a class="secondary" href="${safe(p.lynk_url)}" target="_blank" rel="noopener">BELI DI LYNK ↗</a>`:'';
+      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">${subtitle}</span><h3>${title}</h3><p>${desc}</p><div class="ebook-card-actions">${view}${learn}${buy}<span class="htb-price">${money(p.price_idr)}</span></div></article>`;
     }));
-    root.innerHTML=cards.join('');
+    root.innerHTML=cards.length?cards.join(''):'<div class="collection-error">Produk aktif belum ditemukan.</div>';
   }catch(error){
-    console.error('Collection loading error:',error);
-    root.innerHTML='<div class="collection-error">Koleksi e-book belum dapat dimuat dari database. Periksa izin baca tabel <b>books</b> dan izin akses file pada bucket <b>how-to-barista-books</b>. Data Admin tidak diubah.</div>';
+    console.error('HTB Collection V6 error:',error);
+    root.innerHTML='<div class="collection-error">Koleksi belum dapat dimuat. Silakan muat ulang halaman.</div>';
   }
 })();
 </script>
@@ -882,6 +926,40 @@ section:not(.hero):before {
   #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important; -webkit-line-clamp:3 !important;}
 }
 </style>
+
+
+<style id="htb-hide-internal-collection-notes-v5">
+/* Hide operational/admin explanations from the public-facing ebook collection. */
+#ebook-library .cover-caption,
+#ebook-library .collection-note,
+#ebook-library .admin-note,
+#ebook-library .internal-note { display:none !important; }
+</style>
+<script id="htb-remove-admin-copy-v5">
+(function(){
+  const section=document.getElementById('ebook-library');
+  if(!section) return;
+  const internalPhrases=[
+    'sampul, judul, deskripsi, dan file buku diambil',
+    'manajemen buku admin control center',
+    'sampul resmi dari koleksi admin control center',
+    'akses ruang kelas tetap mengikuti hak akses akun siswa'
+  ];
+  function cleanInternalNotes(){
+    section.querySelectorAll('p,small,.note,.caption,div').forEach(el=>{
+      if(el.closest('#ebookCollectionGrid .ebook-collection-card')) return;
+      const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+      if(text && internalPhrases.some(phrase=>text.includes(phrase))){
+        el.style.setProperty('display','none','important');
+      }
+    });
+  }
+  cleanInternalNotes();
+  const observer=new MutationObserver(cleanInternalNotes);
+  observer.observe(section,{childList:true,subtree:true,characterData:true});
+  setTimeout(()=>observer.disconnect(),10000);
+})();
+</script>
 
 </body></html>
 

@@ -1,0 +1,1170 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b08"><title>HOW TO BARISTA?? — Digital Coffee Academy</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500&display=swap');
+:root{--bg:#100B08;--surface:#19120D;--cream:#F3E9D8;--muted:#B8A894;--gold:#C99A5B;--line:#ffffff20}*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--cream);font-family:'DM Sans',sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}.mono,.meta,.eyebrow{font:9px 'DM Mono',monospace;letter-spacing:2px;color:var(--gold)}
+/* welcome */#welcome{position:fixed;inset:0;z-index:20;display:grid;place-items:center;text-align:center;background:linear-gradient(#10090499,#100904bb),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=2000') center/cover;transition:.8s}#welcome.hide{opacity:0;visibility:hidden;transform:scale(1.025)}#welcome:after{content:"";position:absolute;inset:15px;border:1px solid #c99a5b88;pointer-events:none}.welcome-inner{padding:25px;position:relative;z-index:1}.welcome-inner .bean{font-size:48px;color:var(--gold)}.welcome-inner p{font:10px 'DM Mono';letter-spacing:3px;color:#e7c797}.welcome-inner h1{font:clamp(40px,6vw,78px)/1.05 'Playfair Display';margin:25px 0}.welcome-inner button{border:0;background:none;color:#f1d5a8;font:10px 'DM Mono';letter-spacing:2px}.welcome-inner button span{display:inline-grid;place-items:center;border:1px solid var(--gold);border-radius:50%;width:34px;height:34px;margin-right:10px;animation:pulse 2s infinite}@keyframes pulse{50%{transform:translateY(4px);box-shadow:0 0 0 8px #c99a5b00}}
+nav{position:fixed;z-index:10;top:12px;left:50%;transform:translateX(-50%);width:min(94%,1200px);display:flex;align-items:center;justify-content:space-between;padding:12px 18px;background:#15100ddd;backdrop-filter:blur(16px);border:1px solid var(--line)}.brand{font:13px Georgia;letter-spacing:1px}.brand small{display:block;font:8px 'DM Mono';color:var(--muted);margin-top:4px}.links{display:flex;gap:25px;font-size:11px;color:#d3c5b2}.cta,.primary{background:var(--gold);color:#1a1009;padding:12px 16px;border:1px solid var(--gold);font-size:10px;font-weight:bold;letter-spacing:1px;transition:.25s}.cta:hover,.primary:hover{transform:translateY(-3px);box-shadow:0 10px 30px #c99a5b55}
+.hero{min-height:100vh;padding:145px 5vw 30px;background:radial-gradient(ellipse at 75% 45%,#74451f3d,transparent 40%),linear-gradient(120deg,#100b08,#1a100b);border-bottom:1px solid var(--line)}.topline,.bottom,.sectionmeta{display:flex;justify-content:space-between;align-items:center;font:9px 'DM Mono';letter-spacing:1.7px;color:#c3ae92}.topline{max-width:1200px;margin:0 auto 55px}.slide{max-width:1200px;margin:auto;min-height:440px;display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:5vw}.copy h1{font:clamp(58px,8vw,112px)/.92 'DM Sans';letter-spacing:-.075em;margin:22px 0}.copy p.desc{max-width:470px;color:var(--muted);font-size:14px;line-height:1.9;margin-bottom:27px}.visual{height:390px;display:grid;place-items:center;position:relative}.rings{width:310px;height:310px;border:1px solid #c99a5b66;border-radius:50%;position:absolute;animation:spin 30s linear infinite}.rings:after{content:"";position:absolute;inset:-40px;border:1px dashed #c99a5b55;border-radius:50%}@keyframes spin{to{transform:rotate(360deg)}}.coffee-mark{font-size:180px;color:#c99a5b;text-shadow:0 25px 35px #0008;z-index:1}.note{position:absolute;font:9px 'DM Mono';letter-spacing:2px;color:#d4b487}.note.a{top:20px;right:5px}.note.b{bottom:25px;left:0}.preview{display:none}.preview h3{font:10px 'DM Mono';color:var(--gold);letter-spacing:2px}.preview div{padding:17px 0;border-bottom:1px solid var(--line);font:20px 'Playfair Display'}.preview small{font:9px 'DM Mono';color:var(--muted);margin-right:15px}.certificate{width:78%;aspect-ratio:1.42;background:linear-gradient(135deg,#f1e4ca,#d7bb8e);border:8px double #a67b48;color:#4a301b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;box-shadow:0 30px 60px #0009;transform:rotate(-4deg);transition:.5s}.certificate:hover{transform:rotate(0) scale(1.04)}.certificate b{font:clamp(30px,4vw,48px) 'Playfair Display'}.certificate span,.certificate small,.certificate em{font:8px 'DM Mono';letter-spacing:3px}.bottom{max-width:1200px;margin:30px auto 0}.controls{display:flex;gap:8px}.controls button{width:42px;height:42px;background:none;border:1px solid #ffffff44;color:var(--cream)}.controls button:hover{background:var(--gold);color:#100b08}
+.wrap{width:min(1200px,90%);margin:auto;padding:100px 0}.sectionmeta{border-bottom:1px solid var(--line);padding-bottom:18px}.intro,.title-row,.cert-grid{display:grid;grid-template-columns:1.2fr .8fr;gap:8vw;align-items:end;margin-top:45px}.intro h2,.title-row h2,.cert-grid h2,.closing h2{font:clamp(42px,6vw,78px)/.98 'DM Sans';letter-spacing:-.06em;margin:0}.intro h2 em,.title-row h2 em,.cert-grid h2 em,.closing em{font-family:'Playfair Display';color:var(--gold)}.intro p,.title-row p,.cert-grid p{font-size:14px;line-height:1.9;color:var(--muted)}.title-row{margin-bottom:40px}.cards{display:grid;grid-template-columns:repeat(2,1fr);gap:13px}.card{min-height:280px;padding:25px;border:1px solid var(--line);background:radial-gradient(250px circle at var(--x,50%) var(--y,50%),#c99a5b22,transparent 70%),#19120d;transition:.3s;position:relative}.card:hover{transform:translateY(-5px);border-color:#c99a5b99}.card .num{font:9px 'DM Mono';color:var(--muted);letter-spacing:2px}.card .symbol{font-size:70px;color:#c99a5b66;margin:25px 0}.card h3{font:30px 'Playfair Display';font-weight:500;margin:0 0 8px}.card p{font-size:12px;line-height:1.8;color:var(--muted);max-width:440px}.syllabus{border-top:1px solid var(--line);margin-top:40px}.module{border-bottom:1px solid var(--line)}.module button{width:100%;display:flex;align-items:center;gap:25px;padding:23px 4px;background:none;border:0;color:var(--cream);text-align:left}.module strong{font:23px 'Playfair Display';font-weight:500;flex:1}.module small{font:9px 'DM Mono';color:var(--muted)}.detail{display:none;color:var(--muted);padding:0 0 20px 60px;font-size:13px}.module.open .detail{display:block}.cert-section{background:#18110c;border-block:1px solid var(--line)}.cert-grid{align-items:center}.cert-grid .certificate{margin:auto}.bento{display:grid;grid-template-columns:1.2fr .8fr;gap:12px;margin-top:35px}.bento .card{min-height:220px}.bento .large{grid-row:span 2}.marquee{overflow:hidden;border-block:1px solid var(--line);padding:35px 0;white-space:nowrap;background:#17100b}.marquee-track{display:inline-flex;gap:50px;animation:marquee 28s linear infinite;font:28px 'Playfair Display'}.marquee:hover .marquee-track{animation-play-state:paused}@keyframes marquee{to{transform:translateX(-50%)}}.plans{display:grid;grid-template-columns:1fr 1fr;gap:14px}.plan{border:1px solid var(--line);padding:25px;background:#19120d}.plan h3{font:28px 'Playfair Display'}.price{font-size:42px}.plan p,.plan li{font-size:12px;color:var(--muted);line-height:1.9}.closing{background:#18110c}.closing .wrap{padding:90px 0}.closing h2{font-size:clamp(55px,9vw,110px);margin:25px 0}.footer{padding:40px 5%;background:#0c0806;color:var(--muted);font:9px 'DM Mono';letter-spacing:1px}.footer-bottom{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding-top:20px;margin-top:35px}
+#help{position:fixed;inset:0;background:#000b;z-index:30;display:none;place-items:center;padding:15px}#help.show{display:grid}.panel{position:relative;width:min(500px,100%);background:#19120d;border:1px solid #c99a5b88;padding:30px}.panel h2{font:38px 'Playfair Display'}.panel p{color:var(--muted);font-size:13px}.panel label{display:block;padding:12px 0;border-bottom:1px solid var(--line);font-size:12px}.panel input{accent-color:var(--gold);margin-right:10px}.close{float:right;background:none;border:0;color:var(--cream)}
+@media(max-width:700px){.links{display:none}.hero{padding-top:120px}.slide{grid-template-columns:1fr;gap:0}.visual{height:260px}.topline span:last-child{display:none}.bottom>span:last-child{display:none}.wrap{padding:75px 0}.intro,.title-row,.cert-grid{grid-template-columns:1fr;gap:20px}.cards,.plans,.bento{grid-template-columns:1fr}.bento .large{grid-row:auto}.module strong{font-size:18px}.module small{display:none}.footer-bottom{flex-wrap:wrap;gap:14px}}
+@media (orientation:landscape) and (min-width:701px){.hero{min-height:100vh;padding-top:110px}.topline{margin-bottom:25px}.slide{min-height:calc(100vh - 230px)}.visual{height:340px}.copy h1{font-size:clamp(58px,7vw,100px)}}
+
+.cards .card:nth-child(1){background:linear-gradient(100deg,#17100df2 5%,#17100dbb 68%,#17100d66),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000') center/cover}
+.cards .card:nth-child(2){background:linear-gradient(100deg,#17100df2 5%,#17100dbb 68%,#17100d66),url('https://images.unsplash.com/photo-1511537190424-bbbab87ac5eb?w=1000') center/cover}
+.cards .card:nth-child(3){background:linear-gradient(100deg,#17100df2 5%,#17100dbb 68%,#17100d66),url('https://images.unsplash.com/photo-1498804103079-a6351b050096?w=1000') center/cover}
+.cards .card:nth-child(4){background:linear-gradient(100deg,#17100df2 5%,#17100dbb 68%,#17100d66),url('https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=1000') center/cover}
+.hero{background:linear-gradient(90deg,#100b08f2 0%,#100b08d9 48%,#100b0888 100%),url('https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=1800') center/cover fixed}
+.visual{background:linear-gradient(90deg,#100b08bb,#100b0833),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1200') center/cover}
+.cert-section{background:linear-gradient(90deg,#18110cf2,#18110cbb),url('https://images.unsplash.com/photo-1493857671505-72967e2e2760?w=1800') center/cover}
+.ai-popup{position:fixed;inset:0;background:#050403dd;z-index:40;display:none;place-items:center;padding:18px;backdrop-filter:blur(8px)}.ai-popup.show{display:grid}
+.ai-panel{width:min(900px,100%);display:grid;grid-template-columns:.9fr 1.1fr;background:#17100c;border:1px solid #c99a5b88;position:relative;overflow:hidden}
+.ai-art{min-height:340px;display:grid;place-items:center;background:linear-gradient(0deg,#100b08aa,#100b0844),url('https://images.unsplash.com/photo-1442512595331-e89e73853f31?w=1000') center/cover}
+.robot{width:220px;height:260px;position:relative;filter:drop-shadow(0 20px 25px #0009);animation:robotFloat 4s ease-in-out infinite}
+.robot-head{position:absolute;top:20px;left:42px;width:136px;height:116px;border:4px solid #c99a5b;border-radius:38px;background:linear-gradient(145deg,#e8ddc8,#8b7962)}
+.robot-head:before{content:'HTB';position:absolute;top:9px;left:50%;transform:translateX(-50%);font:bold 12px 'DM Mono';color:#70451f;background:#e6c18f;border-radius:20px;padding:3px 8px}
+.robot-face{position:absolute;left:27px;top:52px;width:75px;height:28px;border-radius:20px;background:#201a15}.robot-face:after{content:'••';color:#e9bd7c;letter-spacing:14px;font-size:17px;position:absolute;left:15px;top:3px}
+.robot-body{position:absolute;top:144px;left:58px;width:105px;height:92px;border-radius:28px 28px 18px 18px;background:linear-gradient(145deg,#d8cbb5,#786651);border:4px solid #c99a5b}
+.robot-arm{position:absolute;top:153px;width:24px;height:78px;border-radius:20px;background:#b6a58d;border:3px solid #c99a5b}.robot-arm.left{left:26px;transform:rotate(28deg)}.robot-arm.right{right:15px;transform:rotate(-30deg)}
+.robot-cup{position:absolute;right:0;bottom:5px;width:52px;height:48px;border-radius:5px 5px 17px 17px;background:#e6d5ba;border:3px solid #c99a5b;transform:rotate(-12deg)}.robot-cup:after{content:'';position:absolute;left:9px;top:7px;width:22px;height:17px;border:2px solid #70451f;border-top:0;border-radius:0 0 7px 7px}.robot-cup:before{content:'';position:absolute;right:-10px;top:11px;width:9px;height:12px;border:2px solid #70451f;border-left:0;border-radius:0 8px 8px 0}
+@keyframes robotFloat{50%{transform:translateY(-9px) rotate(1deg)}}
+.ai-copy{padding:34px;align-self:center}.ai-copy h2{font:clamp(30px,4vw,46px)/1 'Playfair Display';margin:12px 0}.ai-copy p{font-size:13px;line-height:1.8;color:var(--muted)}
+.ai-features{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:18px 0}.ai-features span{font-size:11px;color:#e2d2bc;padding:9px;border:1px solid var(--line)}
+.ai-close{position:absolute;right:12px;top:10px;background:#100b08aa;border:1px solid var(--line);color:white;width:34px;height:34px;border-radius:50%;z-index:2}
+@media(max-width:650px){.ai-panel{grid-template-columns:1fr}.ai-art{min-height:220px}.ai-copy{padding:22px}}
+
+/* Mobile art direction: cleaner density, same motion language */
+@media (max-width:700px){
+ nav{top:8px;width:calc(100% - 20px);padding:9px 11px;border-radius:3px}
+ .brand{font-size:11px}.brand small{font-size:7px}
+ nav .cta{padding:9px 10px;font-size:8px}
+ .hero{padding:100px 20px 22px;min-height:auto;background-attachment:scroll}
+ .topline{font-size:8px;margin-bottom:24px}
+ .slide{min-height:0;grid-template-columns:1fr;gap:4px}
+ .copy h1{font-size:clamp(48px,13vw,68px);line-height:.94;margin:15px 0}
+ .copy p.desc{font-size:12px;line-height:1.75;margin-bottom:19px}
+ .visual{height:220px;margin-top:16px;background-position:center 55%}
+ .coffee-mark{font-size:120px}.rings{width:180px;height:180px}.rings:after{inset:-22px}
+ .note{font-size:7px}.bottom{margin-top:15px;font-size:8px}
+ .controls button{width:35px;height:35px}
+ .wrap{width:calc(100% - 40px);padding:58px 0}
+ .sectionmeta{font-size:7px;letter-spacing:1px}
+ .intro,.title-row,.cert-grid{grid-template-columns:1fr;gap:14px;margin-top:25px}
+ .intro h2,.title-row h2,.cert-grid h2{font-size:clamp(38px,10vw,54px);line-height:1}
+ .intro p,.title-row p,.cert-grid p{font-size:12px;line-height:1.75}
+ .cards{grid-template-columns:1fr 1fr;gap:9px}
+ .card{min-height:205px;padding:15px;background-position:center!important}
+ .card .num{font-size:7px}.card .symbol{font-size:43px;margin:19px 0 12px}
+ .card h3{font-size:21px;line-height:1.05}.card p{font-size:10px;line-height:1.55}
+ .module button{padding:17px 0;gap:13px}.module strong{font-size:16px}.module small{display:none}
+ .detail{padding:0 0 16px 36px;font-size:11px}
+ .cert-grid{gap:28px}.cert-grid .certificate{width:88%;max-width:360px}
+ .bento{grid-template-columns:1fr 1fr;gap:9px}.bento .card{min-height:185px;padding:14px}
+ .bento .large{grid-column:1/-1;grid-row:auto;min-height:220px}
+ .marquee{padding:23px 0}.marquee-track{font-size:22px;gap:30px}
+ .plans{grid-template-columns:1fr;gap:10px}.plan{padding:20px}.plan h3{font-size:24px}.price{font-size:34px}
+ .closing .wrap{padding:65px 0}.closing h2{font-size:clamp(52px,14vw,76px)}
+ .footer{padding:28px 20px;font-size:8px}.footer-bottom{gap:12px;flex-direction:column}
+ .panel{padding:22px}.panel h2{font-size:31px}
+ .ai-panel{grid-template-columns:.8fr 1.2fr;width:min(680px,100%)}
+ .ai-art{min-height:260px}.robot{transform:scale(.82)}
+ .ai-copy{padding:20px}.ai-copy h2{font-size:29px}.ai-copy p{font-size:11px;line-height:1.65}
+ .ai-features{gap:5px;margin:12px 0}.ai-features span{font-size:9px;padding:7px}
+}
+@media (max-width:430px){
+ .cards{grid-template-columns:1fr}.card{min-height:190px;padding:17px}
+ .card .symbol{font-size:48px;margin:14px 0 10px}.card h3{font-size:23px}.card p{font-size:11px}
+ .bento{grid-template-columns:1fr}.bento .large{grid-column:auto}
+ .ai-popup{padding:10px}.ai-panel{grid-template-columns:1fr;max-height:92vh;overflow:auto}
+ .ai-art{min-height:155px}.robot{transform:scale(.58);height:155px;margin:-35px 0}
+ .ai-copy{padding:18px}.ai-copy h2{font-size:27px}
+}
+
+.hero-dots{display:flex;gap:6px;align-items:center;justify-content:center}
+.hero-dot{width:7px;height:7px;border:0;border-radius:20px;background:#8b7864;padding:0;transition:width .35s cubic-bezier(.16,1,.3,1),background .35s}
+.hero-dot.active{width:25px;background:#c99a5b}
+@media(max-width:700px){.hero-dots{gap:5px}.hero-dot{width:6px;height:6px}.hero-dot.active{width:19px}.preview{width:92%;padding:18px}.preview div{font-size:17px;padding:13px 0}}
+
+/* Single-image hero compositions */
+.visual{overflow:hidden;background-size:cover;background-position:center;border:1px solid #c99a5b55;box-shadow:0 24px 55px #0007}
+.visual:before{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#100b0877,#100b0822 55%,#100b0866);pointer-events:none}
+.visual>*{position:relative;z-index:1}
+.image-caption{position:absolute;left:7%;bottom:8%;max-width:78%;text-shadow:0 3px 18px #000}
+.image-caption span{display:block;font:9px 'DM Mono';letter-spacing:2px;color:#f0c98f;margin-bottom:12px}
+.image-caption b{font:clamp(28px,4vw,48px)/1.02 'Playfair Display';font-weight:500;color:#fff4e5}
+.certificate-scene{width:100%;height:100%;display:grid;place-items:center;perspective:1000px;background:linear-gradient(0deg,#100b0866,#100b0808)}
+.certificate{position:relative;width:min(76%,440px);aspect-ratio:1.42;padding:18px;background:linear-gradient(135deg,#f7eedb,#e6d2ad 48%,#f4e8d1);border:1px solid #9b7749;color:#4a301b;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:8px;text-align:center;box-shadow:8px 18px 25px #0009, inset 0 0 0 5px #f7ecd7,inset 0 0 0 7px #a98555;transform:rotate(-2deg) rotateY(-5deg);transition:.5s}
+.certificate:before{content:"";position:absolute;inset:13px;border:1px solid #b38b55aa;pointer-events:none}
+.certificate:after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,#8c6b3910 0 1px,transparent 1px 4px);mix-blend-mode:multiply;pointer-events:none}
+.certificate:hover{transform:rotate(0) translateY(-5px)}
+.certificate b{font:clamp(27px,4vw,43px) 'Playfair Display'}
+.certificate span,.certificate small,.certificate em,.certificate i{font:7px 'DM Mono';letter-spacing:2px}
+.certificate strong{font:600 13px 'Playfair Display';letter-spacing:2px}
+.certificate i{font-style:italic;color:#775632;margin-top:5px}
+.cert-seal{width:32px;height:32px;border:1px solid #ad8046;border-radius:50%;display:grid;place-items:center;color:#a47a45;font-size:17px;box-shadow:0 2px 4px #76552a55}
+.robot{width:250px;height:280px;position:relative;filter:drop-shadow(0 22px 22px #0009);animation:robotFloat 3.8s ease-in-out infinite}
+.robot-head{position:absolute;top:12px;left:48px;width:154px;height:132px;border:3px solid #c99a5b;border-radius:48% 48% 43% 43%;background:radial-gradient(circle at 30% 18%,#fff7e8,#d8c7aa 42%,#88745b 100%);box-shadow:inset -8px -9px 14px #4a382b55,inset 5px 5px 12px #fff8}
+.robot-head:before{content:'HTB';position:absolute;top:9px;left:50%;transform:translateX(-50%);font:bold 10px 'DM Mono';color:#70451f;background:linear-gradient(#f5d9a7,#c99a5b);border:1px solid #a77b43;border-radius:20px;padding:4px 9px;box-shadow:0 2px 4px #0004}
+.robot-face{position:absolute;left:24px;top:54px;width:100px;height:42px;border-radius:24px;background:linear-gradient(#241d18,#100d0b);box-shadow:inset 0 2px 6px #000,0 0 0 2px #b18b5b}
+.robot-face:after{content:'●  ●';color:#f2c77f;letter-spacing:10px;font-size:15px;position:absolute;left:18px;top:10px;text-shadow:0 0 9px #f6c46d}
+.robot-body{position:absolute;top:151px;left:75px;width:112px;height:103px;border-radius:43% 43% 32% 32%;background:radial-gradient(circle at 30% 15%,#fff0d5,#cbb99c 45%,#78654e);border:3px solid #c99a5b;box-shadow:inset -7px -8px 12px #4a382b55,inset 4px 4px 10px #fff8}
+.robot-body:after{content:"";position:absolute;left:37px;top:24px;width:32px;height:25px;border-radius:50%;border:2px solid #a27b4e;background:radial-gradient(circle,#f1d6a4,#9b7040)}
+.robot-arm{position:absolute;top:165px;width:34px;height:78px;border-radius:22px;background:linear-gradient(90deg,#76644f,#e5d6bd,#9c896f);border:2px solid #c99a5b;transform-origin:top center}
+.robot-arm.left{left:44px;transform:rotate(24deg);animation:waveLeft 4s ease-in-out infinite}
+.robot-arm.right{right:17px;transform:rotate(-28deg)}
+.robot-cup{position:absolute;right:-3px;bottom:2px;width:48px;height:43px;border-radius:6px 6px 15px 15px;background:linear-gradient(90deg,#b89a72,#f2e4c8,#9e7950);border:2px solid #c99a5b;transform:rotate(-12deg);box-shadow:0 5px 9px #0007}
+.robot-cup:after{content:'';position:absolute;left:8px;top:5px;width:22px;height:17px;border:2px solid #70451f;border-top:0;border-radius:0 0 7px 7px}.robot-cup:before{content:'';position:absolute;right:-10px;top:9px;width:9px;height:12px;border:2px solid #70451f;border-left:0;border-radius:0 8px 8px 0}
+@keyframes waveLeft{0%,70%,100%{transform:rotate(24deg)}80%,90%{transform:rotate(4deg)}}
+@media(max-width:700px){.image-caption b{font-size:29px}.certificate{width:82%;padding:12px}.robot{transform:scale(.9)}}
+
+
+/* DESIGNPRO-INSPIRED MOTION LAYER — HTB copy and section structure remain unchanged */
+.hero{position:relative;isolation:isolate;overflow:hidden;background:#100b08}
+.hero-motion-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:-2;opacity:.34;filter:saturate(.72) contrast(.92);pointer-events:none}
+.hero-motion-shade{position:absolute;inset:0;z-index:-1;pointer-events:none;background:
+ linear-gradient(90deg,rgba(16,11,8,.96) 0%,rgba(16,11,8,.82) 47%,rgba(16,11,8,.48) 100%),
+ linear-gradient(0deg,rgba(16,11,8,.78),transparent 48%,rgba(16,11,8,.42))}
+.hero:after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;opacity:.22;background:radial-gradient(ellipse at 72% 42%,#c99a5b55,transparent 46%);animation:heroGlow 9s ease-in-out infinite alternate}
+@keyframes heroGlow{from{transform:scale(.94) translateX(-1%);opacity:.13}to{transform:scale(1.08) translateX(1%);opacity:.3}}
+/* Warm metallic shine: same headline text, only its visual treatment changes */
+.copy h1{background:linear-gradient(105deg,#f3e9d8 0%,#f3e9d8 36%,#e7c58e 46%,#fff8e9 51%,#c99a5b 58%,#f3e9d8 72%,#f3e9d8 100%);background-size:230% 100%;background-position:100% 50%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:headlineShine 5.5s linear infinite}
+@keyframes headlineShine{0%{background-position:100% 50%}100%{background-position:-130% 50%}}
+/* Navigation pill and gentle interactive motion */
+nav{border-radius:999px;transition:background .35s,border-color .35s,transform .35s;animation:navEnter .9s cubic-bezier(.2,.8,.2,1) both}
+@keyframes navEnter{from{opacity:0;transform:translate(-50%,-16px)}to{opacity:1;transform:translate(-50%,0)}}
+.links a{transition:color .25s,opacity .25s,transform .25s;opacity:.82}
+.links a:hover{opacity:1;color:#fff;transform:translateY(-2px)}
+.brand{transition:letter-spacing .3s}
+.brand:hover{letter-spacing:1.7px}
+.cta,.primary,.controls button,.hero-dot{transition:transform .3s cubic-bezier(.2,.8,.2,1),box-shadow .3s,background .3s,border-color .3s}
+.cta:hover,.primary:hover{transform:translateY(-3px);box-shadow:0 12px 32px #c99a5b55}
+.primary{position:relative;overflow:hidden}
+.primary:after,.cta:after{content:"";position:absolute;top:-80%;left:-35%;width:22%;height:260%;background:linear-gradient(90deg,transparent,#fff8,transparent);transform:rotate(22deg);transition:left .65s}
+.primary:hover:after,.cta:hover:after{left:130%}
+.copy,.visual{animation:heroContentIn 1s cubic-bezier(.16,1,.3,1) both}
+.visual{animation-delay:.12s}
+@keyframes heroContentIn{from{opacity:0;transform:translateY(22px)}to{opacity:1;transform:translateY(0)}}
+.visual{overflow:hidden}
+.visual:before{content:"";position:absolute;inset:-12%;pointer-events:none;background:linear-gradient(110deg,transparent 35%,#fff1 48%,transparent 60%);transform:translateX(-120%);animation:visualSweep 8s ease-in-out infinite}
+@keyframes visualSweep{0%,55%{transform:translateX(-120%)}80%,100%{transform:translateX(120%)}}
+.rings{animation:spin 36s linear infinite,ringBreathe 6s ease-in-out infinite alternate}
+@keyframes ringBreathe{from{opacity:.48;scale:.97}to{opacity:1;scale:1.035}}
+.coffee-mark{animation:coffeeFloat 5s ease-in-out infinite}
+@keyframes coffeeFloat{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-12px) rotate(2deg)}}
+.hero-dot{border-radius:50%}
+.hero-dot:hover{transform:scale(1.25)}
+.controls button{border-radius:50%}
+.controls button:hover{transform:translateY(-3px) scale(1.04)}
+.card,.plan,.module button{transition:transform .35s,border-color .35s,box-shadow .35s}
+.card:hover{box-shadow:0 18px 42px #0005}
+.marquee-track{will-change:transform}
+.robot{will-change:transform;animation:robotFloat 3.8s ease-in-out infinite}
+.ai-panel{animation:panelRise .55s cubic-bezier(.16,1,.3,1) both}
+@keyframes panelRise{from{opacity:0;transform:translateY(24px) scale(.975)}to{opacity:1;transform:translateY(0) scale(1)}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}
+ .hero-motion-bg{display:none}
+}
+@media(max-width:700px){
+ nav{border-radius:22px;padding:10px 13px}
+ .hero-motion-bg{opacity:.25}
+ .hero-motion-shade{background:linear-gradient(90deg,rgba(16,11,8,.92),rgba(16,11,8,.72)),linear-gradient(0deg,rgba(16,11,8,.8),transparent 55%)}
+}
+
+
+/* GLOBAL EDITORIAL MOTION — warm title sheen + subtle movement throughout the page */
+h1,h2,h3,.section-title,.section-heading,.display-title{
+  background-image:linear-gradient(108deg,
+    currentColor 0%,currentColor 36%,
+    #e7c58e 44%,#fff8e9 49%,#c99a5b 54%,
+    currentColor 64%,currentColor 100%);
+  background-size:240% 100%;
+  background-position:110% 50%;
+  -webkit-background-clip:text;
+  background-clip:text;
+  animation:allTitleShine 7s linear infinite;
+}
+@keyframes allTitleShine{
+  0%{background-position:110% 50%}
+  100%{background-position:-140% 50%}
+}
+/* Preserve explicitly colored labels and small UI text. */
+nav h1,nav h2,.brand,.robot-head:before,.certificate span,.certificate small{
+  background-image:none;
+  -webkit-text-fill-color:initial;
+}
+section:not(.hero){position:relative;isolation:isolate}
+section:not(.hero):before{
+  content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;
+  background:radial-gradient(ellipse at var(--glow-x,78%) var(--glow-y,22%),#c99a5b12,transparent 42%);
+  opacity:.75;animation:sectionAura 12s ease-in-out infinite alternate;
+}
+@keyframes sectionAura{from{opacity:.28;transform:scale(.96)}to{opacity:.8;transform:scale(1.04)}}
+/* Ambient movement for cards, images and decorative media */
+section:not(.hero) .card,
+section:not(.hero) .plan,
+section:not(.hero) .visual,
+section:not(.hero) .module,
+section:not(.hero) .feature{
+  transition:transform .45s cubic-bezier(.2,.8,.2,1),box-shadow .45s,border-color .45s;
+}
+section:not(.hero) .card:hover,
+section:not(.hero) .plan:hover,
+section:not(.hero) .visual:hover,
+section:not(.hero) .module:hover,
+section:not(.hero) .feature:hover{
+  transform:translateY(-6px);
+  box-shadow:0 20px 46px #0005,0 0 24px #c99a5b12;
+}
+section:not(.hero) img{
+  transition:transform 1.1s cubic-bezier(.2,.8,.2,1),filter .8s;
+}
+section:not(.hero) img:hover{transform:scale(1.035);filter:saturate(1.08)}
+/* Soft, staggered reveal as page content enters view */
+.motion-reveal{opacity:0;transform:translateY(26px);transition:opacity .85s ease,transform .85s cubic-bezier(.16,1,.3,1)}
+.motion-reveal.is-visible{opacity:1;transform:translateY(0)}
+/* Slow floating accents keep the page from feeling static */
+section:not(.hero) .eyebrow,
+section:not(.hero) .tag,
+section:not(.hero) .ornament{animation:microFloat 5.5s ease-in-out infinite}
+@keyframes microFloat{0%,100%{translate:0 0}50%{translate:0 -4px}}
+@media(prefers-reduced-motion:reduce){
+  h1,h2,h3,.section-title,.section-heading,.display-title,
+  section:not(.hero):before,section:not(.hero) .eyebrow,
+  section:not(.hero) .tag,section:not(.hero) .ornament{animation:none!important}
+  .motion-reveal{opacity:1;transform:none;transition:none}
+}
+
+
+.auth-layer{position:fixed;inset:0;z-index:60;display:none;place-items:center;background:#000d;padding:16px;backdrop-filter:blur(8px)}
+.auth-layer.show{display:grid}.auth-card{width:min(460px,100%);background:#19120d;border:1px solid #c99a5b88;padding:28px;max-height:92vh;overflow:auto}
+.auth-card h2{font:34px 'Playfair Display';margin:12px 0}.auth-card label{display:block;color:var(--gold);font:10px 'DM Mono';letter-spacing:1px;margin:14px 0 6px}
+.auth-card input{width:100%;padding:13px;background:#100b08;color:var(--cream);border:1px solid #ffffff33;border-radius:3px}
+.auth-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.auth-status{min-height:22px;color:var(--muted);font-size:12px}
+.image-explain{font-size:10px!important;line-height:1.6!important;color:#ddc9aa!important;border-left:2px solid var(--gold);padding-left:10px;margin-top:12px}
+.student-shortcut{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}
+@media(max-width:700px){nav .links{display:none}nav>div:last-child{gap:5px!important}nav .cta{font-size:7px;padding:8px}}
+
+/* E-book Collection — covers are loaded from the Admin-managed books table */
+.ebook-collection-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px;align-items:stretch}
+.ebook-collection-card{min-width:0;padding:16px;background:linear-gradient(160deg,#21170f,#120d09);border:1px solid #c99a5b55;display:flex;flex-direction:column;transition:transform .3s,border-color .3s,box-shadow .3s}
+.ebook-collection-card:hover{transform:translateY(-6px);border-color:#c99a5b;box-shadow:0 18px 38px #0008}
+.ebook-cover-frame{height:300px;display:grid;place-items:center;background:radial-gradient(circle at 50% 30%,#60432666,#100b08 72%);overflow:hidden;border:1px solid #ffffff14;margin-bottom:16px}
+.ebook-cover-frame img{width:100%;height:100%;object-fit:contain;display:block}
+.ebook-cover-missing{font:10px 'DM Mono';letter-spacing:2px;color:#c99a5b;text-align:center;padding:20px}
+.ebook-collection-card .volume{font:9px 'DM Mono';letter-spacing:2px;color:#c99a5b;margin-bottom:9px}
+.ebook-collection-card h3{font:25px 'Playfair Display';font-weight:500;line-height:1.15;margin:0 0 9px;color:#f3e9d8}
+.ebook-collection-card p{font-size:12px;line-height:1.75;color:#b8a894;margin:0 0 12px}
+.ebook-collection-card .cover-caption{font-size:10px;color:#c99a5b;margin:0 0 15px}
+.ebook-card-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:8px}
+.ebook-card-actions a,.ebook-card-actions button{font-size:9px;letter-spacing:.8px;font-weight:700;padding:11px 12px;border:1px solid #c99a5b;background:#c99a5b;color:#1a1009;cursor:pointer}
+.ebook-card-actions .secondary{background:transparent;color:#e8d7bd}
+.collection-loading,.collection-error{grid-column:1/-1;padding:28px;border:1px solid #c99a5b55;color:#c8b79f;font-size:12px;line-height:1.8}
+@media(max-width:900px){.ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.ebook-cover-frame{height:270px}}
+@media(max-width:520px){.ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}.ebook-collection-card{padding:10px}.ebook-cover-frame{height:205px}.ebook-collection-card h3{font-size:19px}.ebook-collection-card p{font-size:11px}.ebook-card-actions{gap:6px}.ebook-card-actions a,.ebook-card-actions button{font-size:8px;padding:9px 8px}}
+
+/* FINAL QUALITY PASS — retain approved desktop composition; refine motion and mobile behavior */
+/* Stop the previous global all-heading shimmer: reserve sheen for the hero headline only. */
+h1,h2,h3,.section-title,.section-heading,.display-title{
+  background-image:none!important;background-size:auto!important;background-position:initial!important;
+  -webkit-background-clip:border-box!important;background-clip:border-box!important;
+  animation:none!important;color:inherit;
+}
+.copy h1{
+  background-image:linear-gradient(105deg,#f3e9d8 0%,#f3e9d8 40%,#e7c58e 48%,#fff8e9 51%,#c99a5b 57%,#f3e9d8 70%,#f3e9d8 100%)!important;
+  background-size:220% 100%!important;background-position:100% 50%!important;
+  -webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;
+  animation:headlineShine 8s ease-in-out infinite!important;
+}
+/* Remove ambient effects that create constant visual noise. */
+section:not(.hero):before{animation:none!important;opacity:.35!important;transform:none!important}
+section:not(.hero) .eyebrow,section:not(.hero) .tag,section:not(.hero) .ornament{animation:none!important}
+.visual:before{animation:none!important;opacity:.45}
+.rings{animation:ringBreathe 9s ease-in-out infinite alternate!important}
+.coffee-mark{animation:coffeeFloat 8s ease-in-out infinite!important}
+.card:hover,.ebook-collection-card:hover,.plan:hover{transform:translateY(-3px);box-shadow:0 12px 28px #0005}
+section:not(.hero) img:hover{transform:none;filter:none}
+.cta:hover,.primary:hover{transform:translateY(-2px);box-shadow:0 8px 22px #c99a5b33}
+.primary:after,.cta:after{display:none}
+.robot{animation:robotFloat 6s ease-in-out infinite!important}
+/* Scroll reveals stay subtle and never hide content if motion code is delayed. */
+.motion-reveal{transform:translateY(14px);transition:opacity .55s ease,transform .65s cubic-bezier(.22,1,.36,1)}
+/* Accessible, compact mobile navigation. Desktop nav remains unchanged. */
+.mobile-nav-toggle{display:none;background:transparent;color:var(--cream);border:1px solid var(--line);padding:8px 10px;font-size:16px;line-height:1}
+@media(max-width:700px){
+ nav{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:8px;align-items:center}
+ nav .links{display:none;grid-column:1/-1;grid-row:2;flex-direction:column;gap:0;padding:7px 0 2px;border-top:1px solid var(--line)}
+ nav.mobile-open .links{display:flex}
+ nav .links a{padding:11px 7px;border-bottom:1px solid #ffffff12;font-size:11px}
+ .mobile-nav-toggle{display:block;grid-column:2;grid-row:1;border-radius:3px}
+ nav>div:last-child{grid-column:3;grid-row:1;gap:5px!important}
+ nav>div:last-child .cta{padding:8px 9px;font-size:7px;white-space:nowrap}nav>div:last-child .cta:first-child{display:none}
+ .hero{min-height:auto;padding:104px 18px 22px}
+ .copy h1{font-size:clamp(42px,11vw,62px);line-height:.98;letter-spacing:-.06em}
+ .visual{height:clamp(190px,55vw,245px);margin-top:12px}
+ .wrap{width:calc(100% - 36px);padding:54px 0}
+ .ebook-collection-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+ .ebook-collection-card{padding:10px}
+ .ebook-cover-frame{height:clamp(155px,48vw,205px)}
+ .ebook-collection-card h3{font-size:clamp(16px,4.8vw,20px)}
+ .ebook-card-actions{display:grid;grid-template-columns:1fr}
+ .ebook-card-actions a,.ebook-card-actions button{width:100%;text-align:center;min-height:38px}
+ .certificate{transform:none!important}
+ .hero-motion-bg{display:block;opacity:.16;filter:saturate(.62) contrast(.9)}
+ .hero-motion-shade{opacity:1}
+}
+@media(max-width:360px){
+ nav{width:calc(100% - 14px);padding:8px}
+ nav>div:last-child .cta{font-size:6px;padding:7px}
+ .brand{font-size:10px}
+ .ebook-collection-grid{grid-template-columns:1fr}
+ .ebook-cover-frame{height:250px}
+ .copy h1{font-size:42px}
+}
+@media(min-width:701px){.mobile-nav-toggle{display:none!important}}
+@media(prefers-reduced-motion:reduce){
+ *,*:before,*:after{animation:none!important;transition:none!important;scroll-behavior:auto!important}
+ .motion-reveal{opacity:1!important;transform:none!important}
+ .hero-motion-bg{display:none!important}
+}
+
+
+/* MOTION RESTORE — final override after legacy motion rules */
+@keyframes htbHeadlineSweep {
+  0%, 18% { background-position: 120% 50%; }
+  82%, 100% { background-position: -120% 50%; }
+}
+@keyframes htbAmbientDrift {
+  0% { transform: translate3d(-1.5%,0,0) scale(.98); opacity:.22; }
+  50% { transform: translate3d(1.5%,-.6%,0) scale(1.035); opacity:.48; }
+  100% { transform: translate3d(-1.5%,0,0) scale(.98); opacity:.22; }
+}
+@keyframes htbSoftGlow {
+  0%,100% { opacity:.18; }
+  50% { opacity:.42; }
+}
+/* Shimmer only on key editorial headings, not every small heading */
+.copy h1,
+.intro h2,
+.title-row h2,
+.cert-grid h2,
+.closing h2 {
+  background-image:linear-gradient(108deg,currentColor 0%,currentColor 38%,#e7c58e 47%,#fff8e9 51%,#c99a5b 56%,currentColor 66%,currentColor 100%) !important;
+  background-size:230% 100% !important;
+  background-position:120% 50%;
+  -webkit-background-clip:text !important;
+  background-clip:text !important;
+  -webkit-text-fill-color:transparent;
+  animation:htbHeadlineSweep 8s ease-in-out infinite !important;
+}
+/* Restore a very restrained ambient movement behind sections */
+section:not(.hero):before {
+  animation:htbAmbientDrift 18s ease-in-out infinite alternate !important;
+  opacity:.32 !important;
+  will-change:transform,opacity;
+}
+.hero:after {
+  animation:htbSoftGlow 10s ease-in-out infinite !important;
+}
+.visual:before {
+  animation:visualSweep 11s ease-in-out infinite !important;
+  opacity:.3 !important;
+}
+.hero-motion-bg { display:block; }
+@media(max-width:700px) {
+  .hero-motion-bg { display:block !important; opacity:.22 !important; }
+  .hero:after { animation-duration:14s !important; }
+  section:not(.hero):before { animation-duration:22s !important; opacity:.24 !important; }
+  .copy h1,.intro h2,.title-row h2,.cert-grid h2,.closing h2 { animation-duration:10s !important; }
+}
+@media(prefers-reduced-motion:reduce) {
+  /* Accessibility preference remains respected. */
+  .copy h1,.intro h2,.title-row h2,.cert-grid h2,.closing h2,
+  section:not(.hero):before,.hero:after,.visual:before,.hero-motion-bg {
+    animation:none !important;
+  }
+}
+
+</style>
+<style id="htb-ebook-landscape-mobile">
+/* Mobile Collection: compact landscape cards. Desktop layout remains unchanged. */
+@media (max-width:700px){
+  #ebookCollectionGrid{align-items:stretch;}
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 min(89vw,520px);
+    min-height:252px;
+    height:auto;
+    padding:12px;
+    display:grid;
+    grid-template-columns:minmax(104px,36%) minmax(0,1fr);
+    grid-template-rows:auto auto minmax(0,1fr) auto auto;
+    column-gap:13px;
+    row-gap:5px;
+    align-content:stretch;
+    scroll-snap-align:center;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1;
+    grid-row:1 / 6;
+    width:100%;
+    height:100%;
+    min-height:220px;
+    margin:0;
+    align-self:stretch;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.volume{grid-column:2;grid-row:1;align-self:end;font-size:8px;letter-spacing:1.35px;margin:0;line-height:1.45;}
+  #ebookCollectionGrid>.ebook-collection-card>h3{grid-column:2;grid-row:2;font-size:clamp(16px,4.6vw,21px);line-height:1.15;margin:2px 0 3px;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){grid-column:2;grid-row:3;font-size:11px;line-height:1.5;margin:0;display:-webkit-box;-webkit-line-clamp:4;-webkit-box-orient:vertical;overflow:hidden;}
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{grid-column:2;grid-row:4;font-size:9px;line-height:1.35;margin:2px 0 4px;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+    grid-column:2;grid-row:5;
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    gap:6px;
+    margin:0;padding:0;
+    align-self:end;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a,
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>button,
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>.secondary{
+    min-width:0;width:100%;min-height:34px;
+    display:flex;align-items:center;justify-content:center;
+    text-align:center;white-space:normal;
+    font-size:8px;line-height:1.25;letter-spacing:.35px;
+    padding:7px 5px;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a:nth-child(2){grid-column:1 / -1;}
+}
+@media(max-width:360px){
+  #ebookCollectionGrid>.ebook-collection-card{flex-basis:91vw;grid-template-columns:minmax(94px,34%) minmax(0,1fr);column-gap:9px;padding:9px;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{min-height:218px;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){-webkit-line-clamp:3;}
+}
+</style>
+
+<style id="htb-collection-v6">
+#ebookCollectionGrid .htb-combo-cover{width:100%;height:100%;min-height:220px;display:flex;align-items:center;justify-content:center;gap:0;overflow:hidden;background:linear-gradient(145deg,#24170f,#100b08);padding:12px}
+#ebookCollectionGrid .htb-combo-cover img{width:34%;height:82%;object-fit:cover;border:1px solid #c99a5b;box-shadow:0 8px 18px #0009;transform:translateX(calc(var(--i)*-5px)) rotate(calc((var(--i) - 1.5)*2deg));}
+#ebookCollectionGrid .htb-price{display:block;grid-column:1/-1;color:#d8b47e;font:600 12px 'DM Mono',monospace;letter-spacing:1px;padding-top:3px}
+@media(max-width:700px){#ebookCollectionGrid .htb-combo-cover{min-height:200px;padding:7px}#ebookCollectionGrid .htb-price{font-size:10px}}
+</style>
+
+<style id="htb-navbar-minimal-v2">
+@media (min-width:701px) and (max-width:1100px){
+  nav{width:calc(100% - 28px);padding:9px 12px;gap:12px;}
+  nav .brand{font-size:11px;white-space:nowrap;}
+  nav .brand small{font-size:7px;letter-spacing:1px;}
+  nav .links{gap:11px;align-items:center;flex:1;justify-content:center;}
+  nav .links a{font-size:9px;white-space:nowrap;}
+  nav>div:last-child{gap:6px!important;}
+  nav>div:last-child .cta{padding:9px 10px;font-size:8px;letter-spacing:.45px;white-space:nowrap;}
+  nav>div:last-child .cta:first-child{display:none;}
+}
+@media (min-width:1101px){nav .links{gap:18px;}nav .links a{font-size:10px;}}
+@media(max-width:700px){
+  nav{width:calc(100% - 22px);padding:9px 11px;gap:8px;}
+  nav .brand{font-size:11px;}
+  nav .brand small{font-size:7px;}
+  nav>div:last-child .cta{font-size:7px;padding:8px 9px;}
+}
+</style>
+
+</head><body>
+
+<div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
+ <div class="auth-card">
+  <button class="close" style="float:right" onclick="closeAuth()">✕</button>
+  <div class="eyebrow">ONE ACCOUNT · WHOLE ACADEMY</div>
+  <h2 id="authTitle">Masuk ke HOW TO BARISTA??</h2>
+  <p id="authIntro">Gunakan satu akun untuk Student Space, semua kelas yang kamu miliki, dan layanan AI sesuai hak akses.</p>
+  <form id="globalAuthForm">
+   <label for="globalEmail">EMAIL</label><input id="globalEmail" type="email" autocomplete="email" required>
+   <label for="globalPassword">PASSWORD</label><input id="globalPassword" type="password" autocomplete="current-password" minlength="6" required>
+   <div class="auth-actions"><button class="primary" type="submit" id="globalAuthSubmit">MASUK</button><button class="cta" type="button" onclick="switchAuthMode()">BUAT AKUN</button></div>
+  </form>
+  <p class="auth-status" id="globalAuthStatus" role="status"></p>
+  <div class="student-shortcut"><button class="cta" onclick="openStudentSpace()">BUKA STUDENT SPACE →</button></div>
+ </div>
+</div>
+
+<section id="welcome"><div class="welcome-inner"><div class="bean">◒</div><p>WELCOME TO HOW TO BARISTA??</p><small class="mono">ONLINE ACADEMY CLASS</small><h1>Selamat datang<br>calon barista!!</h1><button onclick="enter()"><span>↓</span> START HERE</button><p style="font-size:8px;opacity:.7">SCROLL OR CLICK TO ENTER</p></div></section>
+<nav id="htbMainNav"><a class="brand" href="#top">HOW TO BARISTA??<small>ONLINE COFFEE ACADEMY</small></a><button class="mobile-nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavLinks" onclick="toggleMobileNav()">☰</button><div class="links" id="mainNavLinks"><a href="#academy">Academy</a><a href="#ebook-library">E-Book Classes</a><a href="#classes">Premium Classes</a><a href="#learning">Learning path</a><a href="#certificates">Certificates</a><a href="#ai-personal">AI Tutor</a><a href="#student-space" onclick="openStudentSpace();return false;">Student Space</a></div><div class="nav-actions" style="display:flex;gap:8px;align-items:center"><button class="cta nav-login" onclick="openAuth()">SIGN IN / CREATE ACCOUNT</button></div></nav>
+<section class="hero" id="top"><video class="hero-motion-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4"></video><div class="hero-motion-shade"></div><div class="topline"><span>EST. FOR THE CURIOUS</span><span>COFFEE KNOWLEDGE / 01—04</span></div><div class="slide"><div class="copy"><div class="eyebrow" id="eyebrow">THE ART & SCIENCE OF COFFEE</div><h1 id="headline">Brew your craft.<br>Build your future.</h1><p class="desc" id="description">Akademi kopi digital untuk kamu yang ingin memahami kopi lebih dalam—dari karakter beans, sensory, teknik seduh, sampai peluang bisnis.</p><a class="primary" id="heroLink" href="#academy">EXPLORE THE ACADEMY →</a></div><div class="visual" id="visual"><div class="rings"></div><div class="coffee-mark">◒</div><span class="note a">ORIGIN / PROCESS / FLAVOUR</span><span class="note b">A CRAFT WORTH LEARNING</span></div></div><div class="bottom"><span id="slideNo">01 / 03</span><div class="hero-dots" id="heroDots"></div><div class="controls"><button onclick="prev()">←</button><button onclick="next()">→</button></div><span>SCROLL TO EXPLORE ↓</span></div></section>
+<section class="wrap" id="academy"><div class="sectionmeta"><span>01 / THE ACADEMY</span><span>KNOWLEDGE, BREWED WITH INTENTION</span></div><div class="intro"><h2>Not just making coffee.<br><em>Understanding</em> it.</h2><div><p>HOW TO BARISTA?? adalah ruang belajar digital untuk mengenal kopi secara lebih utuh. Dari biji hingga cangkir, dari rasa hingga peluang bisnis—belajar dengan arah, bukan sekadar mengikuti resep.</p><a class="primary" href="#ebook-library">EXPLORE E-BOOK CLASSES →</a></div></div></section>
+<section class="wrap" id="ebook-library">
+  <div class="sectionmeta"><span>02 / E-BOOK + PDF CLASSES</span><span>FOUR VOLUMES · ONE STUDENT ACCOUNT</span></div>
+  <div class="title-row"><h2>Build your<br><em>coffee foundation.</em></h2><p>Empat e-book dan kelas pendamping. Setelah masuk, siswa melihat semua materi yang memang menjadi hak akses akunnya.</p></div>
+  <div id="ebookCollectionGrid" class="ebook-collection-grid" aria-live="polite">
+    <div class="collection-loading">Memuat sampul dan informasi e-book dari perpustakaan...</div>
+  </div>
+  
+</section>
+
+<section class="wrap" id="classes"><div class="sectionmeta"><span>03 / PREMIUM CLASSES</span><span>FOUR STARTING POINTS</span></div><div class="title-row"><h2>Choose your<br><em>next chapter.</em></h2><p>Empat kelas awal untuk membangun pemahaman dan keterampilan kopi secara bertahap.</p></div><div class="cards"><article class="card"><span class="num">01 / SENSORY</span><div class="symbol">◉</div><h3>Kalibrasi Rasa</h3><p>Latih sensory, kenali karakter rasa, dan bangun konsistensi saat mencicipi kopi.</p><p class="image-explain">Visual: suasana eksplorasi kopi dan sensory. Menggambarkan latihan mengenali aroma, rasa, dan karakter beans.</p></article><article class="card"><span class="num">02 / ROASTING</span><div class="symbol">◌</div><h3>Roaster Instructions</h3><p>Pahami proses roasting dan bagaimana profil sangrai membentuk karakter beans.</p><p class="image-explain">Visual: peralatan dan suasana pengolahan kopi. Menggambarkan proses sangrai serta pengaruhnya terhadap karakter biji.</p></article><article class="card"><span class="num">03 / BREWING</span><div class="symbol">⌁</div><h3>Art of Coffee</h3><p>Kenali teknik, prinsip, dan keputusan penting dalam perjalanan menyeduh kopi.</p><p class="image-explain">Visual: aktivitas penyeduhan. Menggambarkan teknik, variabel ekstraksi, dan konsistensi brewing.</p></article><article class="card"><span class="num">04 / BUSINESS</span><div class="symbol">→</div><h3>Global Coffee Business Tactics</h3><p>Lihat peluang bisnis kopi dan pelajari strategi untuk membangun usaha.</p><p class="image-explain">Visual: lingkungan coffee shop. Menggambarkan operasional, pengalaman pelanggan, dan peluang bisnis kopi.</p></article></div></section>
+
+<section class="wrap" id="learning"><div class="sectionmeta"><span>04 / LEARNING PATH</span><span>STRUCTURED, NOT RUSHED</span></div><div class="title-row"><h2>Learn with<br><em>intention.</em></h2><p>Materi disusun agar setiap tahap membangun pemahaman dari fondasi menuju penerapan.</p></div><div class="syllabus"><div class="module open"><button onclick="toggleModule(this)"><span class="mono">01</span><strong>Memahami karakter coffee beans</strong><small>12–18 menit</small><span>⌄</span></button><div class="detail">Fondasi asal, varietas, proses, dan karakter biji kopi.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">02</span><strong>Mengenali rasa dan sensory</strong><small>15–22 menit</small><span>⌄</span></button><div class="detail">Membangun kosakata rasa dan latihan cupping.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">03</span><strong>Teknik dan konsistensi brewing</strong><small>18–25 menit</small><span>⌄</span></button><div class="detail">Memahami variabel seduh dan evaluasi hasil.</div></div><div class="module"><button onclick="toggleModule(this)"><span class="mono">04</span><strong>Dari skill menjadi peluang</strong><small>15–20 menit</small><span>⌄</span></button><div class="detail">Menerapkan pengetahuan kopi ke konteks profesional.</div></div></div></section>
+<section class="cert-section" id="certificates"><div class="wrap"><div class="sectionmeta"><span>05 / YOUR MILESTONE</span><span>LEARN IT. EARN IT.</span></div><div class="cert-grid"><div><div class="eyebrow">A MARK OF YOUR PROGRESS</div><h2>Make your learning<br><em>something tangible.</em></h2><p>Selesaikan kelas, tuntaskan materi, dan raih sertifikat sebagai penanda perjalanan belajarmu di HOW TO BARISTA??.</p><a class="primary" href="#ebook-library">EXPLORE E-BOOK CLASSES →</a></div><div class="certificate"><span>HOW TO BARISTA??</span><b>Certificate</b><small>OF ACHIEVEMENT</small><div style="font-size:25px;color:#a47a45">✦</div><strong>YOUR NAME</strong><em>LEARN · PRACTICE · GROW</em></div></div></div></section>
+<section class="wrap"><div class="sectionmeta"><span>06 / THE HTB APPROACH</span><span>BUILT FOR CURIOUS MINDS</span></div><div class="bento"><article class="card large"><span class="num">01 / LEARN</span><div class="symbol">▤</div><h3>Knowledge with context.</h3><p>Materi yang membantu kamu memahami alasan di balik setiap proses, bukan hanya menghafal langkah.</p></article><article class="card"><span class="num">02 / PRACTICE</span><div class="symbol">◉</div><h3>Practice your palate.</h3><p>Bangun kepekaan rasa dan konsistensi.</p></article><article class="card"><span class="num">03 / PROGRESS</span><div class="symbol">✳</div><h3>Track your progress.</h3><p>Perjalanan belajar yang lebih terarah.</p></article></div></section>
+<div class="marquee"><div class="marquee-track">✳ Sensory Journal　✳ V60 Brew Log　✳ Coffee Brand Identity　✳ Roast Profile Notes　✳ Brew Bar Concept　✳ Coffee Business Canvas　✳ Sensory Journal　✳ V60 Brew Log　✳ Coffee Brand Identity　✳ Roast Profile Notes　✳ Brew Bar Concept　✳ Coffee Business Canvas　</div></div>
+<section class="wrap" id="ai-personal"><div class="sectionmeta"><span>07 / AI TUTOR WEBSITE — STANDALONE SERVICE</span><span>YOUR COFFEE COMPANION</span></div><button class="primary" onclick='document.getElementById("aiPopup").classList.add("show")'>MEET YOUR AI TUTOR →</button><div class="title-row"><h2>Ask better.<br><em>Learn deeper.</em></h2><p>AI percakapan khusus dunia kopi, seperti ChatGPT untuk coffee knowledge. Layanannya berdiri sendiri dan memiliki hak langganan Basic, Pro, dan Mentor—terpisah dari pembelian kelas PDF maupun Premium Class.</p></div><div class="plans"><article class="plan"><span class="mono">BASIC / PERSONAL</span><h3>Start with clarity.</h3><div class="price">Rp15.000 <small style="font-size:11px;color:var(--muted)">/ bulan</small></div><p>✓ Konsultasi bebas seputar materi HTB<br>✓ Jawaban dan solusi yang membantu<br>✓ Pendamping belajar personal</p><button class="primary" onclick="alert('Pendaftaran AI Tutor Basic akan dihubungkan setelah integrasi.')">START FREE TRIAL →</button></article><article class="plan" style="border-color:#c99a5b88"><span class="mono">PRO / FULL EXPERIENCE</span><h3>Go beyond the basics.</h3><div class="price">Rp25.000 <small style="font-size:11px;color:var(--muted)">/ bulan</small></div><p>✓ Seluruh fitur Basic<br>✓ Fitur AI Tutor Pro yang direncanakan<br>✓ Pengalaman dan personalisasi lanjutan</p><button class="primary" onclick="alert('Pendaftaran AI Tutor Pro akan dihubungkan setelah integrasi.')">START FREE TRIAL →</button></article></div></section>
+
+<section class="wrap" id="ai-class-modes">
+  <div class="sectionmeta"><span>07 / AI INSIDE THE CLASSES</span><span>ONE COFFEE AI ECOSYSTEM</span></div>
+  <div class="title-row"><h2>Different ways<br><em>to learn.</em></h2><p>AI dalam kelas menggunakan pusat kecerdasan yang dapat dikonfigurasi, tetapi pengalaman dan hak aksesnya mengikuti jenis kelas.</p></div>
+  <div class="cards">
+    <article class="card"><span class="num">PDF CLASS</span><div class="symbol">▤</div><h3>AI Tutor + E-book</h3><p>AI membantu menjelaskan isi PDF, membimbing materi, dan menjawab pertanyaan. Suara laki-laki atau perempuan dapat disiapkan; tidak menggunakan avatar bergerak.</p><p class="image-explain">Visual: e-book pada layar perangkat. Fokus pengalaman adalah membaca materi sambil berdiskusi dengan AI.</p></article>
+    <article class="card"><span class="num">PREMIUM MASTERCLASS</span><div class="symbol">✦</div><h3>AI Avatar Instructor</h3><p>Untuk Kalibrasi Rasa, Roaster Instructions, Art of Coffee, dan Global Coffee Business Tactics. Avatar pengajar bergerak, pilihan gender, suara, karakter, serta ekspresi menjadi fitur kelas ini.</p><p class="image-explain">Visual: instruktur virtual. Menggambarkan pengalaman masterclass dengan avatar pengajar yang tampil di layar.</p></article>
+  </div>
+</section>
+<section class="closing"><div class="wrap"><div class="eyebrow">YOUR COFFEE JOURNEY STARTS HERE</div><h2>Curiosity is the<br><em>first ingredient.</em></h2><button class="primary" onclick="document.getElementById('help').classList.add('show')">FIND YOUR LEARNING PATH →</button></div></section>
+<footer class="footer">HOW TO BARISTA?? — ONLINE COFFEE ACADEMY<div class="footer-bottom"><span>© 2026 HOW TO BARISTA??</span><span>ABOUT THE AUTHOR — RASYA RAMADHAN</span><a href="#top">BACK TO TOP ↑</a></div></footer>
+
+<style>
+#htbPortal{position:fixed;inset:0;z-index:100;background:#100b08;display:none;flex-direction:column}
+#htbPortal.open{display:flex}
+#htbPortalBar{height:54px;flex:0 0 54px;display:flex;align-items:center;justify-content:space-between;padding:0 16px;background:#15100d;border-bottom:1px solid #c99a5b55;color:#f3e9d8;font:11px 'DM Mono',monospace;letter-spacing:1px}
+#htbPortalBar button{background:#c99a5b;color:#1a1009;border:0;padding:9px 13px;font-weight:bold}
+#htbPortalFrame{width:100%;height:calc(100% - 54px);border:0;background:#100b08}
+@media(max-width:600px){#htbPortalBar{height:50px;flex-basis:50px;padding:0 10px;font-size:9px}#htbPortalFrame{height:calc(100% - 50px)}}
+</style>
+<div id="htbPortal" aria-hidden="true">
+ <div id="htbPortalBar"><span id="htbPortalTitle">HOW TO BARISTA?? / STUDENT SPACE</span><button type="button" onclick="closePortal()">← KEMBALI KE WEBSITE</button></div>
+ <iframe id="htbPortalFrame" title="HOW TO BARISTA learning portal" loading="lazy" allow="fullscreen"></iframe>
+</div>
+<div class="ai-popup" id="aiPopup"><div class="ai-panel"><button class="ai-close" onclick='document.getElementById("aiPopup").classList.remove("show")'>✕</button><div class="ai-art"><div class="robot"><div class="robot-head"><div class="robot-face"></div></div><div class="robot-body"></div><div class="robot-arm left"></div><div class="robot-arm right"></div><div class="robot-cup"></div></div></div><div class="ai-copy"><div class="eyebrow">AI TUTOR PERSONAL / HOW TO BARISTA??</div><h2>Your coffee questions,<br><em style="color:var(--gold)">answered with care.</em></h2><p>Teman belajar AI untuk memahami materi kelas HOW TO BARISTA??. AI Tutor Website memiliki cakupan konsultasi kopi yang lebih luas. Avatar bukan fitur wajib layanan ini; fitur avatar bergerak disiapkan khusus untuk AI Instructor di Premium Class.</p><div class="ai-features"><span>Chat seputar kopi</span><span>Analisis sensory & brewing</span><span>Paket Basic / Pro</span><span>Mentor & fitur lanjutan</span></div><p><b>Basic — Rp15.000/bulan</b><br>Konsultasi bebas, jawaban dan solusi terbaik.</p><p><b>Pro — Rp25.000/bulan</b><br>Seluruh fitur Pro yang telah direncanakan.</p><p><b>Mentor — Premium</b><br>Variasi usia, emosi, dan kepribadian sebagai add-on.</p><p style="font-size:10px">Start free trial sebelum berlangganan. Integrasi pembayaran dan aktivasi menyusul.</p></div></div></div>
+<div id="help"><div class="panel"><button class="close" onclick="document.getElementById('help').classList.remove('show')">✕</button><div class="eyebrow">LET'S FIND YOUR PATH</div><h2>Mulai dari mana perjalanan kopimu?</h2><p>Pilih yang paling menggambarkan dirimu.</p><label><input type="checkbox">Saya baru mulai mengenal kopi</label><label><input type="checkbox">Sudah pernah belajar kopi</label><label><input type="checkbox">Punya pengalaman kerja di coffee shop</label><label><input type="checkbox">Ingin mendalami sensory / roasting / bisnis</label><br><button class="primary" onclick="alert('Rekomendasi kelas akan diaktifkan saat integrasi.')">LIHAT REKOMENDASI →</button></div></div>
+<script>
+const slides=[
+{eyebrow:"THE ART & SCIENCE OF COFFEE",title:"Brew your craft.<br>Build your future.",desc:"Akademi kopi digital untuk memahami kopi lebih dalam—dari beans, sensory, teknik seduh, sampai peluang bisnis.",label:"EXPLORE THE ACADEMY →",kind:"bean",photo:"photo-1495474472287-4d71bcdd2085"},
+{eyebrow:"FOUR SIGNATURE CLASSES",title:"A deeper cup.<br>A stronger skill.",desc:"Empat kelas pilihan untuk membangun pemahaman dan keterampilan kopi secara bertahap.",label:"DISCOVER THE CLASSES →",kind:"classes",photo:"photo-1511537190424-bbbab87ac5eb"},
+{eyebrow:"YOUR NEXT MILESTONE",title:"Learn it.<br>Earn your certificate.",desc:"Selesaikan kelas dan raih sertifikat sebagai penanda perjalanan belajarmu.",label:"PREVIEW CERTIFICATES →",kind:"certificate",photo:"photo-1493857671505-72967e2e2760"},
+{eyebrow:"SENSORY / TASTE CALIBRATION",title:"Train your palate.<br>Trust your senses.",desc:"Kenali karakter rasa, bangun kosakata sensory, dan latih konsistensi mencicipi kopi.",label:"EXPLORE SENSORY CLASS →",kind:"sensory",photo:"photo-1442512595331-e89e73853f31"},
+{eyebrow:"THE BREWING CRAFT",title:"Every pour has<br>a purpose.",desc:"Pelajari variabel seduh, teknik ekstraksi, dan cara membaca hasil di setiap cangkir.",label:"EXPLORE BREWING →",kind:"brewing",photo:"photo-1498804103079-a6351b050096"},
+{eyebrow:"COFFEE AS A BUSINESS",title:"Turn passion<br>into possibility.",desc:"Lihat dunia kopi dari sisi bisnis, peluang, strategi, dan pengalaman pelanggan.",label:"EXPLORE BUSINESS →",kind:"business",photo:"photo-1445116572660-236099ec97a0"}
+];let index=0;
+document.getElementById('heroDots').innerHTML=slides.map((item,i)=>'<button class="hero-dot '+(i===0?'active':'')+'" aria-label="Slide '+(i+1)+'" onclick="goToSlide('+i+')"></button>').join('');
+function goToSlide(n){index=n;render()}
+function render(){
+ let s=slides[index];
+ document.getElementById('eyebrow').textContent=s.eyebrow;
+ document.getElementById('headline').innerHTML=s.title;
+ document.getElementById('description').textContent=s.desc;
+ document.getElementById('heroLink').textContent=s.label;
+ document.getElementById('heroLink').href=index===2?'#certificates':index===1?'#ebook-library':index===4?'#learning':index===5?'#ebook-library':'#ebook-library';
+ document.getElementById('slideNo').textContent=String(index+1).padStart(2,'0')+' / '+String(slides.length).padStart(2,'0');
+ let v=document.getElementById('visual');
+ v.style.backgroundImage="linear-gradient(90deg,#100b08bb,#100b0844),url('https://images.unsplash.com/"+s.photo+"?w=1400')";
+ if(s.kind==='bean')v.innerHTML='<div class="rings"></div><div class="coffee-mark">◒</div><span class="note a">ORIGIN / PROCESS / FLAVOUR</span><span class="note b">A CRAFT WORTH LEARNING</span>';
+ else if(s.kind==='classes')v.innerHTML='<div class="image-caption"><span>THE SIGNATURE CLASSES</span><b>Four paths.<br>One craft.</b></div>';
+ else if(s.kind==='certificate')v.innerHTML='<div class="certificate-scene"><div class="certificate"><span>HOW TO BARISTA??</span><small>DEMO · NOT AN ISSUED CERTIFICATE</small><b>Certificate Preview</b><div class="cert-seal">✦</div><strong>PARTICIPANT NAME</strong><em>PROGRAM / CLASS NAME</em><i>PREVIEW ONLY</i></div></div>';
+ else if(s.kind==='sensory')v.innerHTML='<div class="image-caption"><span>SENSORY / TASTE CALIBRATION</span><b>Understand<br>every note.</b></div>';
+ else if(s.kind==='brewing')v.innerHTML='<div class="image-caption"><span>THE BREWING CRAFT</span><b>Make every<br>pour count.</b></div>';
+ else v.innerHTML='<div class="image-caption"><span>COFFEE AS A BUSINESS</span><b>Build your<br>coffee future.</b></div>';
+ v.animate([{opacity:.2,transform:'translateY(12px)'},{opacity:1,transform:'translateY(0)'}],{duration:550,easing:'cubic-bezier(.16,1,.3,1)'});
+ document.querySelectorAll('.hero-dot').forEach((d,i)=>d.classList.toggle('active',i===index));
+}
+function next(){index=(index+1)%slides.length;render()}function prev(){index=(index+slides.length-1)%slides.length;render()}function enter(){document.getElementById('welcome').classList.add('hide')}function toggleModule(btn){btn.parentElement.classList.toggle('open')}
+function toggleMobileNav(){const nav=document.querySelector('nav');const btn=document.querySelector('.mobile-nav-toggle');const opened=nav.classList.toggle('mobile-open');btn.setAttribute('aria-expanded',String(opened));btn.setAttribute('aria-label',opened?'Tutup menu navigasi':'Buka menu navigasi');btn.textContent=opened?'×':'☰';}
+document.querySelectorAll('#mainNavLinks a').forEach(link=>link.addEventListener('click',()=>{const nav=document.querySelector('nav');const btn=document.querySelector('.mobile-nav-toggle');nav.classList.remove('mobile-open');if(btn){btn.setAttribute('aria-expanded','false');btn.textContent='☰';}}));
+window.addEventListener('wheel',e=>{if(e.deltaY>10)enter()},{once:true,passive:true});window.addEventListener('touchmove',enter,{once:true,passive:true});
+let heroTouchX=0;const heroArea=document.querySelector('.hero');
+heroArea.addEventListener('touchstart',e=>{heroTouchX=e.changedTouches[0].screenX},{passive:true});
+heroArea.addEventListener('touchend',e=>{const dx=e.changedTouches[0].screenX-heroTouchX;if(Math.abs(dx)>45){dx<0?next():prev()}},{passive:true});
+document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointermove',e=>{let r=card.getBoundingClientRect();card.style.setProperty('--x',(e.clientX-r.left)+'px');card.style.setProperty('--y',(e.clientY-r.top)+'px')}));
+</script>
+<script>
+(() => {
+  const selectors = 'section:not(.hero) h2, section:not(.hero) h3, section:not(.hero) .card, section:not(.hero) .plan, section:not(.hero) .visual, section:not(.hero) .feature, section:not(.hero) .module';
+  const nodes = document.querySelectorAll(selectors);
+  nodes.forEach((node, index) => {
+    node.classList.add('motion-reveal');
+    node.style.transitionDelay = (Math.min(index % 4, 3) * 75) + 'ms';
+  });
+  if (!('IntersectionObserver' in window)) {
+    nodes.forEach(node => node.classList.add('is-visible'));
+    return;
+  }
+  const observer = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('is-visible');
+        observer.unobserve(entry.target);
+      }
+    });
+  }, {threshold: 0.12, rootMargin: '0px 0px -35px 0px'});
+  nodes.forEach(node => observer.observe(node));
+})();
+</script>
+
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+(() => {
+ const URL="https://twflyjfpdtrthlboimhd.supabase.co";
+ const KEY="sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881";
+ const client=window.supabase.createClient(URL,KEY);
+ let mode="signin";
+ const layer=document.getElementById("authLayer"), form=document.getElementById("globalAuthForm");
+ const status=document.getElementById("globalAuthStatus"), submit=document.getElementById("globalAuthSubmit");
+ window.openAuth=()=>{layer.classList.add("show");status.textContent="";};
+ window.closeAuth=()=>layer.classList.remove("show");
+ window.switchAuthMode=()=>{mode=mode==="signin"?"signup":"signin";document.getElementById("authTitle").textContent=mode==="signin"?"Masuk ke HOW TO BARISTA??":"Buat akun siswa";submit.textContent=mode==="signin"?"MASUK":"DAFTAR";};
+ window.openStudentSpace=async()=>{const {data}=await client.auth.getSession();if(!data.session){openAuth();return;}openPortal('Student-Space.html','STUDENT SPACE');};
+ window.openPortal=(path,title)=>{const portal=document.getElementById('htbPortal');document.getElementById('htbPortalTitle').textContent='HOW TO BARISTA?? / '+(title||'LEARNING SPACE');document.getElementById('htbPortalFrame').src=path;portal.classList.add('open');portal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';history.replaceState(null,'',location.pathname+location.search+'#portal');};
+ window.openLearn=(course)=>openPortal('Learn.html?course='+encodeURIComponent(course),'RUANG KELAS / '+course.toUpperCase());
+ window.closePortal=()=>{const portal=document.getElementById('htbPortal');portal.classList.remove('open');portal.setAttribute('aria-hidden','true');document.getElementById('htbPortalFrame').src='about:blank';document.body.style.overflow='';history.replaceState(null,'',location.pathname+location.search);};
+ window.addEventListener('message',e=>{if(e.data==='HTB_CLOSE_PORTAL')closePortal();});
+ form.addEventListener("submit",async e=>{
+  e.preventDefault();submit.disabled=true;status.textContent="Memproses akun...";
+  const email=document.getElementById("globalEmail").value.trim();
+  const password=document.getElementById("globalPassword").value;
+  try{
+   let result=mode==="signin"
+    ? await client.auth.signInWithPassword({email,password})
+    : await client.auth.signUp({email,password,options:{emailRedirectTo:location.origin}});
+   if(result.error)throw result.error;
+   if(mode==="signup"&&!result.data.session){status.textContent="Akun dibuat. Periksa email untuk verifikasi sebelum masuk.";return;}
+   status.textContent="Berhasil masuk. Membuka Student Space...";
+   openPortal("Student-Space.html","STUDENT SPACE");
+  }catch(err){status.textContent=err.message||"Tidak dapat memproses akun.";}
+  finally{submit.disabled=false;}
+ });
+})();
+</script>
+<script>
+// HTB Collection V6: render existing ebook + combo products from Admin records.
+(async function loadHTBCollectionV6(){
+  const root=document.getElementById('ebookCollectionGrid');
+  if(!root) return;
+  const SUPABASE_URL='https://twflyjfpdtrthlboimhd.supabase.co';
+  const SUPABASE_KEY='sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881';
+  const BUCKET='how-to-barista-books';
+  const safe=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const money=v=>'Rp'+Number(v||0).toLocaleString('id-ID');
+  const fallback={1:'The World of Coffee',2:'Coffee Beans',3:'The Art of Brewing',4:'Kopi Menjadi Bisnis'};
+  const courseSlug={1:'jilid-1',2:'jilid-2',3:'jilid-3',4:'jilid-4'};
+  const learnLink=n=>`Learn.html?course=${courseSlug[n]}`;
+  try{
+    const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+    const [booksRes,productsRes,itemsRes,classesRes]=await Promise.all([
+      db.from('books').select('id,title,description,category,course_id,cover_path,pdf_path,lynk_url').in('id',[1,5,6,7]),
+      db.from('academy_products').select('id,name,slug,product_group,product_type,price_idr,lynk_url,description,status,sort_order,cover_path').eq('status','active').order('sort_order',{ascending:true}),
+      db.from('academy_product_items').select('product_id,item_type,item_ref'),
+      db.from('academy_classes').select('id,title,slug,description,cover_path,status,course_id').eq('status','active')
+    ]);
+    if(booksRes.error) throw booksRes.error;
+    if(productsRes.error) throw productsRes.error;
+    if(itemsRes.error) throw itemsRes.error;
+    if(classesRes.error) throw classesRes.error;
+    const books=booksRes.data||[], products=productsRes.data||[], items=itemsRes.data||[], classes=classesRes.data||[];
+    const bookByCourse=new Map(books.map(b=>[Number(b.course_id),b]));
+    const bookById=new Map(books.map(b=>[String(b.id),b]));
+    const classById=new Map(classes.map(c=>[String(c.id),c]));
+    async function signed(path){
+      if(!path) return '';
+      const raw=String(path).trim();
+      if(/^https?:\/\//i.test(raw)) return raw;
+      // The bucket is PRIVATE. Never create a public URL as a fallback.
+      let clean=raw.replace(/^\/+/, '').replace(/^storage\/v1\/object\/(?:public|sign)\//,'');
+      clean=clean.replace(/^how-to-barista-books\//,'').replace(/^public\//,'');
+      let lastError='';
+      try{
+        const result=await db.storage.from(BUCKET).createSignedUrl(clean,3600);
+        if(!result.error && result.data?.signedUrl) return result.data.signedUrl;
+        lastError=result.error?.message || 'Storage did not return a signed URL';
+        console.error('HTB Storage signed URL failed:',{bucket:BUCKET,path:clean,error:result.error});
+      }catch(error){
+        lastError=error?.message || String(error);
+        console.error('HTB Storage signed URL exception:',{bucket:BUCKET,path:clean,error});
+      }
+      console.warn('HTB cover path could not be resolved:',{raw,lastError});
+      return '';
+    }
+    async function coverForBook(book){return book?await signed(book.cover_path):'';}
+    const ordered=products.filter(p=>/how-to-barista-1-plus-class|how-to-barista-jilid-[234]-plus-class|combo-[34]-jilid-htb-plus-class/.test(p.slug));
+    const cards=await Promise.all(ordered.map(async p=>{
+      const rel=items.filter(x=>x.product_id===p.id);
+      const classItems=rel.filter(x=>x.item_type==='class');
+      const ebookItems=rel.filter(x=>x.item_type==='ebook');
+      const numbers=ebookItems.map(x=>Number(x.item_ref)).map(id=>({1:1,5:2,6:3,7:4}[id])).filter(Boolean).sort();
+      const isCombo=p.product_type==='combo'||p.product_group==='combo';
+      const n=numbers[0]||1;
+      const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
+      // Always prefer the product's own Admin-selected cover (including Combo 3/4).
+      // Fall back to included ebook covers only when no product cover is saved.
+      const productCover=await signed(p.cover_path);
+      const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
+      const validImages=imageUrls.filter(Boolean);
+      let cover='';
+      if(productCover){
+        const fallbackCover=!isCombo?validImages[0]:'';
+        cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="${fallbackCover?`this.onerror=null;this.src='${safe(fallbackCover)}'`:'this.style.display=\'none\''}">`;
+      }
+      else if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
+      else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
+      else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
+      const title=safe(p.name);
+      const subtitle=isCombo?`${numbers.length} E-BOOK · ${classItems.length} KELAS`: `VOLUME 0${n} · E-BOOK + CLASS`;
+      const rawDesc=String(p.description|| (isCombo?`Paket lengkap ${numbers.length} jilid HOW TO BARISTA?? beserta kelas online.`:(firstBook?.description||fallback[n])));
+      const desc=safe(rawDesc);
+      const moreButton=rawDesc.trim().length>125?`<button class="htb-show-more" type="button" data-description="${desc}" data-title="${title}">SHOW MORE +</button>`:'';
+      let pdf=''; if(!isCombo&&firstBook?.pdf_path) pdf=await signed(firstBook.pdf_path);
+      const view=pdf?`<a class="secondary" href="${safe(pdf)}" target="_blank" rel="noopener">LIHAT BUKU →</a>`:'';
+      const learn=isCombo
+        ? `<a class="primary" href="Student-Space.html">LIHAT KELAS →</a>`
+        : `<a class="primary" href="${learnLink(n)}" onclick="openLearn('${courseSlug[n]}');return false;">MULAI BELAJAR →</a>`;
+      const buy=p.lynk_url?`<a class="secondary" href="${safe(p.lynk_url)}" target="_blank" rel="noopener">BELI DI LYNK →</a>`:'';
+      return `<article class="ebook-collection-card"><div class="ebook-cover-frame">${cover}</div><span class="volume">${subtitle}</span><h3>${title}</h3><p class="htb-desc-preview">${desc}</p>${moreButton}<div class="ebook-card-actions">${view}${learn}${buy}<span class="htb-price">${money(p.price_idr)}</span></div></article>`;
+    }));
+    root.innerHTML=cards.length?cards.join(''):'<div class="collection-error">Produk aktif belum ditemukan.</div>';
+  }catch(error){
+    console.error('HTB Collection V6 error:',error);
+    root.innerHTML='<div class="collection-error">Koleksi belum dapat dimuat. Silakan muat ulang halaman.</div>';
+  }
+})();
+</script>
+
+
+<style id="htb-mobile-horizontal-collections">
+/* Mobile-first horizontal card rails: preserve desktop grids, reduce vertical length on phones. */
+@media (max-width:700px){
+  #ebookCollectionGrid,
+  #classes .cards,
+  .bento,
+  #ai-personal .plans,
+  #ai-personal + .wrap .cards,
+  #learning .syllabus{
+    display:flex !important;
+    flex-wrap:nowrap !important;
+    overflow-x:auto !important;
+    overflow-y:hidden !important;
+    gap:12px !important;
+    padding:2px 4vw 18px !important;
+    margin-left:-5.5vw !important;
+    margin-right:-5.5vw !important;
+    scroll-snap-type:x mandatory;
+    scroll-padding-inline:4vw;
+    -webkit-overflow-scrolling:touch;
+    overscroll-behavior-x:contain;
+    scrollbar-width:none;
+  }
+  #ebookCollectionGrid::-webkit-scrollbar,
+  #classes .cards::-webkit-scrollbar,
+  .bento::-webkit-scrollbar,
+  #ai-personal .plans::-webkit-scrollbar,
+  #learning .syllabus::-webkit-scrollbar{display:none}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 min(78vw,310px);scroll-snap-align:start}
+  #classes .cards>.card{flex:0 0 min(78vw,310px);min-height:250px;scroll-snap-align:start}
+  .bento>.card{flex:0 0 min(78vw,310px);min-height:220px;grid-row:auto!important;grid-column:auto!important;scroll-snap-align:start}
+  #ai-personal .plans>.plan{flex:0 0 min(82vw,330px);scroll-snap-align:start}
+  #learning .syllabus>.module{flex:0 0 min(82vw,330px);align-self:flex-start;border:1px solid var(--line);padding:0 12px;scroll-snap-align:start}
+  #learning .syllabus .module button{gap:10px;padding:17px 0}
+  #learning .syllabus .module strong{font-size:17px}
+  #learning .syllabus .module small{display:none}
+  #learning .syllabus .module .detail{padding:0 0 16px;font-size:12px}
+  /* Keep swipe cards visually compact and avoid nested grid sizing rules. */
+  .bento .large{grid-row:auto!important;grid-column:auto!important;min-height:220px}
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card,
+  #classes .cards>.card,
+  .bento>.card{flex-basis:84vw}
+}
+@media (prefers-reduced-motion:reduce){
+  #ebookCollectionGrid,#classes .cards,.bento,#ai-personal .plans,#learning .syllabus{scroll-behavior:auto}
+}
+</style>
+
+
+
+<style id="htb-motion-final-patch">
+/* Final motion patch: restore visible, restrained motion without changing layout or brand colors. */
+@keyframes htbTitleSweepFinal {
+  0%, 12% { background-position: 125% 50%; }
+  82%, 100% { background-position: -125% 50%; }
+}
+@keyframes htbAmbientFinal {
+  0%,100% { transform: translate3d(-1%,0,0) scale(.98); opacity:.20; }
+  50% { transform: translate3d(1%, -0.5%, 0) scale(1.035); opacity:.42; }
+}
+@keyframes htbHeroLightFinal {
+  0%,100% { opacity:.16; transform:scale(.98) translateX(-.5%); }
+  50% { opacity:.36; transform:scale(1.04) translateX(.5%); }
+}
+@keyframes htbVisualSweepFinal {
+  0%,58% { transform:translateX(-130%); opacity:0; }
+  68% { opacity:.32; }
+  88%,100% { transform:translateX(130%); opacity:0; }
+}
+/* Only major editorial headings shimmer; small card titles remain still for readability. */
+.copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2 {
+  background-image:linear-gradient(108deg, #f3e9d8 0%, #f3e9d8 36%, #e7c58e 46%, #fff8e9 51%, #c99a5b 56%, #f3e9d8 68%, #f3e9d8 100%) !important;
+  background-size:230% 100% !important;
+  background-position:125% 50%;
+  -webkit-background-clip:text !important; background-clip:text !important;
+  -webkit-text-fill-color:transparent !important;
+  animation:htbTitleSweepFinal 8.5s ease-in-out infinite !important;
+}
+/* Keep the original page background and layout; add only a quiet light movement. */
+.hero:after {
+  content:""; position:absolute; inset:0; pointer-events:none; z-index:-1;
+  background:radial-gradient(ellipse at 72% 42%, #c99a5b55, transparent 48%);
+  animation:htbHeroLightFinal 12s ease-in-out infinite !important;
+}
+section:not(.hero):before {
+  animation:htbAmbientFinal 19s ease-in-out infinite !important;
+  will-change:transform,opacity;
+}
+.visual:before {
+  animation:htbVisualSweepFinal 10s ease-in-out infinite !important;
+}
+.hero-motion-bg { display:block !important; }
+@media(max-width:700px) {
+  .hero-motion-bg { display:block !important; opacity:.22 !important; }
+  .copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2 { animation-duration:10s !important; }
+  section:not(.hero):before { animation-duration:23s !important; opacity:.22; }
+  .visual:before { animation-duration:12s !important; }
+}
+/* Respect an explicit reduced-motion preference from the visitor's device. */
+@media(prefers-reduced-motion:reduce) {
+  .copy h1, .intro h2, .title-row h2, .cert-grid h2, .closing h2,
+  section:not(.hero):before, .hero:after, .visual:before, .hero-motion-bg {
+    animation:none !important;
+  }
+  .hero-motion-bg { display:none !important; }
+}
+</style>
+
+
+<style id="htb-cover-dominant-mobile-v3">
+/* Mobile Collection V3: let the official cover lead; compact supporting copy/actions. */
+@media (max-width:700px){
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 96vw !important;
+    min-height:350px !important;
+    height:350px !important;
+    padding:10px !important;
+    display:grid !important;
+    grid-template-columns:minmax(0,54%) minmax(0,1fr) !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto !important;
+    column-gap:10px !important;
+    row-gap:6px !important;
+    align-content:stretch !important;
+    scroll-snap-align:center;
+    overflow:hidden;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1 !important; grid-row:1 / 5 !important;
+    width:100% !important; height:100% !important; min-height:0 !important;
+    margin:0 !important; align-self:stretch !important;
+    display:grid; place-items:center;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+    width:100% !important; height:100% !important;
+    object-fit:contain !important; object-position:center !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.volume{
+    grid-column:2 !important; grid-row:1 !important;
+    align-self:end; font-size:7px !important; letter-spacing:1px !important;
+    line-height:1.35 !important; margin:0 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{
+    grid-column:2 !important; grid-row:2 !important;
+    font-size:clamp(15px,4.1vw,19px) !important;
+    line-height:1.12 !important; margin:0 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){
+    grid-column:2 !important; grid-row:3 !important;
+    align-self:start; font-size:10px !important; line-height:1.42 !important;
+    margin:0 !important; display:-webkit-box !important;
+    -webkit-line-clamp:4 !important; -webkit-box-orient:vertical !important; overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{
+    display:none !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+    grid-column:2 !important; grid-row:4 !important;
+    display:grid !important; grid-template-columns:minmax(0,1fr) !important;
+    gap:5px !important; margin:0 !important; padding:0 !important;
+    align-self:end !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+    grid-column:1 !important; width:100% !important; min-width:0 !important;
+    min-height:29px !important; padding:6px 4px !important;
+    display:flex !important; align-items:center !important; justify-content:center !important;
+    text-align:center !important; white-space:normal !important;
+    font-size:7px !important; line-height:1.15 !important; letter-spacing:.25px !important;
+  }
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex-basis:96vw !important; height:330px !important; min-height:330px !important;
+    grid-template-columns:minmax(0,53%) minmax(0,1fr) !important;
+    column-gap:8px !important; padding:8px !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{font-size:15px !important;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important;-webkit-line-clamp:3 !important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{font-size:6.5px !important;min-height:27px !important;}
+}
+</style>
+
+
+<style id="htb-cover-dominant-mobile-v4">
+/* V4: cover-first mobile cards; remove admin-origin captions and keep copy/actions compact. */
+@media (max-width:700px){
+  #ebookCollectionGrid{gap:12px !important; padding-inline:2px !important;}
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 96vw !important; width:96vw !important; max-width:620px !important;
+    min-height:370px !important; height:370px !important;
+    display:grid !important; grid-template-columns:minmax(0,62%) minmax(0,1fr) !important;
+    grid-template-rows:auto auto minmax(0,1fr) auto !important;
+    gap:7px 10px !important; padding:10px !important; overflow:hidden !important;
+    align-items:stretch !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1 !important; grid-row:1 / 5 !important;
+    width:100% !important; height:100% !important; min-height:0 !important;
+    margin:0 !important; display:flex !important; align-items:center !important; justify-content:center !important;
+    overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+    display:block !important; width:100% !important; height:100% !important;
+    max-width:100% !important; max-height:100% !important; object-fit:contain !important;
+    object-position:center !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.volume{
+    grid-column:2 !important; grid-row:1 !important; margin:0 !important;
+    font-size:7px !important; line-height:1.3 !important; letter-spacing:1px !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{
+    grid-column:2 !important; grid-row:2 !important; margin:0 !important;
+    font-size:clamp(15px,4vw,19px) !important; line-height:1.12 !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){
+    grid-column:2 !important; grid-row:3 !important; margin:0 !important;
+    font-size:10px !important; line-height:1.4 !important;
+    display:-webkit-box !important; -webkit-box-orient:vertical !important;
+    -webkit-line-clamp:3 !important; overflow:hidden !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{display:none !important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+    grid-column:2 !important; grid-row:4 !important; margin:0 !important; padding:0 !important;
+    display:flex !important; flex-direction:column !important; gap:5px !important;
+    align-self:end !important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+    width:100% !important; min-width:0 !important; min-height:29px !important;
+    padding:6px 4px !important; display:flex !important; align-items:center !important;
+    justify-content:center !important; text-align:center !important;
+    font-size:7px !important; line-height:1.15 !important; letter-spacing:.25px !important;
+  }
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{height:340px !important; min-height:340px !important; grid-template-columns:minmax(0,60%) minmax(0,1fr) !important; gap:6px 8px !important;}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px !important; -webkit-line-clamp:3 !important;}
+}
+</style>
+
+
+<style id="htb-hide-internal-collection-notes-v5">
+/* Hide operational/admin explanations from the public-facing ebook collection. */
+#ebook-library .cover-caption,
+#ebook-library .collection-note,
+#ebook-library .admin-note,
+#ebook-library .internal-note { display:none !important; }
+</style>
+<script id="htb-remove-admin-copy-v5">
+(function(){
+  const section=document.getElementById('ebook-library');
+  if(!section) return;
+  const internalPhrases=[
+    'sampul, judul, deskripsi, dan file buku diambil',
+    'manajemen buku admin control center',
+    'sampul resmi dari koleksi admin control center',
+    'akses ruang kelas tetap mengikuti hak akses akun siswa'
+  ];
+  function cleanInternalNotes(){
+    section.querySelectorAll('p,small,.note,.caption,div').forEach(el=>{
+      if(el.closest('#ebookCollectionGrid .ebook-collection-card')) return;
+      const text=(el.innerText||el.textContent||'').replace(/\s+/g,' ').trim().toLowerCase();
+      if(text && internalPhrases.some(phrase=>text.includes(phrase))){
+        el.style.setProperty('display','none','important');
+      }
+    });
+  }
+  cleanInternalNotes();
+  const observer=new MutationObserver(cleanInternalNotes);
+  observer.observe(section,{childList:true,subtree:true,characterData:true});
+  setTimeout(()=>observer.disconnect(),10000);
+})();
+</script>
+
+
+<style id="htb-description-popup-v1">
+.htb-desc-preview{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:3;overflow:hidden;}
+.htb-show-more{display:inline-flex;align-items:center;justify-content:center;align-self:flex-start;width:auto!important;min-height:30px!important;margin:0 0 12px;padding:7px 11px!important;border:1px solid #c99a5b!important;background:transparent!important;color:#d8b47e!important;font:600 9px 'DM Mono',monospace!important;letter-spacing:1px;cursor:pointer;}
+.htb-show-more:hover{background:#c99a5b!important;color:#100b08!important;}
+#htbDescriptionModal{position:fixed;inset:0;z-index:99999;display:none;align-items:center;justify-content:center;padding:18px;background:#080604df;backdrop-filter:blur(9px);}
+#htbDescriptionModal.is-open{display:flex;}
+#htbDescriptionModal .htb-modal-card{position:relative;width:min(620px,100%);max-height:min(78vh,720px);overflow:auto;padding:26px 24px 22px;border:1px solid #c99a5b99;background:linear-gradient(145deg,#21170f,#100b08 72%);box-shadow:0 24px 80px #000b;color:#f3e9d8;}
+#htbDescriptionModal .htb-modal-kicker{font:9px 'DM Mono',monospace;letter-spacing:2px;color:#c99a5b;margin:0 40px 12px 0;}
+#htbDescriptionModal h3{font:clamp(21px,4vw,30px) 'Playfair Display',serif;line-height:1.15;margin:0 34px 16px 0;color:#f3e9d8;}
+#htbDescriptionModal .htb-modal-body{font-size:14px;line-height:1.85;color:#d2c3ae;white-space:pre-line;}
+#htbDescriptionModal .htb-modal-close{position:absolute;top:12px;right:12px;width:36px;height:36px;border:1px solid #c99a5b66;background:transparent;color:#f3e9d8;font-size:20px;cursor:pointer;}
+@media(max-width:700px){#htbDescriptionModal{padding:14px}#htbDescriptionModal .htb-modal-card{padding:23px 18px 20px;max-height:82vh}#htbDescriptionModal .htb-modal-body{font-size:13px;line-height:1.75}}
+</style>
+<div id="htbDescriptionModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="htbModalTitle">
+ <div class="htb-modal-card"><button class="htb-modal-close" type="button" aria-label="Tutup">×</button><p class="htb-modal-kicker">HOW TO BARISTA?? · PRODUCT DETAILS</p><h3 id="htbModalTitle"></h3><div class="htb-modal-body" id="htbModalBody"></div></div>
+</div>
+<script id="htb-description-popup-script">
+(function(){
+ const root=document.getElementById('ebookCollectionGrid');
+ const modal=document.getElementById('htbDescriptionModal');
+ if(!root||!modal)return;
+ const title=modal.querySelector('#htbModalTitle'), body=modal.querySelector('#htbModalBody');
+ function close(){modal.classList.remove('is-open');modal.setAttribute('aria-hidden','true');document.body.style.overflow='';}
+ root.addEventListener('click',function(e){
+   const btn=e.target.closest('.htb-show-more');if(!btn)return;
+   title.textContent=btn.dataset.title||'Detail Produk';body.textContent=btn.dataset.description||'';
+   modal.classList.add('is-open');modal.setAttribute('aria-hidden','false');document.body.style.overflow='hidden';
+   modal.querySelector('.htb-modal-close').focus();
+ });
+ modal.querySelector('.htb-modal-close').addEventListener('click',close);
+ modal.addEventListener('click',e=>{if(e.target===modal)close();});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape'&&modal.classList.contains('is-open'))close();});
+})();
+</script>
+
+<style id="htb-description-popup-mobile-layout-v1">
+@media(max-width:700px){
+ #ebookCollectionGrid>.ebook-collection-card{grid-template-rows:auto auto minmax(0,1fr) auto auto!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{grid-column:2!important;grid-row:3!important;-webkit-line-clamp:3!important;margin:0!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;margin:0!important;min-height:25px!important;padding:5px 7px!important;font-size:7px!important;}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{grid-column:2!important;grid-row:5!important;}
+}
+</style>
+
+
+
+<style id="htb-responsive-correction-v7">
+/* Tablet: simplify navigation into a compact dropdown instead of squeezing every link. */
+@media (min-width:701px) and (max-width:1100px){
+  nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;align-items:center!important;padding:10px 14px!important;}
+  nav .brand{font-size:12px!important;white-space:nowrap!important;}
+  nav .brand small{font-size:7px!important;}
+  nav .mobile-nav-toggle{display:block!important;grid-column:2;grid-row:1;padding:9px 12px!important;border-radius:3px!important;}
+  nav .links{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;width:100%!important;max-height:70vh!important;overflow:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px!important;background:#17100df5!important;border:1px solid var(--line)!important;backdrop-filter:blur(18px)!important;}
+  nav.mobile-open .links{display:flex!important;}
+  nav .links a{display:block!important;padding:12px 14px!important;font-size:12px!important;border-bottom:1px solid #c99a5b33!important;}
+  nav>div:last-child{grid-column:3;grid-row:1;gap:0!important;}
+  nav>div:last-child .cta:first-child{display:none!important;}
+  nav>div:last-child .cta:last-child{display:block!important;padding:10px 12px!important;font-size:8px!important;white-space:nowrap!important;}
+}
+/* Small screens: keep the book carousel compact; don't let one card occupy almost the whole viewport. */
+@media (max-width:700px){
+  #ebookCollectionGrid{gap:12px!important;padding-inline:4px!important;}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 86vw!important;width:86vw!important;max-width:430px!important;height:330px!important;min-height:330px!important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{min-height:0!important;}
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{flex-basis:90vw!important;width:90vw!important;height:320px!important;min-height:320px!important;}
+}
+</style>
+
+
+<style id="htb-device-carousel-cover-v8">
+/* Phone: full portrait cover with a horizontal swipe carousel. */
+@media (max-width:700px){
+  #ebookCollectionGrid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:14px!important;padding:4px 5vw 16px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:5vw!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;align-items:stretch!important}
+  #ebookCollectionGrid::-webkit-scrollbar{display:none!important}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 82vw!important;width:82vw!important;max-width:390px!important;height:auto!important;min-height:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important;scroll-snap-align:center!important;overflow:hidden!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{order:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#100b08!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+  #ebookCollectionGrid>.ebook-collection-card>.volume{order:1!important;margin:2px 0 0!important;font-size:8px!important;line-height:1.4!important}
+  #ebookCollectionGrid>.ebook-collection-card>h3{order:2!important;margin:0!important;font-size:21px!important;line-height:1.15!important}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){order:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important;font-size:12px!important;line-height:1.6!important;margin:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{display:none!important}
+  #ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{order:3!important;-webkit-line-clamp:3!important}
+  #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{order:4!important;align-self:flex-start!important;margin:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{order:5!important;display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:7px!important;margin:2px 0 0!important;padding:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{width:100%!important;min-height:38px!important;padding:9px 10px!important;font-size:9px!important;letter-spacing:.5px!important}
+}
+/* Keep the navigation pinned while the page or collection is scrolled. */
+nav{position:fixed!important;top:12px!important;z-index:1000!important}
+@media(max-width:700px){nav{position:fixed!important;top:10px!important}}
+@media(prefers-reduced-motion:reduce){#ebookCollectionGrid{scroll-behavior:auto!important}}
+</style>
+
+
+<style id="htb-nav-only-after-welcome-v1">
+/* Welcome screen stays intact; the site navigation appears only after START HERE. */
+body:has(#welcome:not(.hide)) #htbMainNav{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
+body:has(#welcome.hide) #htbMainNav{opacity:1;visibility:visible;pointer-events:auto;}
+/* Keep the menu available at every screen size; Student Space lives inside it. */
+#htbMainNav{display:flex!important;align-items:center;gap:14px;}
+#htbMainNav .mobile-nav-toggle{display:block!important;flex:0 0 auto;}
+#htbMainNav .links{display:none!important;position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;width:100%!important;max-height:70vh!important;overflow:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px!important;background:#17100df5!important;border:1px solid var(--line)!important;backdrop-filter:blur(18px)!important;}
+#htbMainNav.mobile-open .links{display:flex!important;}
+#htbMainNav .links a{display:block!important;padding:12px 14px!important;border-bottom:1px solid #c99a5b33!important;font-size:12px!important;}
+#htbMainNav .nav-actions{margin-left:auto!important;flex:0 0 auto!important;}
+#htbMainNav .nav-login{display:inline-flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;white-space:nowrap!important;}
+#htbMainNav.is-scrolled .nav-login{opacity:1!important;visibility:visible!important;}
+@media(max-width:700px){
+ #htbMainNav{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:9px!important;padding:10px 12px!important;}
+ #htbMainNav .brand{grid-column:1;grid-row:1;font-size:11px!important;}
+ #htbMainNav .mobile-nav-toggle{grid-column:2;grid-row:1;padding:9px 12px!important;}
+ #htbMainNav .nav-actions{grid-column:3;grid-row:1;margin:0!important;}
+ #htbMainNav .nav-login{font-size:7px!important;padding:9px 8px!important;}
+}
+@media(max-width:380px){#htbMainNav{gap:6px!important;padding:8px!important}#htbMainNav .brand{font-size:9px!important}#htbMainNav .nav-login{font-size:6px!important;padding:8px 6px!important}}
+</style>
+
+</body></html>
+
+
+
+<style id="htb-collection-compact-order-v1">
+/* Collection now leads into Premium Classes. Compact editorial cards, no oversized poster tiles. */
+#ebook-library{padding-top:74px;padding-bottom:70px}
+#ebook-library .title-row{margin-top:25px;margin-bottom:24px}
+#ebookCollectionGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+#ebookCollectionGrid>.ebook-collection-card{display:grid!important;grid-template-columns:minmax(105px,30%) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:5px 13px!important;min-height:0!important;height:auto!important;padding:12px!important;border:1px solid #c99a5b44!important;background:linear-gradient(145deg,#20160f,#120d09)!important;box-shadow:none!important;transform:none!important}
+#ebookCollectionGrid>.ebook-collection-card:hover{border-color:#c99a5b99!important;box-shadow:0 8px 22px #0005!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{grid-column:1!important;grid-row:1 / span 4!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important;margin:0!important;border:1px solid #ffffff18!important;background:#100b08!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{width:100%!important;height:100%!important;object-fit:contain!important}
+#ebookCollectionGrid>.ebook-collection-card>.volume{grid-column:2!important;grid-row:1!important;margin:2px 0 0!important;font-size:8px!important;letter-spacing:1.1px!important;line-height:1.4!important}
+#ebookCollectionGrid>.ebook-collection-card>h3{grid-column:2!important;grid-row:2!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.12!important;margin:0!important}
+#ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){grid-column:2!important;grid-row:3!important;font-size:10px!important;line-height:1.5!important;margin:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+#ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;align-self:start!important;font-size:7px!important;padding:4px 6px!important;min-height:22px!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{grid-column:2!important;grid-row:5!important;display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding-top:5px!important;margin:0!important;align-self:end!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a,#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>button{font-size:7px!important;letter-spacing:.35px!important;padding:7px 8px!important;min-height:27px!important}
+#ebookCollectionGrid .htb-price{font-size:9px!important;padding-top:2px!important}
+#ebookCollectionGrid .htb-combo-cover{min-height:0!important;padding:4px!important}
+@media(max-width:700px){
+ #ebook-library{padding-top:55px;padding-bottom:52px}
+ #ebookCollectionGrid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:10px!important;padding:3px 2px 12px!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+ #ebookCollectionGrid::-webkit-scrollbar{display:none!important}
+ #ebookCollectionGrid>.ebook-collection-card{flex:0 0 82vw!important;width:82vw!important;max-width:350px!important;scroll-snap-align:start!important;grid-template-columns:minmax(88px,31%) minmax(0,1fr)!important;gap:5px 9px!important;padding:9px!important}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{aspect-ratio:3/4!important}
+ #ebookCollectionGrid>.ebook-collection-card>h3{font-size:16px!important}
+ #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px!important;-webkit-line-clamp:3!important}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a,#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>button{font-size:6.5px!important;padding:6px!important}
+}
+@media(max-width:380px){#ebookCollectionGrid>.ebook-collection-card{flex-basis:88vw!important;width:88vw!important}}
+</style>
+
+<style id="htb-navbar-scroll-login-v1">
+/* Keep the brand and menu present from the first screen; reveal login only after scrolling. */
+#htbMainNav{opacity:1;transform:translate(-50%,0);transition:opacity .38s ease,transform .38s cubic-bezier(.16,1,.3,1),background .3s ease;}
+#htbMainNav .nav-login,#htbMainNav .nav-login-link{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-5px);transition:opacity .28s ease,transform .28s ease,visibility .28s;}
+#htbMainNav.is-scrolled .nav-login,#htbMainNav.is-scrolled .nav-login-link{opacity:1;visibility:visible;pointer-events:auto;transform:translateY(0);}
+#htbMainNav.is-scrolled{background:#15100df2;box-shadow:0 12px 35px #0005;}
+@media(max-width:1100px){#htbMainNav .nav-login{display:inline-flex!important;}#htbMainNav .nav-login-link{display:block!important;}}
+@media(max-width:700px){#htbMainNav .nav-actions .nav-login{display:inline-flex!important;}#htbMainNav .nav-actions .cta:last-child{display:inline-flex!important;}#htbMainNav .links .nav-login-link{display:block!important;}}
+@media(prefers-reduced-motion:reduce){#htbMainNav,#htbMainNav .nav-login,#htbMainNav .nav-login-link{transition:none!important;}}
+</style>
+<script id="htb-navbar-scroll-login-script">
+(()=>{const nav=document.getElementById('htbMainNav');if(!nav)return;let queued=false;const update=()=>{nav.classList.toggle('is-scrolled',window.scrollY>115);queued=false;};window.addEventListener('scroll',()=>{if(!queued){queued=true;requestAnimationFrame(update); }},{passive:true});update();})();
+</script>
+

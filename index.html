@@ -665,19 +665,20 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       if(!path) return '';
       const raw=String(path).trim();
       if(/^https?:\/\//i.test(raw)) return raw;
-      const clean=raw.replace(/^\/+/, '').replace(/^storage\/v1\/object\/(?:public|sign)\//,'');
-      const attempts=[clean,clean.replace(/^how-to-barista-books\//,''),clean.replace(/^public\//,'')];
-      for(const candidate of [...new Set(attempts)]){
-        try{
-          const r=await db.storage.from(BUCKET).createSignedUrl(candidate,3600);
-          if(!r.error&&r.data?.signedUrl) return r.data.signedUrl;
-        }catch(e){}
-        try{
-          const pub=db.storage.from(BUCKET).getPublicUrl(candidate);
-          if(pub?.data?.publicUrl) return pub.data.publicUrl;
-        }catch(e){}
+      // The bucket is PRIVATE. Never create a public URL as a fallback.
+      let clean=raw.replace(/^\/+/, '').replace(/^storage\/v1\/object\/(?:public|sign)\//,'');
+      clean=clean.replace(/^how-to-barista-books\//,'').replace(/^public\//,'');
+      let lastError='';
+      try{
+        const result=await db.storage.from(BUCKET).createSignedUrl(clean,3600);
+        if(!result.error && result.data?.signedUrl) return result.data.signedUrl;
+        lastError=result.error?.message || 'Storage did not return a signed URL';
+        console.error('HTB Storage signed URL failed:',{bucket:BUCKET,path:clean,error:result.error});
+      }catch(error){
+        lastError=error?.message || String(error);
+        console.error('HTB Storage signed URL exception:',{bucket:BUCKET,path:clean,error});
       }
-      console.warn('HTB cover path could not be resolved:',raw);
+      console.warn('HTB cover path could not be resolved:',{raw,lastError});
       return '';
     }
     async function coverForBook(book){return book?await signed(book.cover_path):'';}
@@ -696,7 +697,10 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(productCover){cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="this.style.display=\'none\'">`;}
+      if(productCover){
+        const fallbackCover=!isCombo?validImages[0]:'';
+        cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="${fallbackCover?`this.onerror=null;this.src='${safe(fallbackCover)}'`:'this.style.display=\'none\''}">`;
+      }
       else if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
       else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
       else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
@@ -1039,6 +1043,57 @@ section:not(.hero):before {
  #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;margin:0!important;min-height:25px!important;padding:5px 7px!important;font-size:7px!important;}
  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{grid-column:2!important;grid-row:5!important;}
 }
+</style>
+
+
+
+<style id="htb-responsive-correction-v7">
+/* Tablet: simplify navigation into a compact dropdown instead of squeezing every link. */
+@media (min-width:701px) and (max-width:1100px){
+  nav{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:10px!important;align-items:center!important;padding:10px 14px!important;}
+  nav .brand{font-size:12px!important;white-space:nowrap!important;}
+  nav .brand small{font-size:7px!important;}
+  nav .mobile-nav-toggle{display:block!important;grid-column:2;grid-row:1;padding:9px 12px!important;border-radius:3px!important;}
+  nav .links{display:none!important;position:absolute!important;top:calc(100% + 8px)!important;left:0!important;right:0!important;width:100%!important;max-height:70vh!important;overflow:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px!important;background:#17100df5!important;border:1px solid var(--line)!important;backdrop-filter:blur(18px)!important;}
+  nav.mobile-open .links{display:flex!important;}
+  nav .links a{display:block!important;padding:12px 14px!important;font-size:12px!important;border-bottom:1px solid #c99a5b33!important;}
+  nav>div:last-child{grid-column:3;grid-row:1;gap:0!important;}
+  nav>div:last-child .cta:first-child{display:none!important;}
+  nav>div:last-child .cta:last-child{display:block!important;padding:10px 12px!important;font-size:8px!important;white-space:nowrap!important;}
+}
+/* Small screens: keep the book carousel compact; don't let one card occupy almost the whole viewport. */
+@media (max-width:700px){
+  #ebookCollectionGrid{gap:12px!important;padding-inline:4px!important;}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 86vw!important;width:86vw!important;max-width:430px!important;height:330px!important;min-height:330px!important;}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{min-height:0!important;}
+}
+@media (max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{flex-basis:90vw!important;width:90vw!important;height:320px!important;min-height:320px!important;}
+}
+</style>
+
+
+<style id="htb-device-carousel-cover-v8">
+/* Phone: full portrait cover with a horizontal swipe carousel. */
+@media (max-width:700px){
+  #ebookCollectionGrid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:14px!important;padding:4px 5vw 16px!important;scroll-snap-type:x mandatory!important;scroll-padding-inline:5vw!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important;align-items:stretch!important}
+  #ebookCollectionGrid::-webkit-scrollbar{display:none!important}
+  #ebookCollectionGrid>.ebook-collection-card{flex:0 0 82vw!important;width:82vw!important;max-width:390px!important;height:auto!important;min-height:0!important;padding:12px!important;display:flex!important;flex-direction:column!important;gap:10px!important;scroll-snap-align:center!important;overflow:hidden!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{order:0!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important;margin:0!important;display:flex!important;align-items:center!important;justify-content:center!important;overflow:hidden!important;background:#100b08!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{display:block!important;width:100%!important;height:100%!important;max-width:100%!important;max-height:100%!important;object-fit:contain!important;object-position:center!important}
+  #ebookCollectionGrid>.ebook-collection-card>.volume{order:1!important;margin:2px 0 0!important;font-size:8px!important;line-height:1.4!important}
+  #ebookCollectionGrid>.ebook-collection-card>h3{order:2!important;margin:0!important;font-size:21px!important;line-height:1.15!important}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){order:3!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important;font-size:12px!important;line-height:1.6!important;margin:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.cover-caption{display:none!important}
+  #ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{order:3!important;-webkit-line-clamp:3!important}
+  #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{order:4!important;align-self:flex-start!important;margin:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{order:5!important;display:grid!important;grid-template-columns:1fr!important;width:100%!important;gap:7px!important;margin:2px 0 0!important;padding:0!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{width:100%!important;min-height:38px!important;padding:9px 10px!important;font-size:9px!important;letter-spacing:.5px!important}
+}
+/* Keep the navigation pinned while the page or collection is scrolled. */
+nav{position:fixed!important;top:12px!important;z-index:1000!important}
+@media(max-width:700px){nav{position:fixed!important;top:10px!important}}
+@media(prefers-reduced-motion:reduce){#ebookCollectionGrid{scroll-behavior:auto!important}}
 </style>
 
 </body></html>

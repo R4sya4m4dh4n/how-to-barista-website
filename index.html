@@ -1118,6 +1118,27 @@ body:has(#welcome.hide) #htbMainNav{opacity:1!important;visibility:visible!impor
 @media(max-width:380px){#htbMainNav{gap:6px!important;padding:8px!important}#htbMainNav .brand{font-size:9px!important}#htbMainNav .nav-login{font-size:6px!important;padding:8px 6px!important}}
 @media(prefers-reduced-motion:reduce){#htbMainNav{transition:none!important;}}
 </style>
+
+<script id="htb-home-only-popups">
+/* Welcome splash and Sign In overlay belong only to the academy homepage. */
+(function(){
+  const path = window.location.pathname || "/";
+  const isHome = path.endsWith("/") || /\/index\.html$/i.test(path);
+  if (isHome) return;
+
+  const welcome = document.getElementById("welcome");
+  const authLayer = document.getElementById("authLayer");
+  const loginButton = document.querySelector("#htbMainNav .nav-login");
+
+  if (welcome) welcome.classList.add("hide");
+  if (authLayer) authLayer.classList.remove("show");
+  if (loginButton) loginButton.hidden = true;
+
+  // Prevent any non-home page from opening the homepage sign-in overlay.
+  window.openAuth = function(){};
+})();
+</script>
+
 </body></html>
 
 

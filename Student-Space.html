@@ -1,8 +1,23 @@
 <!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Student Space — HOW TO BARISTA??</title>
 <style>
-:root{--bg:#100b08;--panel:#19120d;--cream:#f3e9d8;--muted:#b8a894;--gold:#c99a5b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px 'DM Sans',Arial,sans-serif}header{padding:22px 5%;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;gap:12px;align-items:center}h1,h2{font-family:Georgia,serif}main{width:min(1100px,90%);margin:45px auto}.muted{color:var(--muted);line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{padding:22px;background:var(--panel);border:1px solid #ffffff22}.card h3{font:24px Georgia}.tag{color:var(--gold);font-size:10px;letter-spacing:1px}.btn{display:inline-block;background:var(--gold);color:#160f08;padding:11px 15px;border:0;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:10px}.locked{opacity:.7}.hidden{display:none!important}</style></head><body>
+:root{--bg:#100b08;--panel:#19120d;--cream:#f3e9d8;--muted:#b8a894;--gold:#c99a5b}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--cream);font:14px 'DM Sans',Arial,sans-serif}header{padding:22px 5%;border-bottom:1px solid #ffffff22;display:flex;justify-content:space-between;gap:12px;align-items:center}h1,h2{font-family:Georgia,serif}main{width:min(1100px,90%);margin:45px auto}.muted{color:var(--muted);line-height:1.7}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}.card{padding:22px;background:var(--panel);border:1px solid #ffffff22}.card h3{font:24px Georgia}.tag{color:var(--gold);font-size:10px;letter-spacing:1px}.btn{display:inline-block;background:var(--gold);color:#160f08;padding:11px 15px;border:0;text-decoration:none;font-weight:bold;cursor:pointer;margin-top:10px}.locked{opacity:.7}.hidden{display:none!important}.profile-card{margin-bottom:30px}.profile-card h2{margin:8px 0 4px}.profile-card label{display:block;margin:14px 0 6px;color:var(--gold);font-size:12px}.profile-card input{display:block;width:min(100%,460px);padding:12px;background:#100b08;border:1px solid #ffffff30;color:var(--cream);font:inherit}.profile-card input:focus{outline:1px solid var(--gold)}.profile-card input[readonly]{opacity:.7}.profile-card button{margin-top:16px}
+@media(max-width:600px){header{align-items:flex-start;flex-wrap:wrap}header>div:last-child{width:100%}main{margin:26px auto}}
+</style></head><body>
 <header><div><strong>HOW TO BARISTA??</strong><div class="muted">STUDENT SPACE</div></div><div><span id="userEmail" class="muted"></span> <button class="btn" id="backSite" type="button">Kembali ke Website</button> <button class="btn" id="logout">Keluar</button></div></header>
-<main><div class="tag">YOUR LEARNING JOURNEY</div><h1>Ruang Belajarmu</h1><p class="muted">Kelas yang tampil sebagai terbuka ditentukan oleh hak akses akun. Jika kelas belum muncul, pastikan transaksi dan pemberian lisensi telah diproses.</p>
+<main>
+<section class="card profile-card" aria-labelledby="profileTitle">
+ <div class="tag">ACCOUNT SETTINGS</div><h2 id="profileTitle">Profil & Pengaturan</h2>
+ <p class="muted">Perbarui nama profil belajarmu. Email akun digunakan untuk login dan tidak diubah dari halaman ini.</p>
+ <form id="profileForm">
+  <label for="profileName">Nama siswa</label>
+  <input id="profileName" type="text" maxlength="80" autocomplete="name" placeholder="Nama yang ingin ditampilkan">
+  <label for="profileEmail">Email akun</label>
+  <input id="profileEmail" type="email" readonly>
+  <button class="btn" id="saveProfile" type="submit">SIMPAN PROFIL</button>
+  <p id="profileStatus" class="muted" role="status" aria-live="polite"></p>
+ </form>
+</section>
+<div class="tag">YOUR LEARNING JOURNEY</div><h1>Ruang Belajarmu</h1><p class="muted">Kelas yang tampil sebagai terbuka ditentukan oleh hak akses akun. Jika kelas belum muncul, pastikan transaksi dan pemberian lisensi telah diproses.</p>
 <h2>My Library & Classes</h2><div id="classGrid" class="grid"><div class="card">Memeriksa hak akses...</div></div>
 <h2 style="margin-top:42px">AI Services</h2><div class="grid">
 <div class="card"><span class="tag">STANDALONE SUBSCRIPTION</span><h3>AI Tutor Website</h3><p class="muted">Layanan chat kopi dengan paket Basic, Pro, dan Mentor. Akses mengikuti langganan AI, terpisah dari pembelian kelas.</p><span class="tag">KONFIGURASI / AKTIVASI MENYUSUL</span></div>
@@ -16,6 +31,9 @@ const keys={1:"jilid-1",2:"jilid-2",3:"jilid-3",4:"jilid-4"};
 async function init(){
  const {data:{session},error}=await db.auth.getSession();if(error||!session){location.href="index.html";return;}
  document.getElementById("userEmail").textContent=session.user.email||"Siswa";
+ document.getElementById("profileName").value=session.user.user_metadata?.full_name||session.user.user_metadata?.name||"";
+ document.getElementById("profileEmail").value=session.user.email||"";
+ document.getElementById("profileForm").addEventListener("submit",saveProfile);
  const {data:access,error:ae}=await db.from("user_course_access").select("course_id,access_status,expires_at").eq("user_id",session.user.id).eq("access_status","active");
  const grid=document.getElementById("classGrid");
  if(ae){grid.innerHTML='<div class="card">Hak akses belum dapat dibaca: '+ae.message+'</div>';return;}
@@ -24,6 +42,19 @@ async function init(){
  const {data:courses,error:ce}=await db.from("courses").select("id,course_key,title,description").in("id",ids);
  if(ce){grid.textContent="Gagal memuat daftar kelas: "+ce.message;return;}
  grid.innerHTML=(courses||[]).map(c=>'<article class="card"><span class="tag">AKSES AKTIF</span><h3>'+String(c.title||names[c.id]||"Kelas").replace(/[<>&"]/g,"")+'</h3><p class="muted">'+String(c.description||"Kelas yang termasuk dalam hak akses akunmu.").replace(/[<>&"]/g,"")+'</p><a class="btn" href="Learn.html?course='+encodeURIComponent(c.course_key)+'">LANJUTKAN BELAJAR ↗</a></article>').join("");
+}
+async function saveProfile(event){
+ event.preventDefault();
+ const button=document.getElementById("saveProfile");
+ const status=document.getElementById("profileStatus");
+ const full_name=document.getElementById("profileName").value.trim();
+ if(!full_name){status.textContent="Nama siswa tidak boleh kosong.";return;}
+ button.disabled=true;button.textContent="MENYIMPAN...";
+ status.textContent="";
+ const {error}=await db.auth.updateUser({data:{full_name}});
+ button.disabled=false;button.textContent="SIMPAN PROFIL";
+ if(error){status.textContent="Profil gagal disimpan: "+error.message;return;}
+ status.textContent="Profil berhasil diperbarui.";
 }
 document.getElementById("backSite").onclick=()=>{if(parent!==window)parent.postMessage("HTB_CLOSE_PORTAL","*");else location.href="index.html";};
 document.getElementById("logout").onclick=async()=>{await db.auth.signOut();location.href="index.html";};

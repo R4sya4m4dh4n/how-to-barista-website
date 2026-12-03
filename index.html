@@ -691,16 +691,24 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const isCombo=p.product_type==='combo'||p.product_group==='combo';
       const n=numbers[0]||1;
       const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
-      // Combo covers must represent the included volumes, not a single Admin product thumbnail.
-      // Individual-volume cards retain their existing Admin-cover-first behavior.
+      // Combo covers are composed from the actual volume covers, not the
+      // Admin product cover (which may point to a single Jilid 1 image).
       const productCover=await signed(p.cover_path);
-      const volumeOrder={1:1,5:2,6:3,7:4};
-      const orderedEbookItems=ebookItems.slice().sort((a,b)=>(volumeOrder[Number(a.item_ref)]||99)-(volumeOrder[Number(b.item_ref)]||99));
-      const imageUrls=await Promise.all((isCombo?orderedEbookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
+      const comboVolumeCount=/combo-3/i.test(p.slug||'')?3:/combo-4/i.test(p.slug||'')?4:0;
+      const comboBooks=isCombo&&comboVolumeCount
+        ? Array.from({length:comboVolumeCount},(_,i)=>{
+            const volume=i+1;
+            const bookId=({1:1,2:5,3:6,4:7})[volume];
+            return bookByCourse.get(volume)||bookById.get(String(bookId));
+          }).filter(Boolean)
+        : [];
+      const imageUrls=isCombo
+        ? await Promise.all(comboBooks.map(book=>coverForBook(book)))
+        : await Promise.all(ebookItems.slice(0,1).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
       if(isCombo&&validImages.length){
-        cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+        cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul Jilid ${i+1} ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
       }
       else if(productCover){
         const fallbackCover=!isCombo?validImages[0]:'';

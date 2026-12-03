@@ -688,30 +688,18 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const classItems=rel.filter(x=>x.item_type==='class');
       const ebookItems=rel.filter(x=>x.item_type==='ebook');
       const numbers=ebookItems.map(x=>Number(x.item_ref)).map(id=>({1:1,5:2,6:3,7:4}[id])).filter(Boolean).sort();
-      const isCombo=p.product_type==='combo'||p.product_group==='combo';
+      const isCombo=p.product_type==='combo'||p.product_group==='combo'||/combo-[34]-jilid-htb-plus-class/i.test(p.slug||'');
       const n=numbers[0]||1;
       const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
-      // Combo covers are composed from the actual volume covers, not the
-      // Admin product cover (which may point to a single Jilid 1 image).
       const productCover=await signed(p.cover_path);
-      const comboVolumeCount=/combo-3/i.test(p.slug||'')?3:/combo-4/i.test(p.slug||'')?4:0;
-      const comboBooks=isCombo&&comboVolumeCount
-        ? Array.from({length:comboVolumeCount},(_,i)=>{
-            const volume=i+1;
-            const bookId=({1:1,2:5,3:6,4:7})[volume];
-            return bookByCourse.get(volume)||bookById.get(String(bookId));
-          }).filter(Boolean)
-        : [];
-      const imageUrls=isCombo
-        ? await Promise.all(comboBooks.map(book=>coverForBook(book)))
-        : await Promise.all(ebookItems.slice(0,1).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
+      // Combo cover must be composed from the ebook records linked to that product.
+      // Never use the product-level cover for a combo: it may contain only Jilid 1.
+      const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(isCombo&&validImages.length){
-        cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul Jilid ${i+1} ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
-      }
+      if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
       else if(productCover){
-        const fallbackCover=!isCombo?validImages[0]:'';
+        const fallbackCover=validImages[0];
         cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="${fallbackCover?`this.onerror=null;this.src='${safe(fallbackCover)}'`:'this.style.display=\'none\''}">`;
       }
       else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;

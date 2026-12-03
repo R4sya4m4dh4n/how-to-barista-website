@@ -691,17 +691,21 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       const isCombo=p.product_type==='combo'||p.product_group==='combo';
       const n=numbers[0]||1;
       const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
-      // Always prefer the product's own Admin-selected cover (including Combo 3/4).
-      // Fall back to included ebook covers only when no product cover is saved.
+      // Combo covers must represent the included volumes, not a single Admin product thumbnail.
+      // Individual-volume cards retain their existing Admin-cover-first behavior.
       const productCover=await signed(p.cover_path);
-      const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
+      const volumeOrder={1:1,5:2,6:3,7:4};
+      const orderedEbookItems=ebookItems.slice().sort((a,b)=>(volumeOrder[Number(a.item_ref)]||99)-(volumeOrder[Number(b.item_ref)]||99));
+      const imageUrls=await Promise.all((isCombo?orderedEbookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(productCover){
+      if(isCombo&&validImages.length){
+        cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;
+      }
+      else if(productCover){
         const fallbackCover=!isCombo?validImages[0]:'';
         cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="${fallbackCover?`this.onerror=null;this.src='${safe(fallbackCover)}'`:'this.style.display=\'none\''}">`;
       }
-      else if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
       else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
       else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
       const title=safe(p.name);
@@ -1118,27 +1122,6 @@ body:has(#welcome.hide) #htbMainNav{opacity:1!important;visibility:visible!impor
 @media(max-width:380px){#htbMainNav{gap:6px!important;padding:8px!important}#htbMainNav .brand{font-size:9px!important}#htbMainNav .nav-login{font-size:6px!important;padding:8px 6px!important}}
 @media(prefers-reduced-motion:reduce){#htbMainNav{transition:none!important;}}
 </style>
-
-<script id="htb-home-only-popups">
-/* Welcome splash and Sign In overlay belong only to the academy homepage. */
-(function(){
-  const path = window.location.pathname || "/";
-  const isHome = path.endsWith("/") || /\/index\.html$/i.test(path);
-  if (isHome) return;
-
-  const welcome = document.getElementById("welcome");
-  const authLayer = document.getElementById("authLayer");
-  const loginButton = document.querySelector("#htbMainNav .nav-login");
-
-  if (welcome) welcome.classList.add("hide");
-  if (authLayer) authLayer.classList.remove("show");
-  if (loginButton) loginButton.hidden = true;
-
-  // Prevent any non-home page from opening the homepage sign-in overlay.
-  window.openAuth = function(){};
-})();
-</script>
-
 </body></html>
 
 

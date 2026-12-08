@@ -640,6 +640,68 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
 [hidden]{display:none!important}
 @media(max-width:430px){.header-actions{width:100%;justify-content:flex-end}.login-gate{margin-top:28px}}
 
+
+/* ARKA CONVERSATION LAYOUT — isolated reading surface, not page scrolling */
+.ai-content{display:flex;flex-direction:column;min-height:0;gap:0}
+.chat-toolbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 9px}
+.chat-section-label{font:9px 'DM Mono',monospace;letter-spacing:1.8px;color:var(--muted)}
+.chat-toolbar-actions{display:flex;gap:7px}
+.chat-toolbar-actions button{font-size:11px;padding:8px 11px;white-space:nowrap}
+.history-panel{margin:0 0 10px;padding:10px;background:#100b08;border:1px solid var(--line);border-radius:4px;max-height:190px;overflow-y:auto;overscroll-behavior:contain}
+.history-heading{font:9px 'DM Mono',monospace;letter-spacing:1px;color:var(--muted);margin:0 0 8px}
+.history-list{display:grid;gap:6px}
+.history-item{width:100%;display:flex;align-items:center;justify-content:space-between;gap:8px;text-align:left;padding:9px 10px;font-size:11px;background:#19120d;border-color:#ffffff1c}
+.history-item[aria-current="true"]{border-color:var(--gold);background:#c99a5b14}
+.history-item span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.explanation{
+  min-height:210px;height:clamp(220px,42vh,440px);max-height:440px;
+  overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;
+  -webkit-overflow-scrolling:touch;scrollbar-gutter:stable;
+  padding:17px 16px!important;scroll-behavior:smooth;
+}
+.explanation::-webkit-scrollbar,.history-panel::-webkit-scrollbar{width:6px}
+.explanation::-webkit-scrollbar-thumb,.history-panel::-webkit-scrollbar-thumb{background:#c99a5b66;border-radius:20px}
+.chat-welcome{max-width:62ch}
+.message{padding:0 0 15px;margin:0 0 15px;border-bottom:1px solid #ffffff13;overflow-wrap:anywhere}
+.message:last-child{border-bottom:0;margin-bottom:0}
+.message-kicker{display:block;font:9px 'DM Mono',monospace;letter-spacing:1.4px;color:var(--gold);margin-bottom:7px}
+.message p{margin:7px 0;line-height:1.75}
+.message-user .message-kicker{color:#d6c6a9}
+.message-body{color:#e9dfd0}
+.message-body code{font-family:ui-monospace,monospace;background:#ffffff12;padding:2px 5px;border-radius:3px}
+.message-pending{color:var(--muted);font-style:italic}
+.chat-input{position:relative;z-index:2;margin-top:12px;padding:8px 0 0;background:linear-gradient(180deg,transparent,#19120d 22%)}
+.chat-input input{min-height:46px;font-size:14px}
+.arka-voice-controls{padding-top:2px}
+.ai-content:focus-within .chat-input{scroll-margin-bottom:12px}
+.pdf-placeholder{min-height:300px!important;height:auto;max-height:390px;padding:24px!important}
+.pdf-placeholder:not(.is-loading){min-height:260px!important}
+.pdf-viewer{height:min(68vh,680px);min-height:360px;overscroll-behavior:contain}
+#pdfPages{min-height:0}
+#pdfPages canvas{max-width:100%;height:auto}
+.panel{transform:none!important}
+.panel:hover{transform:none!important}
+@media(max-width:800px){
+  .ai-content{padding:13px!important}
+  .explanation{height:clamp(160px,calc(var(--visual-height, 100svh)*.34),360px);min-height:160px;max-height:360px;padding:14px!important}
+  .pdf-placeholder{min-height:220px!important;max-height:300px}
+  .pdf-placeholder:not(.is-loading){min-height:210px!important}
+  .pdf-viewer{height:58svh;min-height:300px;max-height:520px}
+  .chat-input{position:sticky;bottom:0;padding:10px 0 max(8px,env(safe-area-inset-bottom));background:linear-gradient(180deg,#19120d00 0%,#19120df7 22%)}
+  .chat-input input{flex-basis:0!important;min-height:46px}
+  .chat-input button{width:auto!important;min-width:76px}
+  .arka-voice-controls button{flex:1;min-width:0}
+}
+@media(max-width:430px){
+  .explanation{height:clamp(145px,calc(var(--visual-height, 100svh)*.31),310px);min-height:145px}
+  .chat-toolbar-actions button{padding:8px 9px}
+  .chat-input{flex-wrap:nowrap}
+  .chat-input input{flex:1;min-width:0}
+  .chat-input button{width:auto!important}
+  .pdf-placeholder{min-height:190px!important}
+}
+@media(prefers-reduced-motion:reduce){.explanation{scroll-behavior:auto}}
+
 </style>
 </head>
 
@@ -715,8 +777,8 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
 
     <div class="panel">
       <div class="panel-header">
-        <h2>✦ AI Tutor</h2>
-        <span>YOUR COFFEE MENTOR</span>
+        <h2>✦ ARKA</h2>
+        <span>YOUR PERSONAL COFFEE MENTOR</span>
       </div>
 
       <div class="ai-content">
@@ -724,8 +786,8 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
         <div class="teacher">
           <div class="teacher-avatar">☕</div>
           <div class="teacher-info">
-            <strong>AI Coffee Tutor</strong>
-            <small>Asisten pembelajaran HOW TO BARISTA??</small>
+            <strong>ARKA</strong>
+            <small>Personal Coffee Mentor · HOW TO BARISTA??</small>
           </div>
         </div>
 
@@ -736,16 +798,23 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
             onclick="setMode('mentor')">Mode Mentor</button>
         </div>
 
-        <div class="explanation" id="explanation">
-          <strong>Selamat datang di ruang belajar!</strong>
-          <p>
-            Saya adalah AI Tutor yang akan membantumu memahami
-            materi HOW TO BARISTA??. Kita akan belajar secara
-            bertahap, mulai dari dasar hingga pemahaman yang lebih dalam.
-          </p>
-          <p>
-            Silakan buka materi buku untuk memulai pembelajaran.
-          </p>
+        <div class="chat-toolbar">
+          <span class="chat-section-label">RUANG DISKUSI</span>
+          <div class="chat-toolbar-actions">
+            <button id="historyToggle" type="button" aria-expanded="false">Riwayat</button>
+            <button id="newConversationButton" type="button">＋ Baru</button>
+          </div>
+        </div>
+        <div class="history-panel" id="historyPanel" hidden>
+          <div class="history-heading">Percakapan tersimpan di perangkat ini</div>
+          <div id="historyList" class="history-list"></div>
+        </div>
+        <div class="explanation" id="explanation" role="log" aria-live="polite" aria-label="Percakapan dengan Arka">
+          <div class="chat-welcome">
+            <span class="message-kicker">ARKA · COFFEE MENTOR</span>
+            <strong>Selamat datang di ruang belajar.</strong>
+            <p>Aku Arka. Kita bisa membahas materi buku, teknik seduh, kalibrasi rasa, atau hal lain seputar kopi. Tanyakan saja dengan caramu sendiri.</p>
+          </div>
         </div>
 
         <div class="chat-input">
@@ -790,14 +859,7 @@ function setMode(mode) {
   document.getElementById("teachBtn").classList.toggle("active", mode === "teach");
   document.getElementById("mentorBtn").classList.toggle("active", mode === "mentor");
 
-  const explanation = document.getElementById("explanation");
-  if (mode === "teach") {
-    explanation.innerHTML =
-      "<strong>Mode Mengajar</strong><p>AI Tutor akan membimbing pembelajaran secara bertahap berdasarkan materi buku yang sedang kamu pelajari.</p>";
-  } else {
-    explanation.innerHTML =
-      "<strong>Mode Mentor</strong><p>Kamu dapat bertanya tentang materi kopi dan meminta penjelasan tambahan dari AI Tutor.</p>";
-  }
+  setVoiceStatus(mode === "teach" ? "Mode Mengajar aktif." : "Mode Mentor aktif.");
 }
 
 function escapeHTML(value) {
@@ -811,6 +873,56 @@ let arkaConversationId = null;
 let lastArkaAnswer = "";
 let arkaRecognition = null;
 let isArkaListening = false;
+let arkaThreads = [];
+let activeThreadId = null;
+let studentId = null;
+let historyStorageKey = null;
+
+function makeThreadId(){ return 'arka-' + Date.now() + '-' + Math.random().toString(36).slice(2,7); }
+function getActiveThread(){ return arkaThreads.find(thread => thread.id === activeThreadId) || null; }
+function saveArkaHistory(){
+  if (!historyStorageKey) return;
+  try { localStorage.setItem(historyStorageKey, JSON.stringify(arkaThreads.slice(0,30))); }
+  catch(error){ console.warn('Riwayat Arka tidak dapat disimpan di perangkat ini:', error); }
+}
+function renderHistory(){
+  const list = document.getElementById('historyList');
+  if (!list) return;
+  const sorted = [...arkaThreads].sort((a,b) => b.updatedAt - a.updatedAt);
+  if (!sorted.length){ list.innerHTML = '<p class="note">Belum ada percakapan tersimpan.</p>'; return; }
+  list.innerHTML = sorted.map(thread => {
+    const title = escapeHTML(thread.title || 'Percakapan baru');
+    const date = new Date(thread.updatedAt || Date.now()).toLocaleDateString('id-ID',{day:'numeric',month:'short'});
+    return '<button class="history-item" type="button" data-thread-id="'+escapeHTML(thread.id)+'" aria-current="'+(thread.id===activeThreadId?'true':'false')+'"><span>'+title+'</span><small>'+date+'</small></button>';
+  }).join('');
+}
+function renderMessages(){
+  const panel = document.getElementById('explanation');
+  const thread = getActiveThread();
+  if (!thread || !thread.messages.length){
+    panel.innerHTML = '<div class="chat-welcome"><span class="message-kicker">ARKA · COFFEE MENTOR</span><strong>Selamat datang di ruang belajar.</strong><p>Aku Arka. Kita bisa membahas materi buku, teknik seduh, kalibrasi rasa, atau hal lain seputar kopi. Tanyakan saja dengan caramu sendiri.</p></div>';
+    return;
+  }
+  panel.innerHTML = thread.messages.map(message => '<article class="message '+(message.role==='user'?'message-user':'message-assistant')+'"><span class="message-kicker">'+(message.role==='user'?'KAMU':'ARKA · COFFEE MENTOR')+'</span><div class="message-body">'+(message.role==='assistant'?formatArkaAnswer(message.content):'<p>'+escapeHTML(message.content)+'</p>')+'</div></article>').join('');
+  panel.scrollTop = panel.scrollHeight;
+}
+function startNewConversation(){
+  const thread = {id:makeThreadId(),title:'Percakapan baru',conversationId:null,messages:[],updatedAt:Date.now()};
+  arkaThreads.unshift(thread); activeThreadId=thread.id; arkaConversationId=null;
+  renderMessages(); renderHistory(); saveArkaHistory();
+  document.getElementById('historyPanel').hidden=true;
+  document.getElementById('historyToggle').setAttribute('aria-expanded','false');
+}
+function loadArkaHistory(userId, courseKey){
+  studentId=userId;
+  historyStorageKey='htb_arka_history_v1:'+userId+':'+courseKey;
+  try { arkaThreads=JSON.parse(localStorage.getItem(historyStorageKey)||'[]'); if(!Array.isArray(arkaThreads)) arkaThreads=[]; }
+  catch(_){ arkaThreads=[]; }
+  arkaThreads=arkaThreads.filter(t=>t&&t.id&&Array.isArray(t.messages)).slice(0,30);
+  const latest=[...arkaThreads].sort((a,b)=>(b.updatedAt||0)-(a.updatedAt||0))[0];
+  if(latest){activeThreadId=latest.id;arkaConversationId=latest.conversationId||null;} else {startNewConversation();}
+  renderMessages(); renderHistory();
+}
 
 function formatArkaAnswer(value) {
   // Escape first, then apply a small safe Markdown subset.
@@ -927,67 +1039,67 @@ async function sendQuestion() {
   const input = document.getElementById("questionInput");
   const explanation = document.getElementById("explanation");
   const question = input.value.trim();
-  if (!question) {
-    alert("Silakan tulis atau ucapkan pertanyaan terlebih dahulu.");
-    return;
-  }
+  if (!question) return;
 
   const { data: sessionData, error: sessionError } = await db.auth.getSession();
   const session = sessionData?.session;
   if (sessionError || !session) {
-    explanation.innerHTML = "<strong>Sesi berakhir</strong><p>Silakan login kembali untuk bertanya kepada Arka.</p>";
+    explanation.innerHTML = '<div class="message"><span class="message-kicker">ARKA</span><p>Sesi berakhir. Silakan login kembali untuk bertanya.</p></div>';
     return;
   }
-
   const params = new URLSearchParams(window.location.search);
   const courseKey = (params.get("course") || "").trim();
   if (!courseKey) {
-    explanation.innerHTML = "<strong>Kelas belum terdeteksi</strong><p>Buka kelas melalui Student Space terlebih dahulu.</p>";
+    explanation.innerHTML = '<div class="message"><span class="message-kicker">ARKA</span><p>Kelas belum terdeteksi. Buka kelas melalui Student Space terlebih dahulu.</p></div>';
     return;
   }
+
+  if (!getActiveThread()) startNewConversation();
+  const thread = getActiveThread();
+  thread.messages.push({role:'user',content:question});
+  if (thread.title === 'Percakapan baru') thread.title = question.slice(0,58)+(question.length>58?'…':'');
+  thread.updatedAt=Date.now();
+  renderMessages(); saveArkaHistory();
 
   const sendButton = document.getElementById("sendQuestionButton");
   const speakButton = document.getElementById("speakAnswerButton");
   const originalButtonText = sendButton.textContent;
-  input.disabled = true;
-  sendButton.disabled = true;
-  sendButton.textContent = "Mengirim...";
-  speakButton.disabled = true;
-  explanation.innerHTML = "<strong>Arka sedang berpikir...</strong><p>Mohon tunggu sebentar.</p>";
+  input.disabled=true; sendButton.disabled=true; sendButton.textContent="Mengirim..."; speakButton.disabled=true;
+  const pending=document.createElement('article');
+  pending.className='message message-assistant';
+  pending.innerHTML='<span class="message-kicker">ARKA · COFFEE MENTOR</span><p class="message-pending">Arka sedang menyusun jawaban...</p>';
+  explanation.appendChild(pending); explanation.scrollTop=explanation.scrollHeight;
 
   try {
     const response = await fetch("https://how-to-barista-api.rasya151006.workers.dev/ai/chat", {
-      method: "POST",
-      headers: {
-        "Authorization": "Bearer " + session.access_token,
-        "Content-Type": "application/json"
-      },
-      body: JSON.stringify({
-        question,
-        course_key: courseKey,
-        conversation_id: arkaConversationId
-      })
+      method:"POST",
+      headers:{"Authorization":"Bearer "+session.access_token,"Content-Type":"application/json"},
+      body:JSON.stringify({question,course_key:courseKey,conversation_id:thread.conversationId||null})
     });
-
-    const result = await response.json();
-    if (!response.ok) throw new Error(result.error || "Arka belum dapat menjawab.");
-
-    arkaConversationId = result.conversation_id || arkaConversationId;
-    lastArkaAnswer = result.answer || "Arka belum memberikan jawaban.";
-    explanation.innerHTML = "<strong>Pertanyaanmu</strong><p>" + escapeHTML(question) +
-      "</p><strong>Arka</strong><p>" + formatArkaAnswer(lastArkaAnswer) + "</p>";
-    speakButton.disabled = !lastArkaAnswer;
-    input.value = "";
+    const result=await response.json();
+    if(!response.ok) throw new Error(result.error||"Arka belum dapat menjawab.");
+    thread.conversationId=result.conversation_id||thread.conversationId||null;
+    arkaConversationId=thread.conversationId;
+    lastArkaAnswer=result.answer||"Arka belum memberikan jawaban.";
+    thread.messages.push({role:'assistant',content:lastArkaAnswer});
+    thread.updatedAt=Date.now();
+    renderMessages(); renderHistory(); saveArkaHistory();
+    speakButton.disabled=!lastArkaAnswer;
+    input.value="";
     setVoiceStatus("Jawaban Arka siap. Tekan ‘Dengarkan jawaban’ untuk mendengarkan.");
-  } catch (error) {
-    explanation.innerHTML = "<strong>Belum berhasil terhubung</strong><p>" +
-      escapeHTML(error.message) + "</p><p>Silakan coba kembali.</p>";
+  } catch(error) {
+    // Keep the student's question and show a retryable error without losing the draft.
+    thread.messages.pop();
+    thread.updatedAt=Date.now();
+    renderMessages();
+    input.value=question;
+    const errorNode=document.createElement('article');
+    errorNode.className='message message-assistant';
+    errorNode.innerHTML='<span class="message-kicker">KONEKSI ARKA</span><p>'+escapeHTML(error.message||'Terjadi kendala.')+'</p><p class="note">Pertanyaanmu tetap ada di kolom input agar bisa dicoba kembali.</p>';
+    explanation.appendChild(errorNode); explanation.scrollTop=explanation.scrollHeight;
     setVoiceStatus("Pertanyaan belum terkirim. Kamu bisa mencoba kembali.");
   } finally {
-    input.disabled = false;
-    sendButton.disabled = false;
-    sendButton.textContent = originalButtonText;
-    input.focus();
+    input.disabled=false; sendButton.disabled=false; sendButton.textContent=originalButtonText;
   }
 }
 
@@ -1337,6 +1449,37 @@ window.addEventListener("pagehide", function() {
 })();
 
 
+
+// Conversation history is stored locally per signed-in student and course.
+document.getElementById('historyToggle').addEventListener('click',function(){
+  const panel=document.getElementById('historyPanel'); panel.hidden=!panel.hidden;
+  this.setAttribute('aria-expanded',String(!panel.hidden));
+  if(!panel.hidden) renderHistory();
+});
+document.getElementById('newConversationButton').addEventListener('click',startNewConversation);
+document.getElementById('historyList').addEventListener('click',function(event){
+  const button=event.target.closest('[data-thread-id]'); if(!button) return;
+  const thread=arkaThreads.find(item=>item.id===button.dataset.threadId); if(!thread) return;
+  activeThreadId=thread.id; arkaConversationId=thread.conversationId||null;
+  lastArkaAnswer=[...thread.messages].reverse().find(item=>item.role==='assistant')?.content||'';
+  document.getElementById('speakAnswerButton').disabled=!lastArkaAnswer;
+  renderMessages(); renderHistory();
+  document.getElementById('historyPanel').hidden=true;
+  document.getElementById('historyToggle').setAttribute('aria-expanded','false');
+});
+
+// Keep the chat panel responsive to the actual visible area when the mobile keyboard opens.
+(function trackVisibleViewport(){
+  const viewport=window.visualViewport;
+  const update=()=>{
+    const height=viewport ? viewport.height : window.innerHeight;
+    document.documentElement.style.setProperty('--visual-height',Math.max(240,height)+'px');
+  };
+  update();
+  if(viewport){viewport.addEventListener('resize',update);viewport.addEventListener('scroll',update);}
+  window.addEventListener('resize',update,{passive:true});
+})();
+
 // ===== SHARED SUPABASE SESSION =====
 // Login is handled by the main website. Learn only reads the existing session.
 const learningContent = document.getElementById("learningContent");
@@ -1356,6 +1499,8 @@ async function initializeStudentSession() {
   learningContent.hidden = false;
   logoutButton.hidden = false;
   await loadBooks();
+  const courseKey = (new URLSearchParams(window.location.search).get("course") || "tanpa-kelas").trim();
+  loadArkaHistory(data.session.user.id, courseKey);
 }
 
 logoutButton.addEventListener("click", async function() {

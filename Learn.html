@@ -240,6 +240,15 @@ button.active {
   color: #21190f;
   font-weight: bold;
 }
+.arka-voice-controls{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.arka-voice-controls button{padding:10px 12px;border:1px solid var(--gold);border-radius:7px;background:#21190f;color:var(--ivory);font-size:12px}
+.arka-voice-controls button:disabled{opacity:.42;cursor:not-allowed}
+.arka-voice-controls #voiceInputButton.is-listening{background:#7d302b;color:#fff;border-color:#c86d62;animation:voicePulse 1.2s ease-in-out infinite}
+.voice-status{min-height:18px;margin:8px 0 0;color:var(--muted);font-size:11px;line-height:1.5}
+@keyframes voicePulse{50%{box-shadow:0 0 0 5px #c86d6230}}
+.explanation p{margin:8px 0;white-space:normal}
+.explanation ul{padding-left:22px;margin:8px 0}
+.explanation li{margin:5px 0}
 
 .note {
   color: var(--muted);
@@ -603,7 +612,8 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
   .mode-buttons button{flex:1;padding:10px 7px;font-size:12px}
   .chat-input{flex-wrap:wrap}
   .chat-input input{flex-basis:100%;min-height:44px}
-  .chat-input button{width:100%}
+  .chat-input button{width:auto;min-height:44px}
+  .arka-voice-controls button{flex:1;min-width:105px}
   .shimmer-block{height:230px;width:100%}
 }
 @media(prefers-reduced-motion:reduce){
@@ -739,17 +749,17 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
         </div>
 
         <div class="chat-input">
-          <input id="questionInput"
-            type="text"
-            placeholder="Tanyakan sesuatu tentang kopi...">
-          <button onclick="sendQuestion()">Kirim</button>
+          <input id="questionInput" type="text"
+            placeholder="Tanyakan sesuatu tentang kopi..."
+            aria-label="Pertanyaan untuk Arka">
+          <button id="sendQuestionButton" type="button" onclick="sendQuestion()">Kirim</button>
         </div>
-
-        <div class="note">
-          AI Tutor ini merupakan tampilan awal. Sistem AI yang
-          benar-benar memahami isi buku akan kita hubungkan
-          pada tahap integrasi berikutnya.
+        <div class="arka-voice-controls" aria-label="Kontrol suara Arka">
+          <button id="voiceInputButton" type="button" onclick="toggleVoiceInput()" aria-pressed="false">🎙️ Bicara</button>
+          <button id="speakAnswerButton" type="button" onclick="speakLastAnswer()" disabled>🔊 Dengarkan jawaban</button>
+          <button id="stopSpeechButton" type="button" onclick="stopArkaSpeech()" disabled>■ Hentikan</button>
         </div>
+        <p id="voiceStatus" class="voice-status" role="status" aria-live="polite">Kamu bisa mengetik atau menggunakan suara.</p>
 
       </div>
     </div>
@@ -769,7 +779,6 @@ const STORAGE_BUCKET = "how-to-barista-books";
 const db = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
 
 let currentMode = "teach";
-let arkaConversationId = null;
 let availableBooks = [];
 let activePdf = null;
 let currentBookPage = 1;
@@ -798,86 +807,182 @@ function escapeHTML(value) {
 }
 
 
+let arkaConversationId = null;
+let lastArkaAnswer = "";
+let arkaRecognition = null;
+let isArkaListening = false;
+
+function formatArkaAnswer(value) {
+  // Escape first, then apply a small safe Markdown subset.
+  let text = escapeHTML(value || "Arka belum memberikan jawaban.");
+  text = text.replace(/^### (.+)$/gm, "<strong>$1</strong>");
+  text = text.replace(/^## (.+)$/gm, "<strong>$1</strong>");
+  text = text.replace(/\*\*(.+?)\*\*/g, "<strong>$1</strong>");
+  text = text.replace(/`([^`]+)`/g, "<code>$1</code>");
+  text = text.replace(/^\s*[-*]\s+(.+)$/gm, "• $1");
+  text = text.replace(/\n/g, "<br>");
+  return text;
+}
+
+function setVoiceStatus(message) {
+  const status = document.getElementById("voiceStatus");
+  if (status) status.textContent = message;
+}
+
+function toggleVoiceInput() {
+  const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+  const button = document.getElementById("voiceInputButton");
+  if (!SpeechRecognition) {
+    setVoiceStatus("Fitur input suara belum didukung browser ini. Silakan ketik pertanyaan.");
+    return;
+  }
+  if (isArkaListening && arkaRecognition) {
+    arkaRecognition.stop();
+    return;
+  }
+
+  arkaRecognition = new SpeechRecognition();
+  arkaRecognition.lang = "id-ID";
+  arkaRecognition.continuous = false;
+  arkaRecognition.interimResults = true;
+  arkaRecognition.maxAlternatives = 1;
+
+  arkaRecognition.onstart = () => {
+    isArkaListening = true;
+    button.classList.add("is-listening");
+    button.setAttribute("aria-pressed", "true");
+    button.textContent = "🎙️ Mendengarkan...";
+    setVoiceStatus("Silakan bicara. Arka akan mengubah ucapanmu menjadi teks.");
+  };
+
+  arkaRecognition.onresult = (event) => {
+    let transcript = "";
+    for (let i = event.resultIndex; i < event.results.length; i++) {
+      transcript += event.results[i][0].transcript;
+    }
+    document.getElementById("questionInput").value = transcript.trim();
+  };
+
+  arkaRecognition.onerror = (event) => {
+    const messages = {
+      "not-allowed": "Izin mikrofon ditolak. Izinkan mikrofon untuk website ini di pengaturan browser.",
+      "no-speech": "Suara belum terdeteksi. Silakan coba bicara lagi.",
+      "network": "Layanan pengenalan suara tidak tersedia. Periksa koneksi internet."
+    };
+    setVoiceStatus(messages[event.error] || "Input suara gagal: " + event.error);
+  };
+
+  arkaRecognition.onend = () => {
+    isArkaListening = false;
+    button.classList.remove("is-listening");
+    button.setAttribute("aria-pressed", "false");
+    button.textContent = "🎙️ Bicara";
+    const spokenQuestion = document.getElementById("questionInput").value.trim();
+    if (spokenQuestion) {
+      setVoiceStatus("Ucapan sudah menjadi teks. Mengirim pertanyaan ke Arka...");
+      sendQuestion();
+    }
+  };
+
+  try {
+    arkaRecognition.start();
+  } catch (error) {
+    setVoiceStatus("Mikrofon belum dapat dimulai. Coba tekan Bicara sekali lagi.");
+  }
+}
+
+function speakLastAnswer() {
+  if (!lastArkaAnswer) return;
+  if (!("speechSynthesis" in window) || !("SpeechSynthesisUtterance" in window)) {
+    setVoiceStatus("Fitur pembaca suara belum didukung browser ini.");
+    return;
+  }
+  window.speechSynthesis.cancel();
+  const utterance = new SpeechSynthesisUtterance(lastArkaAnswer);
+  utterance.lang = "id-ID";
+  utterance.rate = 0.96;
+  utterance.pitch = 1;
+  utterance.onstart = () => {
+    document.getElementById("stopSpeechButton").disabled = false;
+    setVoiceStatus("Arka sedang membacakan jawabannya...");
+  };
+  utterance.onend = () => {
+    document.getElementById("stopSpeechButton").disabled = true;
+    setVoiceStatus("Selesai membacakan jawaban.");
+  };
+  utterance.onerror = () => {
+    document.getElementById("stopSpeechButton").disabled = true;
+    setVoiceStatus("Suara tidak dapat diputar pada perangkat ini.");
+  };
+  window.speechSynthesis.speak(utterance);
+}
+
+function stopArkaSpeech() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  document.getElementById("stopSpeechButton").disabled = true;
+  setVoiceStatus("Pembacaan dihentikan.");
+}
+
 async function sendQuestion() {
   const input = document.getElementById("questionInput");
   const explanation = document.getElementById("explanation");
   const question = input.value.trim();
-
   if (!question) {
-    alert("Silakan tulis pertanyaan terlebih dahulu.");
+    alert("Silakan tulis atau ucapkan pertanyaan terlebih dahulu.");
     return;
   }
 
-  const { data: sessionData, error: sessionError } =
-    await db.auth.getSession();
-
+  const { data: sessionData, error: sessionError } = await db.auth.getSession();
   const session = sessionData?.session;
-
   if (sessionError || !session) {
-    explanation.innerHTML =
-      "<strong>Sesi berakhir</strong><p>Silakan login kembali untuk bertanya kepada Arka.</p>";
+    explanation.innerHTML = "<strong>Sesi berakhir</strong><p>Silakan login kembali untuk bertanya kepada Arka.</p>";
     return;
   }
 
   const params = new URLSearchParams(window.location.search);
   const courseKey = (params.get("course") || "").trim();
-
   if (!courseKey) {
-    explanation.innerHTML =
-      "<strong>Kelas belum terdeteksi</strong><p>Buka kelas melalui Student Space terlebih dahulu.</p>";
+    explanation.innerHTML = "<strong>Kelas belum terdeteksi</strong><p>Buka kelas melalui Student Space terlebih dahulu.</p>";
     return;
   }
 
-  const sendButton = document.querySelector(".chat-input button");
+  const sendButton = document.getElementById("sendQuestionButton");
+  const speakButton = document.getElementById("speakAnswerButton");
   const originalButtonText = sendButton.textContent;
-
   input.disabled = true;
   sendButton.disabled = true;
   sendButton.textContent = "Mengirim...";
-
-  explanation.innerHTML =
-    "<strong>Arka sedang berpikir...</strong><p>Mohon tunggu sebentar.</p>";
+  speakButton.disabled = true;
+  explanation.innerHTML = "<strong>Arka sedang berpikir...</strong><p>Mohon tunggu sebentar.</p>";
 
   try {
-    const response = await fetch(
-      "https://how-to-barista-api.rasya151006.workers.dev/ai/chat",
-      {
-        method: "POST",
-        headers: {
-          "Authorization": "Bearer " + session.access_token,
-          "Content-Type": "application/json"
-        },
-        body: JSON.stringify({
-          question: question,
-          course_key: courseKey,
-          conversation_id: arkaConversationId
-        })
-      }
-    );
+    const response = await fetch("https://how-to-barista-api.rasya151006.workers.dev/ai/chat", {
+      method: "POST",
+      headers: {
+        "Authorization": "Bearer " + session.access_token,
+        "Content-Type": "application/json"
+      },
+      body: JSON.stringify({
+        question,
+        course_key: courseKey,
+        conversation_id: arkaConversationId
+      })
+    });
 
     const result = await response.json();
-
-    if (!response.ok) {
-      throw new Error(result.error || "Arka belum dapat menjawab.");
-    }
+    if (!response.ok) throw new Error(result.error || "Arka belum dapat menjawab.");
 
     arkaConversationId = result.conversation_id || arkaConversationId;
-
-    explanation.innerHTML =
-      "<strong>Pertanyaanmu</strong><p>" +
-      escapeHTML(question) +
-      "</p><strong>Arka</strong><p>" +
-      escapeHTML(result.answer || "Arka belum memberikan jawaban.") +
-      "</p>";
-
+    lastArkaAnswer = result.answer || "Arka belum memberikan jawaban.";
+    explanation.innerHTML = "<strong>Pertanyaanmu</strong><p>" + escapeHTML(question) +
+      "</p><strong>Arka</strong><p>" + formatArkaAnswer(lastArkaAnswer) + "</p>";
+    speakButton.disabled = !lastArkaAnswer;
     input.value = "";
-
+    setVoiceStatus("Jawaban Arka siap. Tekan ‘Dengarkan jawaban’ untuk mendengarkan.");
   } catch (error) {
-    explanation.innerHTML =
-      "<strong>Belum berhasil terhubung</strong><p>" +
-      escapeHTML(error.message) +
-      "</p><p>Silakan coba kembali.</p>";
-
+    explanation.innerHTML = "<strong>Belum berhasil terhubung</strong><p>" +
+      escapeHTML(error.message) + "</p><p>Silakan coba kembali.</p>";
+    setVoiceStatus("Pertanyaan belum terkirim. Kamu bisa mencoba kembali.");
   } finally {
     input.disabled = false;
     sendButton.disabled = false;
@@ -885,6 +990,7 @@ async function sendQuestion() {
     input.focus();
   }
 }
+
 function showPdfMessage(message, isError = false) {
   const placeholder = document.getElementById("pdfPlaceholder");
   const viewer = document.getElementById("pdfViewer");
@@ -1202,6 +1308,10 @@ document.getElementById("questionInput").addEventListener("keydown", function(ev
 
 window.addEventListener("resize", function() {
   if (activePdf) renderBookPage().catch(console.error);
+});
+window.addEventListener("pagehide", function() {
+  if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+  if (arkaRecognition && isArkaListening) arkaRecognition.stop();
 });
 
 // Gentle V5-style entrance reveals; no effect on reader or access logic.

@@ -655,8 +655,10 @@ button.active:hover,.chat-input button:hover{box-shadow:0 10px 28px #c99a5b55}
   min-height:220px;height:clamp(220px,42vh,440px);max-height:min(440px,calc(var(--arka-visual-height, 100vh) * .52));overflow-y:auto;overflow-x:hidden;
   overscroll-behavior:contain;touch-action:pan-y;-webkit-overflow-scrolling:touch;
   scrollbar-width:thin;scrollbar-color:#c99a5b80 #ffffff0b;scroll-behavior:smooth;
-  overflow-wrap:anywhere;contain:layout paint;
+  overflow-wrap:anywhere;contain:layout paint;overflow-anchor:none;
 }
+.arka-answer-body{overflow-anchor:none;}
+
 .explanation::-webkit-scrollbar{width:6px}
 .explanation::-webkit-scrollbar-track{background:#ffffff08;border-radius:8px}
 .explanation::-webkit-scrollbar-thumb{background:#c99a5b80;border-radius:8px}
@@ -1082,7 +1084,9 @@ async function sendQuestion() {
     updateAiUsage(result);
     lastArkaAnswer = result.answer || "Arka belum memberikan jawaban.";
     explanation.innerHTML = "<strong>Pertanyaanmu</strong><p>" + escapeHTML(question) +
-      "</p><strong>Arka</strong><p>" + formatArkaAnswer(lastArkaAnswer) + "</p>";
+      "</p><strong>Arka</strong><div class=\"arka-answer-body\">" + formatArkaAnswer(lastArkaAnswer) + "</div>";
+    // Setiap jawaban baru dimulai dari atas di dalam panel; jangan menggeser halaman.
+    requestAnimationFrame(() => { explanation.scrollTop = 0; });
     speakButton.disabled = !lastArkaAnswer;
     input.value = "";
     setVoiceStatus("Jawaban Arka siap. Tekan ‘Dengarkan jawaban’ untuk mendengarkan.");
@@ -1094,7 +1098,8 @@ async function sendQuestion() {
     input.disabled = false;
     sendButton.disabled = false;
     sendButton.textContent = originalButtonText;
-    input.focus();
+    // Hindari auto-focus pada keyboard HP: browser dapat menggulir seluruh halaman ke bawah.
+    // Pengguna dapat mengetuk kolom input kembali saat siap bertanya.
   }
 }
 

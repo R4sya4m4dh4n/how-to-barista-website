@@ -470,6 +470,25 @@ section:not(.hero):before {
 }
 </style>
 
+<style id="htb-no-hero-welcome-overlay-v3">
+/* The welcome splash is disabled: visitors land directly on the hero. */
+#welcome{display:none!important;visibility:hidden!important;opacity:0!important;pointer-events:none!important}
+/* Clean, integrated navigation: no floating popup panel. */
+#htbMainNav{top:0!important;left:0!important;transform:none!important;width:100%!important;max-width:none!important;border:0!important;border-bottom:1px solid #ffffff20!important;border-radius:0!important;box-shadow:none!important;background:#100b08d9!important;backdrop-filter:blur(12px)!important;padding:12px clamp(14px,3vw,34px)!important;}
+#htbMainNav .nav-actions .cta:last-child{display:none!important}
+#htbMainNav .nav-login,#htbMainNav .nav-login-link{opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;display:inline-flex!important}
+#htbMainNav .nav-actions{display:flex!important;align-items:center!important;gap:8px!important}
+#htbMainNav .nav-login{white-space:nowrap!important}
+@media(max-width:700px){
+ #htbMainNav{top:0!important;width:100%!important;padding:10px 12px!important;gap:9px!important;}
+ #htbMainNav .brand{flex:0 1 auto!important;max-width:112px!important;line-height:1.15!important;overflow-wrap:anywhere!important}
+ #htbMainNav .mobile-nav-toggle{flex:0 0 auto!important;margin-left:auto!important}
+ #htbMainNav .nav-actions{flex:0 0 auto!important}
+ #htbMainNav .nav-login{display:inline-flex!important;padding:9px 10px!important;font-size:8px!important;letter-spacing:.6px!important;}
+ #htbMainNav .links .nav-login-link{display:none!important}
+}
+@media(max-width:390px){#htbMainNav .brand{max-width:88px!important;font-size:10px!important}#htbMainNav .nav-login{font-size:7px!important;padding:8px 7px!important}}
+</style>
 </head><body>
 
 <div class="auth-layer" id="authLayer" aria-modal="true" role="dialog" aria-labelledby="authTitle">
@@ -489,7 +508,7 @@ section:not(.hero):before {
 </div>
 
 <section id="welcome"><div class="welcome-inner"><div class="bean">◒</div><p>WELCOME TO HOW TO BARISTA??</p><small class="mono">ONLINE ACADEMY CLASS</small><h1>Selamat datang<br>calon barista!!</h1><button onclick="enter()"><span>↓</span> START HERE</button><p style="font-size:8px;opacity:.7">SCROLL OR CLICK TO ENTER</p></div></section>
-<nav id="htbMainNav"><a class="brand" href="#top">HOW TO BARISTA??<small>ONLINE COFFEE ACADEMY</small></a><button class="mobile-nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavLinks" onclick="toggleMobileNav()">☰</button><div class="links" id="mainNavLinks"><a href="#academy">Academy</a><a href="#ebook-library">E-Book Classes</a><a href="#classes">Premium Classes</a><a href="#learning">Learning path</a><a href="#certificates">Certificates</a><a href="#ai-personal">AI Tutor</a><a href="#student-space" onclick="openStudentSpace();return false;">Student Space</a></div><div class="nav-actions"><button class="cta nav-login" onclick="openAuth()">SIGN IN / CREATE ACCOUNT</button></div></nav>
+<nav id="htbMainNav"><a class="brand" href="#top">HOW TO BARISTA??<small>ONLINE COFFEE ACADEMY</small></a><div class="links" id="mainNavLinks"><a href="#academy">Academy</a><a href="#ebook-library">E-Book Classes</a><a href="#classes">Premium Classes</a><a href="#learning">Learning path</a><a href="#certificates">Certificates</a><a href="#ai-personal">AI Tutor</a><a class="nav-login-link" href="#login" onclick="openAuth();return false;">Sign in / Create account</a></div><button class="mobile-nav-toggle" type="button" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mainNavLinks" onclick="toggleMobileNav()">☰</button><div class="nav-actions" style="display:flex;gap:8px;align-items:center"><button class="cta nav-login" onclick="openAuth()">SIGN IN / CREATE ACCOUNT</button></div></nav>
 <section class="hero" id="top"><video class="hero-motion-bg" autoplay muted loop playsinline preload="metadata" aria-hidden="true"><source src="https://d8j0ntlcm91z4.cloudfront.net/user_38xzZboKViGWJOttwIXH07lWA1P/hf_20260328_105406_16f4600d-7a92-4292-b96e-b19156c7830a.mp4" type="video/mp4"></video><div class="hero-motion-shade"></div><div class="topline"><span>EST. FOR THE CURIOUS</span><span>COFFEE KNOWLEDGE / 01—04</span></div><div class="slide"><div class="copy"><div class="eyebrow" id="eyebrow">THE ART & SCIENCE OF COFFEE</div><h1 id="headline">Brew your craft.<br>Build your future.</h1><p class="desc" id="description">Akademi kopi digital untuk kamu yang ingin memahami kopi lebih dalam—dari karakter beans, sensory, teknik seduh, sampai peluang bisnis.</p><a class="primary" id="heroLink" href="#academy">EXPLORE THE ACADEMY →</a></div><div class="visual" id="visual"><div class="rings"></div><div class="coffee-mark">◒</div><span class="note a">ORIGIN / PROCESS / FLAVOUR</span><span class="note b">A CRAFT WORTH LEARNING</span></div></div><div class="bottom"><span id="slideNo">01 / 03</span><div class="hero-dots" id="heroDots"></div><div class="controls"><button onclick="prev()">←</button><button onclick="next()">→</button></div><span>SCROLL TO EXPLORE ↓</span></div></section>
 <section class="wrap" id="academy"><div class="sectionmeta"><span>01 / THE ACADEMY</span><span>KNOWLEDGE, BREWED WITH INTENTION</span></div><div class="intro"><h2>Not just making coffee.<br><em>Understanding</em> it.</h2><div><p>HOW TO BARISTA?? adalah ruang belajar digital untuk mengenal kopi secara lebih utuh. Dari biji hingga cangkir, dari rasa hingga peluang bisnis—belajar dengan arah, bukan sekadar mengikuti resep.</p><a class="primary" href="#ebook-library">EXPLORE E-BOOK CLASSES →</a></div></div></section>
 <section class="wrap" id="ebook-library">
@@ -682,26 +701,29 @@ document.querySelectorAll('.card').forEach(card=>card.addEventListener('pointerm
       return '';
     }
     async function coverForBook(book){return book?await signed(book.cover_path):'';}
-    const ordered=products.filter(p=>/how-to-barista-1-plus-class|how-to-barista-jilid-[234]-plus-class|combo-[34]-jilid-htb-plus-class/.test(p.slug));
+    const ordered=products.filter(p=>
+      ['ebook_class','combo'].includes(String(p.product_group||'')) ||
+      ['ebook_class','combo'].includes(String(p.product_type||''))
+    );
     const cards=await Promise.all(ordered.map(async p=>{
       const rel=items.filter(x=>x.product_id===p.id);
       const classItems=rel.filter(x=>x.item_type==='class');
       const ebookItems=rel.filter(x=>x.item_type==='ebook');
       const numbers=ebookItems.map(x=>Number(x.item_ref)).map(id=>({1:1,5:2,6:3,7:4}[id])).filter(Boolean).sort();
-      const isCombo=p.product_type==='combo'||p.product_group==='combo'||/combo-[34]-jilid-htb-plus-class/i.test(p.slug||'');
+      const isCombo=p.product_type==='combo'||p.product_group==='combo';
       const n=numbers[0]||1;
       const firstBook=bookById.get(String(ebookItems[0]?.item_ref))||bookByCourse.get(n);
+      // Always prefer the product's own Admin-selected cover (including Combo 3/4).
+      // Fall back to included ebook covers only when no product cover is saved.
       const productCover=await signed(p.cover_path);
-      // Combo cover must be composed from the ebook records linked to that product.
-      // Never use the product-level cover for a combo: it may contain only Jilid 1.
       const imageUrls=await Promise.all((isCombo?ebookItems:ebookItems.slice(0,1)).map(async x=>coverForBook(bookById.get(String(x.item_ref))||bookByCourse.get(({1:1,5:2,6:3,7:4}[Number(x.item_ref)]||n)))));
       const validImages=imageUrls.filter(Boolean);
       let cover='';
-      if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
-      else if(productCover){
-        const fallbackCover=validImages[0];
+      if(productCover){
+        const fallbackCover=!isCombo?validImages[0]:'';
         cover=`<img src="${safe(productCover)}" alt="Sampul ${safe(p.name)}" loading="lazy" onerror="${fallbackCover?`this.onerror=null;this.src='${safe(fallbackCover)}'`:'this.style.display=\'none\''}">`;
       }
+      else if(isCombo&&validImages.length){cover=`<div class="htb-combo-cover">${validImages.slice(0,4).map((u,i)=>`<img style="--i:${i}" src="${safe(u)}" alt="Sampul isi ${safe(p.name)}" loading="lazy" onerror="this.remove()">`).join('')}</div>`;}
       else if(!isCombo&&validImages[0]) cover=`<img src="${safe(validImages[0])}" alt="Sampul ${safe(p.name)}" loading="lazy">`;
       else cover=`<div class="ebook-cover-missing">${safe(isCombo?p.name:`VOLUME 0${n}`)}<br>${isCombo?'SAMPUL COMBO BELUM TERHUBUNG':'SAMPUL SEDANG DIMUAT'}</div>`;
       const title=safe(p.name);
@@ -1097,28 +1119,201 @@ nav{position:fixed!important;top:12px!important;z-index:1000!important}
 </style>
 
 
-<style id="htb-navbar-welcome-visibility-final">
-/* Navbar is hidden only while the original welcome screen is active. */
-body:has(#welcome:not(.hide)) #htbMainNav{opacity:0!important;visibility:hidden!important;pointer-events:none!important;}
-body:has(#welcome.hide) #htbMainNav{opacity:1!important;visibility:visible!important;pointer-events:auto!important;}
-#htbMainNav{display:flex!important;align-items:center;gap:14px;}
-#htbMainNav .mobile-nav-toggle{display:block!important;flex:0 0 auto;}
-#htbMainNav .links{display:none!important;position:absolute!important;top:calc(100% + 9px)!important;left:0!important;right:0!important;width:100%!important;max-height:70vh!important;overflow:auto!important;flex-direction:column!important;align-items:stretch!important;gap:0!important;padding:8px!important;background:#17100df5!important;border:1px solid var(--line)!important;backdrop-filter:blur(18px)!important;}
-#htbMainNav.mobile-open .links{display:flex!important;}
-#htbMainNav .links a{display:block!important;padding:12px 14px!important;border-bottom:1px solid #c99a5b33!important;font-size:12px!important;}
-#htbMainNav .nav-actions{margin-left:auto!important;flex:0 0 auto!important;}
-#htbMainNav .nav-login{display:inline-flex!important;opacity:1!important;visibility:visible!important;pointer-events:auto!important;transform:none!important;white-space:nowrap!important;}
-@media(max-width:700px){
- #htbMainNav{display:grid!important;grid-template-columns:minmax(0,1fr) auto auto!important;gap:9px!important;padding:10px 12px!important;}
- #htbMainNav .brand{grid-column:1;grid-row:1;font-size:11px!important;}
- #htbMainNav .mobile-nav-toggle{grid-column:2;grid-row:1;padding:9px 12px!important;}
- #htbMainNav .nav-actions{grid-column:3;grid-row:1;margin:0!important;}
- #htbMainNav .nav-login{font-size:7px!important;padding:9px 8px!important;}
+
+<style id="htb-navbar-and-landscape-collection-v2">
+/* Clean, compact navigation: no floating capsule look; Student Space lives in menu. */
+#htbMainNav{
+  width:min(96%,1240px)!important;
+  min-height:64px!important;
+  padding:10px 16px!important;
+  gap:18px!important;
+  border:1px solid #c99a5b38!important;
+  border-radius:3px!important;
+  background:rgba(16,11,8,.88)!important;
+  box-shadow:0 8px 28px #0003!important;
+  backdrop-filter:blur(14px)!important;
 }
-@media(max-width:380px){#htbMainNav{gap:6px!important;padding:8px!important}#htbMainNav .brand{font-size:9px!important}#htbMainNav .nav-login{font-size:6px!important;padding:8px 6px!important}}
-@media(prefers-reduced-motion:reduce){#htbMainNav{transition:none!important;}}
+#htbMainNav .brand{
+  flex:0 0 auto!important;
+  white-space:nowrap!important;
+  font-size:14px!important;
+  line-height:1.1!important;
+}
+#htbMainNav .brand small{white-space:nowrap!important;letter-spacing:1.3px!important}
+#htbMainNav .mobile-nav-toggle{
+  flex:0 0 auto!important;
+  width:42px!important;height:40px!important;
+  display:inline-grid!important;place-items:center!important;
+  border:1px solid #c99a5b66!important;
+  border-radius:2px!important;background:transparent!important;
+  color:var(--cream)!important;font-size:21px!important;
+}
+#htbMainNav .nav-actions{margin-left:auto!important;flex:0 0 auto!important}
+#htbMainNav .nav-actions .cta:last-child{display:none!important}
+#htbMainNav .links .nav-login-link{display:none!important}
+#htbMainNav .links .nav-student-link{
+  display:block!important;margin-top:8px!important;
+  padding:13px 14px!important;border:1px solid #c99a5b55!important;
+  color:#e8c58f!important;font-weight:600!important;letter-spacing:1px!important;
+}
+#htbMainNav .links{
+  display:none!important;
+  position:absolute!important;
+  top:calc(100% + 9px)!important;
+  left:0!important;right:auto!important;
+  width:min(340px,92vw)!important;
+  max-height:min(72vh,560px)!important;overflow:auto!important;
+  flex-direction:column!important;gap:0!important;
+  padding:10px!important;background:#17100df7!important;
+  border:1px solid #c99a5b66!important;
+  box-shadow:0 18px 45px #0009!important;
+}
+#htbMainNav.mobile-open .links{display:flex!important}
+#htbMainNav .links a{padding:12px 14px!important;border-bottom:1px solid #ffffff12!important}
+#htbMainNav .nav-login{display:inline-flex!important;opacity:0!important;visibility:hidden!important;pointer-events:none!important}
+#htbMainNav.is-scrolled .nav-login{opacity:1!important;visibility:visible!important;pointer-events:auto!important}
+@media(max-width:700px){
+  #htbMainNav{
+    top:8px!important;width:calc(100% - 24px)!important;
+    min-height:58px!important;padding:9px 11px!important;
+    display:flex!important;align-items:center!important;gap:9px!important;
+    border-radius:2px!important;
+  }
+  #htbMainNav .brand{font-size:12px!important;letter-spacing:.4px!important}
+  #htbMainNav .brand small{font-size:7px!important;letter-spacing:1px!important}
+  #htbMainNav .mobile-nav-toggle{width:38px!important;height:36px!important;font-size:19px!important}
+  #htbMainNav .nav-actions{gap:0!important}
+  #htbMainNav .nav-actions .nav-login{font-size:8px!important;padding:9px 10px!important;white-space:nowrap!important;letter-spacing:.55px!important}
+  #htbMainNav .links{width:min(320px,calc(100vw - 30px))!important}
+}
+/* Landscape collection cards: full-height cover on the left, calm readable content on the right. */
+#ebookCollectionGrid>.ebook-collection-card{
+  display:grid!important;
+  grid-template-columns:minmax(150px,34%) minmax(0,1fr)!important;
+  grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+  align-items:start!important;
+  column-gap:18px!important;row-gap:8px!important;
+  min-height:250px!important;height:auto!important;
+  padding:14px!important;overflow:hidden!important;
+}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+  grid-column:1!important;grid-row:1 / 6!important;
+  width:100%!important;height:100%!important;min-height:220px!important;
+  aspect-ratio:auto!important;margin:0!important;
+  align-self:stretch!important;display:flex!important;
+  align-items:center!important;justify-content:center!important;
+  overflow:hidden!important;background:#100b08!important;
+}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+  display:block!important;width:100%!important;height:100%!important;
+  max-width:100%!important;max-height:100%!important;
+  object-fit:contain!important;object-position:center!important;
+}
+#ebookCollectionGrid>.ebook-collection-card>.volume{grid-column:2!important;grid-row:1!important;margin:2px 0 0!important;font-size:8px!important}
+#ebookCollectionGrid>.ebook-collection-card>h3{grid-column:2!important;grid-row:2!important;margin:0!important;font-size:clamp(18px,2vw,25px)!important;line-height:1.14!important;overflow-wrap:anywhere!important}
+#ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption),
+#ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{
+  grid-column:2!important;grid-row:3!important;margin:0!important;
+  font-size:12px!important;line-height:1.6!important;
+  display:-webkit-box!important;-webkit-box-orient:vertical!important;
+  -webkit-line-clamp:4!important;overflow:hidden!important;
+}
+#ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;margin:0!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{
+  grid-column:2!important;grid-row:5!important;
+  display:flex!important;flex-wrap:wrap!important;align-items:center!important;
+  gap:7px!important;margin:0!important;padding:0!important;
+}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+  flex:1 1 125px!important;min-width:0!important;min-height:36px!important;
+  padding:8px 10px!important;font-size:9px!important;line-height:1.2!important;
+  white-space:normal!important;text-align:center!important;
+}
+#ebookCollectionGrid .htb-price{grid-column:2!important;font-size:12px!important;margin-top:3px!important}
+@media(max-width:700px){
+  #ebook-library .title-row{margin-bottom:22px!important}
+  #ebookCollectionGrid{display:flex!important;flex-direction:column!important;overflow:visible!important;gap:13px!important;padding:0!important}
+  #ebookCollectionGrid>.ebook-collection-card{
+    flex:0 0 auto!important;width:100%!important;max-width:none!important;
+    min-height:190px!important;height:auto!important;
+    grid-template-columns:minmax(112px,36%) minmax(0,1fr)!important;
+    grid-template-rows:auto auto minmax(0,1fr) auto auto!important;
+    gap:6px 12px!important;padding:10px!important;
+    scroll-snap-align:none!important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{
+    grid-column:1!important;grid-row:1 / 6!important;
+    min-height:180px!important;height:100%!important;aspect-ratio:auto!important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{
+    object-fit:contain!important;width:100%!important;height:100%!important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>h3{font-size:clamp(15px,4vw,19px)!important;line-height:1.15!important}
+  #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption),
+  #ebookCollectionGrid>.ebook-collection-card>.htb-desc-preview{
+    font-size:10px!important;line-height:1.45!important;-webkit-line-clamp:3!important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{gap:5px!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>*{
+    flex:1 1 100%!important;min-height:31px!important;padding:7px 8px!important;font-size:8px!important;
+  }
+  #ebookCollectionGrid>.ebook-collection-card>.htb-show-more{min-height:25px!important;font-size:7px!important}
+  #ebookCollectionGrid .htb-price{font-size:10px!important}
+}
+@media(max-width:380px){
+  #ebookCollectionGrid>.ebook-collection-card{grid-template-columns:minmax(100px,34%) minmax(0,1fr)!important;gap:5px 9px!important}
+  #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{min-height:165px!important}
+  #ebookCollectionGrid>.ebook-collection-card>h3{font-size:15px!important}
+}
 </style>
+<script id="htb-navbar-student-menu-v2">
+(()=> {
+ const nav=document.getElementById('htbMainNav');
+ const links=document.getElementById('mainNavLinks');
+ if(!nav||!links)return;
+ if(!links.querySelector('.nav-student-link')){
+   const a=document.createElement('a');
+   a.href='#student-space';a.className='nav-student-link';
+   a.textContent='STUDENT SPACE →';
+   a.addEventListener('click',e=>{e.preventDefault();nav.classList.remove('mobile-open');const b=nav.querySelector('.mobile-nav-toggle');if(b){b.setAttribute('aria-expanded','false');b.textContent='☰';}openStudentSpace();});
+   links.appendChild(a);
+ }
+})();
+</script>
+
 </body></html>
+
+
+
+<style id="htb-collection-compact-order-v1">
+/* Collection now leads into Premium Classes. Compact editorial cards, no oversized poster tiles. */
+#ebook-library{padding-top:74px;padding-bottom:70px}
+#ebook-library .title-row{margin-top:25px;margin-bottom:24px}
+#ebookCollectionGrid{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:12px!important;align-items:stretch!important}
+#ebookCollectionGrid>.ebook-collection-card{display:grid!important;grid-template-columns:minmax(105px,30%) minmax(0,1fr)!important;grid-template-rows:auto auto minmax(0,1fr) auto!important;gap:5px 13px!important;min-height:0!important;height:auto!important;padding:12px!important;border:1px solid #c99a5b44!important;background:linear-gradient(145deg,#20160f,#120d09)!important;box-shadow:none!important;transform:none!important}
+#ebookCollectionGrid>.ebook-collection-card:hover{border-color:#c99a5b99!important;box-shadow:0 8px 22px #0005!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{grid-column:1!important;grid-row:1 / span 4!important;width:100%!important;height:auto!important;min-height:0!important;aspect-ratio:3/4!important;margin:0!important;border:1px solid #ffffff18!important;background:#100b08!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame img{width:100%!important;height:100%!important;object-fit:contain!important}
+#ebookCollectionGrid>.ebook-collection-card>.volume{grid-column:2!important;grid-row:1!important;margin:2px 0 0!important;font-size:8px!important;letter-spacing:1.1px!important;line-height:1.4!important}
+#ebookCollectionGrid>.ebook-collection-card>h3{grid-column:2!important;grid-row:2!important;font-size:clamp(16px,2vw,21px)!important;line-height:1.12!important;margin:0!important}
+#ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){grid-column:2!important;grid-row:3!important;font-size:10px!important;line-height:1.5!important;margin:0!important;display:-webkit-box!important;-webkit-box-orient:vertical!important;-webkit-line-clamp:3!important;overflow:hidden!important}
+#ebookCollectionGrid>.ebook-collection-card>.htb-show-more{grid-column:2!important;grid-row:4!important;justify-self:start!important;align-self:start!important;font-size:7px!important;padding:4px 6px!important;min-height:22px!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions{grid-column:2!important;grid-row:5!important;display:flex!important;flex-wrap:wrap!important;gap:5px!important;padding-top:5px!important;margin:0!important;align-self:end!important}
+#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a,#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>button{font-size:7px!important;letter-spacing:.35px!important;padding:7px 8px!important;min-height:27px!important}
+#ebookCollectionGrid .htb-price{font-size:9px!important;padding-top:2px!important}
+#ebookCollectionGrid .htb-combo-cover{min-height:0!important;padding:4px!important}
+@media(max-width:700px){
+ #ebook-library{padding-top:55px;padding-bottom:52px}
+ #ebookCollectionGrid{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:10px!important;padding:3px 2px 12px!important;scroll-snap-type:x mandatory!important;-webkit-overflow-scrolling:touch!important;scrollbar-width:none!important}
+ #ebookCollectionGrid::-webkit-scrollbar{display:none!important}
+ #ebookCollectionGrid>.ebook-collection-card{flex:0 0 82vw!important;width:82vw!important;max-width:350px!important;scroll-snap-align:start!important;grid-template-columns:minmax(88px,31%) minmax(0,1fr)!important;gap:5px 9px!important;padding:9px!important}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-cover-frame{aspect-ratio:3/4!important}
+ #ebookCollectionGrid>.ebook-collection-card>h3{font-size:16px!important}
+ #ebookCollectionGrid>.ebook-collection-card>p:not(.cover-caption){font-size:9px!important;-webkit-line-clamp:3!important}
+ #ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>a,#ebookCollectionGrid>.ebook-collection-card>.ebook-card-actions>button{font-size:6.5px!important;padding:6px!important}
+}
+@media(max-width:380px){#ebookCollectionGrid>.ebook-collection-card{flex-basis:88vw!important;width:88vw!important}}
+</style>
 
 
 

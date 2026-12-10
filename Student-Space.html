@@ -1,24 +1,399 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#100b08"><title>Student Space — HOW TO BARISTA??</title>
+
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100b08">
+<title>Student Space — HOW TO BARISTA??</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600&display=swap');
-:root{--bg:#100b08;--panel:#19120d;--cream:#f3e9d8;--muted:#b8a894;--gold:#c99a5b;--line:#ffffff20}*{box-sizing:border-box}body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 82% 0%,#74451f22,transparent 34%),var(--bg);color:var(--cream);font-family:'DM Sans',Arial,sans-serif}a{color:inherit;text-decoration:none}button{font:inherit;cursor:pointer}
-header{position:sticky;top:0;z-index:5;display:flex;justify-content:space-between;align-items:center;gap:14px;padding:16px clamp(16px,4vw,52px);background:#100b08ed;backdrop-filter:blur(16px);border-bottom:1px solid #c99a5b44}.brand{font:600 21px 'Playfair Display',Georgia,serif;color:var(--gold)}.brand small{display:block;margin-top:4px;color:var(--muted);font:9px 'DM Mono',monospace;letter-spacing:2px}.actions{display:flex;gap:8px;flex-wrap:wrap}.actions button{border:1px solid #c99a5b66;background:#21170f;color:var(--gold);padding:9px 12px;border-radius:3px;font-size:9px;letter-spacing:1px}
-main{width:min(1180px,92%);margin:42px auto 80px}.eyebrow,.tag,.count{font:9px 'DM Mono',monospace;letter-spacing:1.5px;color:var(--gold)}h1{font:clamp(34px,6vw,58px)/1.05 'Playfair Display',Georgia,serif;margin:12px 0}.lead{max-width:700px;color:var(--muted);font-size:13px;line-height:1.8}.section{display:flex;justify-content:space-between;align-items:end;gap:12px;margin:38px 0 16px;padding-bottom:12px;border-bottom:1px solid var(--line)}.section h2{font:26px 'Playfair Display',Georgia,serif;margin:0}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr));gap:14px}
-.class-card{display:grid;grid-template-columns:112px minmax(0,1fr);gap:15px;min-height:176px;padding:13px;background:linear-gradient(145deg,#21170f,#19120d 70%);border:1px solid var(--line);border-radius:4px;overflow:hidden;transition:transform .35s cubic-bezier(.16,1,.3,1),border-color .35s,box-shadow .35s;animation:cardIn .6s both}.class-card:hover{transform:translateY(-4px);border-color:#c99a5b88;box-shadow:0 16px 34px #0006}.cover{width:112px;min-height:148px;align-self:stretch;background:#100b08;border:1px solid #c99a5b44;display:grid;place-items:center;overflow:hidden}.cover img{width:100%;height:100%;min-height:148px;object-fit:cover;display:block}.cover-fallback{padding:9px;text-align:center;color:var(--gold);font:9px 'DM Mono',monospace;letter-spacing:1px}.copy{display:flex;flex-direction:column;align-items:flex-start;min-width:0}.copy h3{font:21px/1.15 'Playfair Display',Georgia,serif;margin:9px 0}.copy p{font-size:11px;line-height:1.6;color:var(--muted);margin:0 0 12px}.action{margin-top:auto;background:var(--gold);color:#1a1009;padding:10px 12px;font-size:9px;letter-spacing:1px;font-weight:700;border-radius:3px}.empty,.service{padding:20px;background:var(--panel);border:1px solid var(--line);color:var(--muted);line-height:1.7}.services{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.service h3{font:19px 'Playfair Display',Georgia,serif;margin:9px 0;color:var(--cream)}.service p{font-size:11px;line-height:1.7}
-@keyframes cardIn{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}@media(max-width:680px){header{align-items:flex-start}.brand{font-size:17px}.actions{justify-content:flex-end}.actions button{padding:8px 9px;font-size:8px}main{margin-top:28px}.section h2{font-size:22px}.class-card{grid-template-columns:92px minmax(0,1fr);min-height:148px;padding:10px;gap:11px}.cover{width:92px;min-height:126px}.cover img{min-height:126px}.copy h3{font-size:18px}.copy p{font-size:10px}.services{grid-template-columns:1fr}}@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
-</style></head><body>
-<header><div class="brand">HOW TO BARISTA??<small>STUDENT SPACE · YOUR LEARNING JOURNEY</small></div><div class="actions"><button id="backSite">KEMBALI KE WEBSITE</button><button id="logout">KELUAR</button></div></header>
-<main><div class="eyebrow">WELCOME BACK · <span id="userEmail">SISWA</span></div><h1>Ruang Belajarmu</h1><p class="lead">Semua kelas yang tampil di sini mengikuti hak akses akunmu. Pilih kelas untuk melanjutkan materi dan belajar bersama Arka.</p>
-<div class="section"><h2>My Library & Classes</h2><span class="count" id="classCount">MEMERIKSA AKSES...</span></div><div id="classGrid" class="grid"><div class="empty">Memeriksa hak akses dan menyiapkan perpustakaanmu...</div></div>
-<div class="section"><h2>AI Services</h2><span class="count">HOW TO BARISTA??</span></div><div class="services"><article class="service"><span class="tag">STANDALONE SUBSCRIPTION</span><h3>AI Tutor Website</h3><p>Layanan chat kopi dengan paket Basic, Pro, dan Mentor. Akses mengikuti langganan AI dan terpisah dari pembelian kelas.</p></article><article class="service"><span class="tag">PDF CLASS</span><h3>Arka + E-book</h3><p>Mentor pendamping materi PDF, tanya jawab, dan kontrol suara di dalam kelas yang kamu miliki.</p></article><article class="service"><span class="tag">PREMIUM MASTERCLASS</span><h3>AI Avatar Instructor</h3><p>Ruang untuk fitur instruktur AI premium yang akan diaktifkan pada kelas terkait.</p></article></div></main>
-<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script>
-const URL="https://twflyjfpdtrthlboimhd.supabase.co",KEY="sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881",BUCKET="how-to-barista-books",db=supabase.createClient(URL,KEY);
-const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-async function signed(path){if(!path)return"";let p=String(path).trim();if(/^https?:\/\//i.test(p))return p;p=p.replace(/^\/+/,"").replace(/^storage\/v1\/object\/(?:public|sign)\//,"").replace(/^how-to-barista-books\//,"").replace(/^public\//,"");const r=await db.storage.from(BUCKET).createSignedUrl(p,3600);if(r.error){console.warn("Cover gagal:",p,r.error.message);return""}return r.data?.signedUrl||""}
-async function init(){const grid=document.getElementById("classGrid");try{const {data:{session},error}=await db.auth.getSession();if(error||!session){location.href="index.html";return}document.getElementById("userEmail").textContent=session.user.email||"SISWA";
-const a=await db.from("user_course_access").select("course_id,access_status,expires_at").eq("user_id",session.user.id).eq("access_status","active");if(a.error)throw a.error;const ids=[...new Set((a.data||[]).filter(x=>!x.expires_at||new Date(x.expires_at).getTime()>Date.now()).map(x=>x.course_id))];if(!ids.length){document.getElementById("classCount").textContent="0 KELAS AKTIF";grid.innerHTML='<div class="empty"><b>Belum ada kelas terbuka.</b><br>Hak akses kelas akan tampil setelah lisensi berhasil diberikan pada akun ini.</div>';return}
-const [cr,br]=await Promise.all([db.from("courses").select("id,course_key,title,description").in("id",ids),db.from("books").select("id,title,description,course_id,cover_path,pdf_path,created_at").in("course_id",ids).order("created_at",{ascending:true})]);if(cr.error)throw cr.error;if(br.error)throw br.error;
-const cards=await Promise.all((cr.data||[]).map(async(c,i)=>{const b=(br.data||[]).find(x=>String(x.course_id)===String(c.id));const image=b?await signed(b.cover_path):"";const title=c.title||b?.title||"Kelas HOW TO BARISTA??";const desc=c.description||b?.description||"Materi dan pendampingan belajar bersama Arka.";const cover=image?`<img src="${esc(image)}" alt="Sampul ${esc(title)}" loading="lazy" onerror="this.parentElement.innerHTML='<div class=cover-fallback>HOW TO<br>BARISTA??</div>'">`:'<div class="cover-fallback">HOW TO<br>BARISTA??</div>';const href="Learn.html?course="+encodeURIComponent(c.course_key||"")+(b?.id?"&book="+encodeURIComponent(b.id):"");return `<article class="class-card" style="animation-delay:${i*65}ms"><div class="cover">${cover}</div><div class="copy"><span class="tag">AKSES AKTIF</span><h3>${esc(title)}</h3><p>${esc(desc)}</p><a class="action" href="${esc(href)}">LANJUTKAN BELAJAR ↗</a></div></article>`}));document.getElementById("classCount").textContent=`${cards.length} KELAS AKTIF`;grid.innerHTML=cards.join("")||'<div class="empty">Belum ada kelas yang dapat ditampilkan.</div>';
-}catch(e){console.error("Student Space:",e);grid.innerHTML=`<div class="empty">Daftar kelas belum dapat dimuat: ${esc(e.message||"Kesalahan tidak diketahui")}</div>`;document.getElementById("classCount").textContent="GAGAL MEMUAT"}}
-document.getElementById("backSite").onclick=()=>{if(parent!==window)parent.postMessage("HTB_CLOSE_PORTAL","*");else location.href="index.html"};document.getElementById("logout").onclick=async()=>{const r=await db.auth.signOut();if(r.error){alert(r.error.message);return}location.href="index.html"};db.auth.onAuthStateChange(e=>{if(e==="SIGNED_OUT")location.href="index.html"});init();
-</script></body></html>
+:root{--bg:#100b08;--panel:#19120d;--cream:#f3e9d8;--muted:#b8a894;--gold:#c99a5b;--line:#ffffff22;--ease:cubic-bezier(.2,.75,.25,1)}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:radial-gradient(ellipse at 85% 0%,#74451f22,transparent 34%),var(--bg);color:var(--cream);font:14px 'DM Sans',Arial,sans-serif}
+button,input{font:inherit}
+button{cursor:pointer}
+header{padding:18px clamp(16px,5%,64px);border-bottom:1px solid #c99a5b38;display:flex;justify-content:space-between;gap:16px;align-items:center;background:linear-gradient(110deg,#100b08f5,#19120df0 68%,#24170f);box-shadow:0 12px 35px #0005;position:relative;z-index:2}
+.brand{font:600 clamp(19px,3vw,26px) Georgia,serif;letter-spacing:.5px;color:var(--gold)}
+.brand-sub{font:9px monospace;letter-spacing:2.2px;color:#e7c797;margin-top:4px}
+.header-right{display:flex;align-items:center;justify-content:flex-end;gap:9px;flex-wrap:wrap}
+#userLabel{max-width:220px;overflow-wrap:anywhere;text-align:right}
+main{width:min(1100px,90%);margin:clamp(28px,6vw,58px) auto 72px}
+.eyebrow,.tag{color:var(--gold);font:10px monospace;letter-spacing:1.7px;text-transform:uppercase}
+h1,h2,h3{font-family:Georgia,serif;font-weight:500}
+h1{font-size:clamp(34px,6vw,54px);line-height:1.06;letter-spacing:-1.5px;margin:13px 0}
+h2{font-size:clamp(23px,3vw,30px);margin:0 0 17px}
+h3{font-size:24px;margin:12px 0}
+.muted{color:var(--muted);line-height:1.75}
+.intro{max-width:740px;margin:0 0 30px}
+.section{margin-top:42px}
+.section-heading{display:flex;justify-content:space-between;align-items:end;gap:14px;margin-bottom:16px}
+.section-heading h2{margin:0}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,235px),1fr));gap:14px}
+.card{position:relative;overflow:hidden;padding:22px;background:linear-gradient(145deg,#1b140f,#19120d 68%);border:1px solid var(--line);border-radius:4px;min-width:0;box-shadow:0 14px 36px #0004;transition:transform .38s var(--ease),border-color .38s,box-shadow .38s}
+.card:before{content:"";position:absolute;inset:0 0 auto;height:1px;background:linear-gradient(90deg,transparent,#c99a5b77,transparent)}
+.card:hover{transform:translateY(-4px);border-color:#c99a5b77;box-shadow:0 20px 46px #0006}
+.card p{margin:9px 0;color:var(--muted);line-height:1.7}
+.card .tag{display:block}
+.btn{display:inline-flex;align-items:center;justify-content:center;background:var(--gold);color:#160f08;padding:11px 15px;border:1px solid var(--gold);text-decoration:none;font-weight:700;font-size:11px;letter-spacing:.5px;cursor:pointer;margin-top:10px;border-radius:2px;transition:transform .25s var(--ease),box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 9px 22px #0006}
+.btn.secondary{background:transparent;color:var(--cream);border-color:#c99a5b66}
+.btn.small{padding:9px 12px;margin:0}
+.stat{font:clamp(30px,4vw,40px) Georgia,serif;color:var(--gold);margin:14px 0 4px}
+.stat-caption{font-size:11px;color:var(--muted)}
+.status-note{padding:15px 17px;border:1px solid #c99a5b38;background:#c99a5b0b;color:var(--muted);line-height:1.7}
+.empty-state{grid-column:1/-1}
+.ai-grid .card{min-height:230px}
+footer{width:min(1100px,90%);margin:0 auto 28px;color:#857969;font:9px monospace;letter-spacing:1.5px;text-align:center}
+.dialog-backdrop{position:fixed;inset:0;z-index:20;display:none;align-items:center;justify-content:center;padding:18px;background:#000b;backdrop-filter:blur(8px)}
+.dialog-backdrop.open{display:flex;animation:fadeIn .22s ease both}
+.dialog{width:min(520px,100%);max-height:88vh;overflow:auto;padding:clamp(20px,5vw,32px);background:linear-gradient(145deg,#21170f,#140e0a);border:1px solid #c99a5b66;box-shadow:0 25px 80px #0009;animation:dialogIn .35s var(--ease) both}
+.dialog-top{display:flex;justify-content:space-between;align-items:start;gap:15px}
+.dialog-top h2{margin:8px 0 5px}
+.close-btn{background:transparent;border:1px solid var(--line);color:var(--cream);width:36px;height:36px;font-size:20px}
+.field{margin-top:17px}
+.field label{display:block;color:var(--gold);font:10px monospace;letter-spacing:1.2px;margin-bottom:8px}
+.field input{width:100%;min-height:46px;padding:12px 13px;background:#100b08;color:var(--cream);border:1px solid #ffffff30;outline:none}
+.field input:focus{border-color:var(--gold)}
+.field small{display:block;color:var(--muted);font-size:11px;line-height:1.6;margin-top:6px}
+.form-actions{display:flex;gap:9px;flex-wrap:wrap;margin-top:22px}
+.form-actions .btn{margin:0}
+.form-message{min-height:20px;color:var(--muted);font-size:12px;line-height:1.6;margin:13px 0 0}
+.form-message.error{color:#e8a19a}
+.form-message.success{color:#b9d5b3}
+.divider{height:1px;background:var(--line);margin:25px 0}
+@keyframes fadeIn{from{opacity:0}to{opacity:1}}
+@keyframes dialogIn{from{opacity:0;transform:translateY(13px)}to{opacity:1;transform:translateY(0)}}
+@media(max-width:620px){
+header{align-items:flex-start;flex-direction:column}
+.header-right{width:100%;justify-content:space-between}
+#userLabel{max-width:55%;text-align:left;font-size:11px}
+main{width:calc(100% - 30px);margin-top:34px}
+.card{padding:19px}
+.section{margin-top:34px}
+.section-heading{align-items:flex-start;flex-direction:column}
+.card:hover{transform:none}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{scroll-behavior:auto!important;animation-duration:.01ms!important;transition-duration:.01ms!important}
+}
+</style>
+</head>
+<body>
+<header>
+<div>
+<div class="brand">HOW TO BARISTA??</div>
+<div class="brand-sub">DIGITAL COFFEE ACADEMY · STUDENT SPACE</div>
+</div>
+<div class="header-right">
+<span id="userLabel" class="muted">Memeriksa akun...</span>
+<button class="btn secondary small" id="manageAccount" type="button">KELOLA AKUN</button>
+<button class="btn secondary small" id="backSite" type="button">KEMBALI</button>
+<button class="btn small" id="logout" type="button">KELUAR</button>
+</div>
+</header>
+
+<main>
+<div class="eyebrow">YOUR LEARNING JOURNEY</div>
+<h1>Ruang Belajarmu</h1>
+<p class="muted intro">Selamat datang kembali. Di sini kamu dapat melanjutkan kelas yang menjadi hak akses akunmu, memantau pencapaian, dan mengelola informasi akun.</p>
+
+<section>
+<div class="section-heading">
+<div><div class="tag">01 / LEARNING LIBRARY</div><h2>My Library &amp; Classes</h2></div>
+<span class="muted" id="classCount">Memuat kelas...</span>
+</div>
+<div id="classGrid" class="grid">
+<div class="card">Memeriksa hak akses kelas...</div>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading">
+<div><div class="tag">02 / YOUR MILESTONES</div><h2>Prestasi &amp; Pencapaian</h2></div>
+<span class="muted">Berdasarkan data akun</span>
+</div>
+<div class="grid">
+<article class="card">
+<span class="tag">ACTIVE LEARNING</span>
+<div class="stat" id="achievementActiveClasses">—</div>
+<div class="stat-caption">Kelas dengan akses aktif</div>
+<p>Jumlah kelas yang saat ini terbuka untuk akunmu.</p>
+</article>
+<article class="card">
+<span class="tag">FINAL SCORE</span>
+<div class="stat">—</div>
+<div class="stat-caption">Nilai akhir pembelajaran</div>
+<p>Nilai akan ditampilkan setelah sistem penilaian terhubung.</p>
+</article>
+<article class="card">
+<span class="tag">CERTIFICATES</span>
+<div class="stat">—</div>
+<div class="stat-caption">Sertifikat kelulusan</div>
+<p>Sertifikat akan muncul setelah syarat penyelesaian kelas terpenuhi.</p>
+</article>
+</div>
+<p class="status-note" style="margin-top:14px">Nilai ujian dan sertifikat belum terhubung ke tabel penilaian khusus. Tidak ada nilai atau prestasi yang dibuat-buat.</p>
+</section>
+
+<section class="section">
+<div class="section-heading">
+<div><div class="tag">03 / ACCOUNT SETTINGS</div><h2>Kelola Akun</h2></div>
+</div>
+<div class="grid">
+<article class="card">
+<span class="tag">PERSONAL PROFILE</span>
+<h3 id="profileDisplayName">Profil Siswa</h3>
+<p class="muted" id="profileEmail">Memuat informasi akun...</p>
+<button class="btn" id="openAccountFromCard" type="button">EDIT PROFIL ↗</button>
+</article>
+<article class="card">
+<span class="tag">ACCOUNT SECURITY</span>
+<h3>Keamanan Akun</h3>
+<p class="muted">Perbarui email akun atau ganti password melalui autentikasi Supabase yang sama.</p>
+<button class="btn secondary" id="openSecurity" type="button">PENGATURAN AKUN ↗</button>
+</article>
+</div>
+</section>
+
+<section class="section">
+<div class="section-heading">
+<div><div class="tag">04 / AI ECOSYSTEM</div><h2>AI Services</h2></div>
+</div>
+<div class="grid ai-grid">
+<article class="card">
+<span class="tag">STANDALONE SUBSCRIPTION</span>
+<h3>AI Tutor Website</h3>
+<p>Layanan chat kopi dengan paket Basic, Pro, dan Mentor. Akses terpisah dari pembelian kelas.</p>
+<span class="tag">KONFIGURASI / AKTIVASI MENYUSUL</span>
+</article>
+<article class="card">
+<span class="tag">PDF CLASS</span>
+<h3>AI Tutor + E-book</h3>
+<p>Pendamping materi PDF, tanya jawab, dan opsi suara laki-laki/perempuan. Tanpa avatar bergerak.</p>
+<span class="tag">AKTIF SETELAH AI BACKEND DIHUBUNGKAN</span>
+</article>
+<article class="card">
+<span class="tag">PREMIUM MASTERCLASS</span>
+<h3>AI Avatar Instructor</h3>
+<p>Avatar pengajar bergerak dengan opsi gender, suara, karakter, dan ekspresi.</p>
+<span class="tag">AKTIF SETELAH AI BACKEND DIHUBUNGKAN</span>
+</article>
+</div>
+</section>
+</main>
+
+<footer>HOW TO BARISTA?? · LEARN WITH INTENTION · BY RASYA RAMADHAN</footer>
+
+<div class="dialog-backdrop" id="accountDialog" aria-hidden="true">
+<section class="dialog" role="dialog" aria-modal="true" aria-labelledby="dialogTitle">
+<div class="dialog-top">
+<div>
+<div class="tag">ACCOUNT MANAGEMENT</div>
+<h2 id="dialogTitle">Kelola Akun</h2>
+<p class="muted">Perubahan disimpan ke akun autentikasi yang sudah digunakan website.</p>
+</div>
+<button class="close-btn" id="closeAccount" type="button">×</button>
+</div>
+<form id="accountForm">
+<div class="field">
+<label for="displayName">NAMA TAMPILAN</label>
+<input id="displayName" type="text" maxlength="80" autocomplete="name" placeholder="Nama yang ingin ditampilkan">
+<small>Disimpan pada metadata akun Supabase.</small>
+</div>
+<div class="field">
+<label for="accountEmail">EMAIL AKUN</label>
+<input id="accountEmail" type="email" autocomplete="email" required>
+<small>Perubahan email mungkin memerlukan konfirmasi email baru.</small>
+</div>
+<div class="divider"></div>
+<div class="field">
+<label for="newPassword">PASSWORD BARU (OPSIONAL)</label>
+<input id="newPassword" type="password" minlength="6" autocomplete="new-password" placeholder="Kosongkan jika tidak ingin mengganti">
+<small>Minimal 6 karakter.</small>
+</div>
+<div class="form-actions">
+<button class="btn" id="saveAccount" type="submit">SIMPAN PERUBAHAN</button>
+<button class="btn secondary" id="cancelAccount" type="button">BATAL</button>
+</div>
+<p class="form-message" id="accountMessage" role="status"></p>
+</form>
+</section>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script>
+"use strict";
+
+const SUPABASE_URL="https://twflyjfpdtrthlboimhd.supabase.co";
+const SUPABASE_KEY="sb_publishable_7PIYhyBs1bnm_WeSVe0HRg_rLGZ2881";
+const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
+let currentUser=null;
+const $=id=>document.getElementById(id);
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+}
+function getName(user){
+const m=user?.user_metadata||{};
+return m.display_name||m.full_name||m.name||"";
+}
+function renderAccount(user){
+currentUser=user;
+const name=getName(user);
+$("userLabel").textContent=name||user.email||"Siswa";
+$("profileDisplayName").textContent=name||"Profil Siswa";
+$("profileEmail").textContent=user.email||"Email tidak tersedia";
+}
+
+function openAccount(){
+if(!currentUser)return;
+$("displayName").value=getName(currentUser);
+$("accountEmail").value=currentUser.email||"";
+$("newPassword").value="";
+$("accountMessage").textContent="";
+$("accountMessage").className="form-message";
+$("accountDialog").classList.add("open");
+$("accountDialog").setAttribute("aria-hidden","false");
+document.body.style.overflow="hidden";
+}
+function closeAccount(){
+$("accountDialog").classList.remove("open");
+$("accountDialog").setAttribute("aria-hidden","true");
+document.body.style.overflow="";
+}
+
+async function loadClasses(userId){
+const grid=$("classGrid");
+const count=$("classCount");
+const {data:access,error}=await db.from("user_course_access")
+.select("course_id,access_status,expires_at")
+.eq("user_id",userId).eq("access_status","active");
+
+if(error){
+count.textContent="Tidak dapat dimuat";
+grid.innerHTML='<div class="card"><h3>Hak akses belum dapat dibaca</h3><p class="muted">'+safe(error.message)+'</p></div>';
+return;
+}
+
+const ids=[...new Set((access||[])
+.filter(a=>!a.expires_at||new Date(a.expires_at)>new Date())
+.map(a=>a.course_id).filter(Boolean))];
+
+$("achievementActiveClasses").textContent=ids.length;
+count.textContent=ids.length+" kelas aktif";
+
+if(!ids.length){
+grid.innerHTML='<div class="card empty-state"><h3>Belum ada kelas terbuka</h3><p class="muted">Kelas akan muncul setelah transaksi berhasil diproses dan hak akses diberikan.</p></div>';
+return;
+}
+
+const {data:courses,error:ce}=await db.from("courses")
+.select("id,course_key,title,description").in("id",ids);
+
+if(ce){
+grid.innerHTML='<div class="card empty-state"><h3>Daftar kelas belum dapat dimuat</h3><p class="muted">'+safe(ce.message)+'</p></div>';
+return;
+}
+
+if(!courses?.length){
+grid.innerHTML='<div class="card empty-state"><h3>Data kelas belum tersedia</h3><p class="muted">Hak akses terbaca, tetapi data kelas terkait belum ditemukan.</p></div>';
+return;
+}
+
+grid.innerHTML=courses.map(c=>{
+const title=safe(c.title||"Kelas HOW TO BARISTA??");
+const desc=safe(c.description||"Kelas yang termasuk dalam hak akses akunmu.");
+const key=encodeURIComponent(c.course_key||"");
+return '<article class="card"><span class="tag">ACCESS ACTIVE</span><h3>'+title+'</h3><p>'+desc+'</p>'+
+(c.course_key?'<a class="btn" href="Learn.html?course='+key+'">LANJUTKAN BELAJAR ↗</a>':'<span class="tag">COURSE KEY BELUM TERSEDIA</span>')+
+'</article>';
+}).join("");
+}
+
+async function init(){
+const {data,error}=await db.auth.getSession();
+if(error||!data?.session){location.href="index.html";return;}
+renderAccount(data.session.user);
+await loadClasses(data.session.user.id);
+}
+
+$("manageAccount").addEventListener("click",openAccount);
+$("openAccountFromCard").addEventListener("click",openAccount);
+$("openSecurity").addEventListener("click",openAccount);
+$("closeAccount").addEventListener("click",closeAccount);
+$("cancelAccount").addEventListener("click",closeAccount);
+$("accountDialog").addEventListener("click",e=>{
+if(e.target===$("accountDialog"))closeAccount();
+});
+document.addEventListener("keydown",e=>{
+if(e.key==="Escape"&&$("accountDialog").classList.contains("open"))closeAccount();
+});
+
+$("accountForm").addEventListener("submit",async e=>{
+e.preventDefault();
+if(!currentUser)return;
+const btn=$("saveAccount");
+const msg=$("accountMessage");
+const name=$("displayName").value.trim();
+const email=$("accountEmail").value.trim();
+const password=$("newPassword").value;
+
+if(!email){msg.textContent="Email wajib diisi.";msg.className="form-message error";return;}
+if(password&&password.length<6){msg.textContent="Password minimal 6 karakter.";msg.className="form-message error";return;}
+
+btn.disabled=true;
+btn.textContent="MENYIMPAN...";
+msg.textContent="Menyimpan perubahan...";
+msg.className="form-message";
+
+try{
+const updates={};
+const meta=currentUser.user_metadata||{};
+if(name!==getName(currentUser))updates.data={...meta,display_name:name};
+if(email!==(currentUser.email||""))updates.email=email;
+if(password)updates.password=password;
+
+if(!Object.keys(updates).length){
+msg.textContent="Tidak ada perubahan untuk disimpan.";
+msg.className="form-message";
+return;
+}
+
+const {data,error}=await db.auth.updateUser(updates);
+if(error)throw error;
+if(data?.user)renderAccount(data.user);
+$("newPassword").value="";
+msg.textContent=updates.email
+?"Permintaan perubahan email dikirim. Periksa email untuk konfirmasi."
+:"Perubahan akun berhasil disimpan.";
+msg.className="form-message success";
+}catch(err){
+msg.textContent=err.message||"Perubahan akun belum berhasil disimpan.";
+msg.className="form-message error";
+}finally{
+btn.disabled=false;
+btn.textContent="SIMPAN PERUBAHAN";
+}
+});
+
+$("backSite").addEventListener("click",()=>{
+if(window.parent!==window)window.parent.postMessage("HTB_CLOSE_PORTAL","*");
+else location.href="index.html";
+});
+
+$("logout").addEventListener("click",async()=>{
+const {error}=await db.auth.signOut();
+if(error){alert("Tidak dapat keluar: "+error.message);return;}
+location.href="index.html";
+});
+
+db.auth.onAuthStateChange((event,session)=>{
+if(event==="SIGNED_OUT"||!session){location.href="index.html";return;}
+if(event==="USER_UPDATED"&&session.user)renderAccount(session.user);
+});
+
+init();
+</script>
+</body>
+</html>
